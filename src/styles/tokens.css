@@ -1,0 +1,46 @@
+:root {
+  /* Core Brand Palette */
+  --color-ivory: #F5F3ED;
+  --color-ivory-deep: #ECE8DD;
+  --color-teal: #123D3A;
+  --color-teal-hover: #0D2F2D;
+  --color-forest: #102523;
+  --color-bronze: #B49A70;
+  --color-bronze-ink: #6B5836; /* AA compliant bronze-toned text on #F5F3ED */
+  --color-sage: #C9D8D3;
+  --color-sage-soft: #E1EAE6;
+  --color-graphite: #202523;
+  --color-muted: #4E5955;
+  --color-white: #FFFFFF;
+
+  /* Structural Hairlines */
+  --hairline-light: rgba(18, 61, 58, 0.16);
+  --hairline-light-strong: rgba(18, 61, 58, 0.3);
+  --hairline-dark: rgba(201, 216, 211, 0.18);
+  --hairline-bronze: rgba(180, 154, 112, 0.45);
+
+  /* Typography */
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), var(--font-noto-tamil), system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.65rem, 5.2vw, 4.75rem);
+  --text-h2: clamp(1.95rem, 3.2vw, 3.1rem);
+  --text-h3: clamp(1.375rem, 2vw, 1.875rem);
+  --text-body: clamp(1.0625rem, 0.96rem + 0.3vw, 1.1875rem);
+  --text-small: 0.9375rem;
+  --text-label: 0.8125rem;
+
+  /* Layout & Spacing */
+  --container-max: 1520px;
+  --gutter-x: clamp(1.25rem, 4vw, 4rem);
+  --section-y: clamp(4.5rem, 8vw, 8.5rem);
+  --radius-sharp: 2px;
+  --radius-subtle: 4px;
+
+  /* Motion Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 200ms;
+  --duration-ui: 320ms;
+  --duration-reveal: 650ms;
+}

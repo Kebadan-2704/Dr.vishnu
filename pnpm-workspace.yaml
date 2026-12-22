@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.25'
+  - '@types/three@0.188.0'
+  - lucide-react@1.95.0
