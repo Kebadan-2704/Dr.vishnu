@@ -12,6 +12,7 @@ import {
   type AppointmentInquiryInput,
   type AppointmentInquiryValues,
 } from '@/lib/validation/appointment';
+import { MonoTelemetry } from '@/components/typography/MonoTelemetry';
 import { useLocale } from '@/hooks/use-locale';
 
 interface ApiFeedback {
@@ -71,7 +72,9 @@ export function AppointmentInquiryForm() {
           kind: 'success',
           message:
             payload.message ||
-            'Inquiry delivered. Staff will contact you to confirm an appointment time.',
+            (locale === 'ta'
+              ? 'உங்கள் கோரிக்கை அனுப்பப்பட்டது. கிளினிக் ஊழியர்கள் நேரத்தை உறுதிப்படுத்தத் தொடர்பு கொள்வார்கள்.'
+              : 'Inquiry delivered. Staff will contact you to confirm an appointment time.'),
           referenceId: payload.referenceId,
         });
         reset();
@@ -87,14 +90,18 @@ export function AppointmentInquiryForm() {
           kind: 'error',
           message:
             payload.message ||
-            'Unable to submit inquiry right now. Please verify your entries and try again.',
+            (locale === 'ta'
+              ? 'தகவல்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'
+              : 'Unable to submit inquiry right now. Please verify your entries and try again.'),
         });
       }
     } catch {
       setServerFeedback({
         kind: 'error',
         message:
-          'A network error occurred while checking the appointment endpoint. Please try again.',
+          locale === 'ta'
+            ? 'இணைய இணைப்புச் சிக்கல் ஏற்பட்டது. சற்று நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.'
+            : 'A network error occurred while checking the appointment endpoint. Please try again.',
       });
     } finally {
       setIsSubmitting(false);
@@ -102,11 +109,11 @@ export function AppointmentInquiryForm() {
   };
 
   return (
-    <div className="bg-white border border-[var(--hairline-light-strong)] rounded-[4px] p-6 md:p-10">
+    <div className="bg-[#FAF8F3] border border-[var(--hairline-light-strong)] rounded-[2px] p-5 sm:p-6 md:p-10">
       <div className="border-b border-[var(--hairline-light)] pb-5 mb-6 space-y-2">
-        <p className="text-xs uppercase tracking-[0.14em] text-[#6B5836] font-semibold">
-          {locale === 'ta' ? 'ஆலோசனை கோரிக்கை படிவம்' : 'Consultation Request'}
-        </p>
+        <MonoTelemetry className="text-[#6B5836]">
+          {locale === 'ta' ? 'ஆலோசனை கோரிக்கை படிவம்' : 'CONSULTATION REQUEST'}
+        </MonoTelemetry>
         <h2 className="font-serif text-2xl md:text-3xl text-[#123D3A] font-medium">
           {locale === 'ta'
             ? 'நேர முன்பதிவுக்கான விவரங்களைப் பதிவு செய்க'
@@ -118,15 +125,16 @@ export function AppointmentInquiryForm() {
       </div>
 
       {/* Data minimization & medical privacy notice */}
-      <div className="mb-6 p-4 rounded-[4px] bg-[#F5F3ED] border border-[var(--hairline-light)] flex items-start gap-3 text-sm text-[#202523]">
+      <div className="mb-6 p-4 rounded-[2px] bg-[#E1EAE6]/45 border border-[var(--hairline-light)] flex items-start gap-3 text-sm text-[#202523]">
         <Info className="h-5 w-5 text-[#123D3A] shrink-0 mt-0.5" aria-hidden="true" />
         <p>
-          For your privacy, please share only your contact details and preferred timing. Do not submit Aadhaar numbers, diagnostic reports, or photographs of dental conditions.
+          {locale === 'ta'
+            ? 'உங்கள் தனியுரிமைக்காகத் தொடர்பு விவரம் மற்றும் விருப்ப நேரத்தை மட்டும் பகிரவும். ஆதார் எண், மருத்துவ அறிக்கைகள் அல்லது புகைப்படங்களைப் பதிவேற்ற வேண்டாம்.'
+            : 'For your privacy, please share only your contact details and preferred timing. Do not submit Aadhaar numbers, diagnostic reports, or photographs of dental conditions.'}
         </p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
-        {/* Honeypot field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="website-field">Leave empty</label>
           <input
@@ -154,8 +162,10 @@ export function AppointmentInquiryForm() {
               autoComplete="name"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'appointment-name-error' : undefined}
-              className="w-full min-h-[48px] px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-[#202523] placeholder:text-[#4E5955]/70"
-              placeholder="e.g., Karthik Subramanian"
+              className="w-full min-h-[48px] px-3.5 sm:px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-sm sm:text-base text-[#202523] placeholder:text-[#4E5955]/70"
+              placeholder={
+                locale === 'ta' ? 'உதாரணம்: கார்த்திக் சுப்பிரமணியன்' : 'e.g., Karthik Subramanian'
+              }
               {...register('name')}
             />
             {errors.name && (
@@ -186,8 +196,10 @@ export function AppointmentInquiryForm() {
               aria-describedby={
                 errors.contactNumber ? 'appointment-phone-error' : undefined
               }
-              className="w-full min-h-[48px] px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-[#202523] placeholder:text-[#4E5955]/70"
-              placeholder="10-digit mobile or landline"
+              className="w-full min-h-[48px] px-3.5 sm:px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-sm sm:text-base text-[#202523] placeholder:text-[#4E5955]/70"
+              placeholder={
+                locale === 'ta' ? '10 இலக்க கைபேசி எண்' : '10-digit mobile or landline'
+              }
               {...register('contactNumber')}
             />
             {errors.contactNumber && (
@@ -220,7 +232,7 @@ export function AppointmentInquiryForm() {
               aria-describedby={
                 errors.preferredDate ? 'appointment-date-error' : undefined
               }
-              className="w-full min-h-[48px] px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-[#202523]"
+              className="w-full min-h-[48px] px-3.5 sm:px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-sm sm:text-base text-[#202523]"
               {...register('preferredDate')}
             />
             {errors.preferredDate && (
@@ -248,8 +260,10 @@ export function AppointmentInquiryForm() {
               autoComplete="email"
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'appointment-email-error' : undefined}
-              className="w-full min-h-[48px] px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-[#202523]"
-              placeholder="Optional email for callback confirmation"
+              className="w-full min-h-[48px] px-3.5 sm:px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-sm sm:text-base text-[#202523] placeholder:text-[#4E5955]/70"
+              placeholder={
+                locale === 'ta' ? 'தகவல்களுக்கு விருப்ப மின்னஞ்சல்' : 'Optional email for updates'
+              }
               {...register('email')}
             />
             {errors.email && (
@@ -264,26 +278,26 @@ export function AppointmentInquiryForm() {
           </div>
         </div>
 
-        {/* Preferred Time Period */}
+        {/* Preferred Time Period — stacks below lg so tablet 768px never squeezes 3-column radio text */}
         <fieldset className="space-y-3">
           <legend className="text-sm font-semibold text-[#123D3A]">
             {locale === 'ta' ? 'விரும்பும் நேரம்' : 'Preferred Time Period'}{' '}
             <span className="text-[#6B5836]">*</span>
           </legend>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
             {preferredTimePeriodOptions.map((option) => (
               <label
                 key={option.value}
-                className="flex items-start gap-3 p-3.5 rounded-[4px] border border-[var(--hairline-light-strong)] bg-[#F5F3ED]/60 hover:bg-[#E1EAE6]/60 cursor-pointer min-h-[48px]"
+                className="flex items-start gap-3 p-3.5 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white hover:bg-[#E1EAE6]/45 cursor-pointer min-h-[48px] transition-colors"
               >
                 <input
                   type="radio"
                   value={option.value}
-                  className="mt-1 h-4 w-4 accent-[#123D3A]"
+                  className="mt-1 h-4 w-4 accent-[#123D3A] shrink-0"
                   {...register('preferredTimePeriod')}
                 />
                 <span className="text-sm text-[#202523] leading-snug">
-                  {option.label}
+                  {locale === 'ta' ? option.tamilLabel : option.label}
                 </span>
               </label>
             ))}
@@ -296,7 +310,7 @@ export function AppointmentInquiryForm() {
         </fieldset>
 
         {/* General Inquiry Category */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="appointment-topic"
             className="block text-sm font-semibold text-[#123D3A] mb-2"
@@ -307,12 +321,12 @@ export function AppointmentInquiryForm() {
           </label>
           <select
             id="appointment-topic"
-            className="w-full min-h-[48px] px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-[#202523]"
+            className="w-full max-w-full min-h-[48px] px-3 sm:px-4 rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-xs sm:text-base text-[#202523]"
             {...register('topic')}
           >
             {inquiryTopicOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
-                {opt.label}
+                {locale === 'ta' ? opt.tamilLabel : opt.label}
               </option>
             ))}
           </select>
@@ -356,7 +370,7 @@ export function AppointmentInquiryForm() {
               serverFeedback.kind === 'success'
                 ? 'bg-[#E1EAE6] border-[#123D3A] text-[#102523]'
                 : serverFeedback.kind === 'pending'
-                ? 'bg-[#F5F3ED] border-[#B49A70] text-[#202523]'
+                ? 'bg-white border-[#B49A70] text-[#202523]'
                 : 'bg-[#FDF2F0] border-[#8F2D24] text-[#5E1C16]'
             }`}
           >
@@ -380,16 +394,20 @@ export function AppointmentInquiryForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="min-h-[50px] px-8 py-3 rounded-[4px] bg-[#123D3A] text-white font-semibold text-base hover:bg-[#0D2F2D] disabled:opacity-60 transition-colors cursor-pointer"
+            className="w-full sm:w-auto min-h-[48px] px-6 sm:px-8 py-3 rounded-[4px] bg-[#123D3A] text-white font-semibold text-sm sm:text-base hover:bg-[#0D2F2D] disabled:opacity-60 transition-colors cursor-pointer"
           >
             {isSubmitting
-              ? 'Validating Request…'
+              ? locale === 'ta'
+                ? 'சரிபார்க்கப்படுகிறது…'
+                : 'Validating Request…'
               : locale === 'ta'
               ? 'ஆலோசனை கோரிக்கை அனுப்பவும்'
               : 'Request Consultation Callback'}
           </button>
           <p className="text-xs text-[#4E5955]">
-            Protected by input validation and rate limiting · No invented slot availability
+            {locale === 'ta'
+              ? 'கிளினிக் வரவேற்பறை நேரடியாக உறுதி செய்த பின்னரே நேரம் இறுதியாகும்'
+              : 'Protected submission · Exact consultation timings confirmed directly by clinic staff'}
           </p>
         </div>
       </form>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
+import { PageIntroClient } from '@/components/layout/PageIntroClient';
 import {
   buildBreadcrumbJsonLd,
   type BreadcrumbEntry,
@@ -8,27 +8,38 @@ import {
 interface PageIntroProps {
   readonly breadcrumbs: readonly BreadcrumbEntry[];
   readonly eyebrow: string;
+  readonly tamilEyebrow?: string;
   readonly title: string;
+  readonly tamilTitle?: string;
   readonly lead: string;
+  readonly tamilLead?: string;
+  readonly folioCode?: string;
 }
 
-export function PageIntro({ breadcrumbs, eyebrow, title, lead }: PageIntroProps) {
+export function PageIntro({
+  breadcrumbs,
+  eyebrow,
+  tamilEyebrow,
+  title,
+  tamilTitle,
+  lead,
+  tamilLead,
+  folioCode,
+}: PageIntroProps) {
   const breadcrumbLd = buildBreadcrumbJsonLd(breadcrumbs);
 
   return (
-    <section className="border-b border-[var(--hairline-light)] bg-[#ECE8DD]/45 pt-10 pb-12 md:pt-14 md:pb-16">
-      <div className="editorial-container">
-        <Breadcrumbs items={breadcrumbs} />
-        <div className="max-w-3xl space-y-4">
-          <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#6B5836]">
-            {eyebrow}
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.4rem] font-medium leading-[1.08] text-[#123D3A]">
-            {title}
-          </h1>
-          <p className="text-lg leading-relaxed text-[#202523]">{lead}</p>
-        </div>
-      </div>
+    <section className="border-b border-[var(--hairline-light)] bg-[#ECE8DD]/45 surface-paper-grid pt-7 pb-9 md:pt-11 md:pb-12">
+      <PageIntroClient
+        breadcrumbs={breadcrumbs}
+        eyebrow={eyebrow}
+        tamilEyebrow={tamilEyebrow}
+        title={title}
+        tamilTitle={tamilTitle}
+        lead={lead}
+        tamilLead={tamilLead}
+        folioCode={folioCode}
+      />
 
       <script
         type="application/ld+json"

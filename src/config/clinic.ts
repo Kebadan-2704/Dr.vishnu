@@ -154,46 +154,71 @@ export const clinicGovernanceRecord = {
       {
         id: 'cbct',
         name: 'Cone Beam Computed Tomography (CBCT)',
+        tamilName: 'முப்பரிமாண பல் ஸ்கேன் (CBCT)',
         plainDescription:
           'Three-dimensional cross-sectional imaging used selectively when standard two-dimensional dental radiographs do not provide sufficient anatomical detail.',
+        tamilPlainDescription:
+          'சாதாரண 2D எக்ஸ்-ரே போதாத சிக்கலான சூழ்நிலைகளில் மட்டும் பல்லின் வேர் மற்றும் எலும்பு அமைப்பைத் துல்லியமாக அறியப் பயன்படும் முப்பரிமாணப் பரிசோதனை.',
         clinicalNeedNote:
           'CBCT imaging is recommended only according to individual clinical necessity rather than as a routine requirement for every patient.',
+        tamilClinicalNeedNote:
+          'ஒவ்வொரு நோயாளிக்கும் வழக்கமான கட்டாயமல்ல; மருத்துவத் தேவை உள்ளவர்களுக்கு மட்டுமே பரிந்துரைக்கப்படும்.',
         equipmentModelStatus: 'NOT_PROVIDED',
       },
       {
         id: 'intraoral-scanning',
         name: 'Intraoral Scanning',
+        tamilName: 'டிஜிட்டல் பல் அளவு ஸ்கேனர்',
         plainDescription:
           'Optical surface capture that creates an accurate digital three-dimensional impression of teeth and surrounding tissues without conventional putty trays in appropriate cases.',
+        tamilPlainDescription:
+          'பழைய அச்சு மாவு இல்லாமல், ஒளி கேமரா மூலம் பற்கள் மற்றும் ஈறுகளின் துல்லியமான டிஜிட்டல் 3D வடிவத்தை உருவாக்கும் நவீன கருவி.',
         clinicalNeedNote:
           'Supports clear patient visualization and digital restorative communication.',
+        tamilClinicalNeedNote:
+          'நோயாளிகள் தங்களது பல்லின் நிலையைத் திரையில் தெளிவாகப் பார்க்கவும் சீரமைப்புத் திட்டத்திற்கும் உதவுகிறது.',
         equipmentModelStatus: 'NOT_PROVIDED',
       },
       {
         id: 'guided-surgery',
         name: 'Digitally Guided Surgery',
+        tamilName: 'டிஜிட்டல் வழிகாட்டப்பட்ட அறுவை சிகிச்சை',
         plainDescription:
           'Combines three-dimensional anatomical data with custom-planned surgical templates to support precise implant positioning where clinically indicated.',
+        tamilPlainDescription:
+          '3D எலும்பு அளவுத் தகவல்களின் அடிப்படையில் பிரத்யேக வழிகாட்டி அச்சின் உதவியுடன் இம்பிளான்ட்டைத் துல்லியமாகப் பொருத்தும் முறை.',
         clinicalNeedNote:
           'Supports preoperative preparation and anatomical awareness alongside clinical judgment.',
+        tamilClinicalNeedNote:
+          'அறுவை சிகிச்சைக்கு முன்பே நரம்பு மற்றும் எலும்புப் பாதுகாப்பைத் திட்டமிட உதவுகிறது.',
         equipmentModelStatus: 'NOT_PROVIDED',
       },
       {
         id: 'digital-planning',
         name: 'Digital Treatment Planning',
+        tamilName: 'டிஜிட்டல் சிகிச்சைத் திட்டமிடல்',
         plainDescription:
           'Integrates diagnostic records, digital models, and radiographic perspectives so patients can review options visually before treatment begins.',
+        tamilPlainDescription:
+          'பரிசோதனைத் தரவுகள், டிஜிட்டல் மாதிரிகள் மற்றும் எக்ஸ்-ரே படங்களை ஒருங்கிணைத்து சிகிச்சைத் தேர்வுகளை நோயாளிக்கு முன்னரே விளக்கும் முறை.',
         clinicalNeedNote:
           'Technology informs clinical evaluation rather than replacing professional judgment.',
+        tamilClinicalNeedNote:
+          'தொழில்நுட்பம் மருத்துவரின் நேரடி பரிசோதனைக்குத் துணைநிற்குமே தவிர அதற்கு மாற்றாகாது.',
         equipmentModelStatus: 'NOT_PROVIDED',
       },
       {
         id: 'sterilization',
         name: 'Structured Sterilization Practices',
+        tamilName: 'ஒழுங்குபடுத்தப்பட்ட கிருமி நீக்க முறைகள்',
         plainDescription:
           'Dedicated instrument reprocessing, packaging, and hygiene protocols aligned with contemporary infection-control standards.',
+        tamilPlainDescription:
+          'தனித்தனியான கருவி சுத்திகரிப்பு, சீல் செய்யப்பட்ட பாக்கெட்டுகள் மற்றும் நவீன ஆட்டோகிளேவ் கிருமி நீக்க நடைமுறைகள்.',
         clinicalNeedNote:
           'Rigorous clinical hygiene is maintained across instruments and operatory surfaces without making absolute or zero-risk claims.',
+        tamilClinicalNeedNote:
+          'மருத்துவ நெறிமுறைகளுக்கு உட்பட்டு உயர்ந்த சுகாதாரத் தரம் தொடர்ந்து பராமரிக்கப்படுகிறது.',
         equipmentModelStatus: 'NOT_PROVIDED',
       },
     ] as const,

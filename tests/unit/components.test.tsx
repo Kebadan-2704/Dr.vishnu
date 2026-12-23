@@ -5,9 +5,22 @@ import { ToothAnatomyExplorer } from '@/components/three/ToothAnatomyExplorer';
 import { CbctEducationalDiagram } from '@/components/medical/CbctEducationalDiagram';
 import { DigitalScanVisualizer } from '@/components/medical/DigitalScanVisualizer';
 import { FaqExplorer } from '@/components/sections/FaqExplorer';
+import { HeroPrecisionInstrument } from '@/components/sections/HeroPrecisionInstrument';
 import { LocaleProvider } from '@/hooks/use-locale';
 
 describe('Interactive Medical & Educational Components', () => {
+  it('switches hero precision instrument calibration modes cleanly', () => {
+    render(
+      <LocaleProvider>
+        <HeroPrecisionInstrument />
+      </LocaleProvider>
+    );
+
+    expect(screen.getByText(/PULP CHAMBER · APICAL SEAL/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /03.*Digital Plan/i }));
+    expect(screen.getByText(/OPTICAL MESH · SELECTIVE CBCT/i)).toBeInTheDocument();
+  });
+
   it('switches tooth anatomy layers and toggles cross-section accessibly', () => {
     render(<ToothAnatomyExplorer />);
 
@@ -22,13 +35,17 @@ describe('Interactive Medical & Educational Components', () => {
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('switches CBCT planes and updates explanation', () => {
+  it('switches CBCT planes and updates depth slice millimeter readout', () => {
     render(<CbctEducationalDiagram />);
 
     fireEvent.click(screen.getByRole('tab', { name: 'Sagittal View' }));
     expect(
       screen.getByText(/Side-to-side longitudinal slice/i)
     ).toBeInTheDocument();
+
+    const depthSlider = screen.getByLabelText(/Slice Depth/i);
+    fireEvent.change(depthSlider, { target: { value: '2' } });
+    expect(screen.getByText(/X-AXIS OFFSET: \+2\.0 MM/i)).toBeInTheDocument();
   });
 
   it('updates intraoral scan progression percentage', () => {

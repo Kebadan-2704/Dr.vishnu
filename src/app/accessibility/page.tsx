@@ -51,7 +51,7 @@ export default function AccessibilityPage() {
               Feedback &amp; Support
             </h2>
             <p>
-              If any element of this website poses a barrier to reading or requesting a consultation, please let Bellie Dental Clinic reception know once clinic contact details are published so we can assist you and improve the experience.
+              If any page or interactive visualizer presents a barrier to reading, navigation, or submitting an appointment inquiry, visitors are welcome to share feedback in person with our reception team at 28, Cowley Brown Road, R.S. Puram, Coimbatore, or through our verified reception contact channels so we can assist immediately.
             </p>
           </section>
         </div>

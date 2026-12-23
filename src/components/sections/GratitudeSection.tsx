@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { MonoTelemetry } from '@/components/typography/MonoTelemetry';
 import { useLocale } from '@/hooks/use-locale';
 
 export function GratitudeSection() {
@@ -9,24 +10,29 @@ export function GratitudeSection() {
   return (
     <section
       aria-labelledby="gratitude-heading"
-      className="editorial-section border-b border-[var(--hairline-light)] bg-[#123D3A] text-[#F5F3ED]"
+      className="editorial-section border-b border-[var(--hairline-dark)] bg-[#102523] text-[#F5F3ED] relative overflow-hidden"
     >
-      <div className="editorial-container">
-        <div className="max-w-3xl mx-auto text-center space-y-6">
-          <p className="text-xs uppercase tracking-[0.16em] font-semibold text-[#DECAA6]">
+      {/* Subtle architectural frame lines */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-6 border border-[var(--hairline-dark)] hidden md:block" />
+
+      <div className="editorial-container relative z-10">
+        <div className="max-w-3xl mx-auto text-center space-y-6 py-4">
+          <MonoTelemetry className="text-[#DECAA6]">
             {dict.gratitudeEyebrow}
-          </p>
+          </MonoTelemetry>
           <h2 id="gratitude-heading" className="sr-only">
             {locale === 'ta' ? 'நன்றி தெரிவிப்பு' : 'Acknowledgements and gratitude'}
           </h2>
-          <p className="font-serif text-2xl sm:text-3xl md:text-[2.25rem] leading-[1.32] text-white">
+          <p className="font-serif text-2xl sm:text-3xl md:text-[2.35rem] leading-[1.3] text-white">
             &ldquo;{dict.gratitudeBody}&rdquo;
           </p>
-          <div className="pt-2">
-            <span className="inline-block h-px w-16 bg-[#B49A70]" aria-hidden="true" />
+          <div className="pt-2 flex items-center justify-center gap-3">
+            <span className="inline-block h-px w-12 bg-[#B49A70]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B49A70]" aria-hidden="true" />
+            <span className="inline-block h-px w-12 bg-[#B49A70]" aria-hidden="true" />
           </div>
           <p className="text-sm text-[#C9D8D3]">
-            Dr. Vishnu &amp; the Bellie Dental Clinic team, Coimbatore
+            {dict.gratitudeAttribution}
           </p>
         </div>
       </div>

@@ -3,11 +3,15 @@ import type { GovernedFact } from '@/types/governance';
 export interface FamilyMemberRecord {
   readonly id: string;
   readonly name: string;
+  readonly tamilName: string;
   readonly relation: string;
+  readonly tamilRelation: string;
   readonly generationLabel: string;
+  readonly tamilGenerationLabel: string;
   readonly status: GovernedFact<string>['status'];
   readonly publiclyPublishable: boolean;
   readonly summary: string;
+  readonly tamilSummary: string;
   readonly permissionToPublishPortrait: boolean;
   readonly verificationNote: string;
 }
@@ -15,8 +19,11 @@ export interface FamilyMemberRecord {
 export interface TimelineMilestone {
   readonly id: string;
   readonly periodLabel: string;
+  readonly tamilPeriodLabel: string;
   readonly title: string;
+  readonly tamilTitle: string;
   readonly summary: string;
+  readonly tamilSummary: string;
   readonly status: GovernedFact<string>['status'];
   readonly assetStatus: 'AWAITING_ARCHIVAL_ASSET' | 'TEXT_ONLY';
   readonly verificationNote: string;
@@ -196,12 +203,17 @@ export const familyLegacyRecords: readonly FamilyMemberRecord[] = [
   {
     id: 'dr-k-n-sengottaiyan',
     name: 'Dr. K. N. Sengottaiyan',
+    tamilName: 'டாக்டர் கே. என். செங்கோட்டையன்',
     relation: 'Grandfather',
+    tamilRelation: 'தாத்தா',
     generationLabel: 'First Generation',
+    tamilGenerationLabel: 'முதல் தலைமுறை',
     status: 'CLIENT_PROVIDED',
     publiclyPublishable: true,
     summary:
       'A respected physician whose dedication to medical responsibility and community service shaped the family ethos carried across generations.',
+    tamilSummary:
+      'மருத்துவப் பொறுப்பும் சமூகச் சேவையும் கொண்ட இவரது வாழ்க்கை, குடும்பம் முழுவதும் மருத்துவ அறநெறிக்கான அடித்தளத்தை உருவாக்கியது.',
     permissionToPublishPortrait: false,
     verificationNote:
       'Name and relationship supplied by client. Do not assign unverified specialties, dates, or institutional titles; portrait permission pending.',
@@ -209,12 +221,17 @@ export const familyLegacyRecords: readonly FamilyMemberRecord[] = [
   {
     id: 'dr-k-s-sridhar',
     name: 'Dr. K. S. Sridhar',
+    tamilName: 'டாக்டர் கே. எஸ். ஸ்ரீதர்',
     relation: 'Father',
+    tamilRelation: 'தந்தை',
     generationLabel: 'Second Generation',
+    tamilGenerationLabel: 'இரண்டாம் தலைமுறை',
     status: 'CLIENT_PROVIDED',
     publiclyPublishable: true,
     summary:
       'Exemplified clinical discipline and steady human compassion, instilling in Dr. Vishnu an enduring respect for ethical practice and attentive listening.',
+    tamilSummary:
+      'மருத்துவ ஒழுங்கும் கனிவான அணுகுமுறையும் கொண்டு, மருத்துவர் விஷ்ணுவிற்கு அறநெறி மற்றும் கவனமான நோயாளர் பராமரிப்பைக் கற்பித்தார்.',
     permissionToPublishPortrait: false,
     verificationNote:
       'Name and relationship supplied by client. Do not assign unverified specialties, dates, or institutional titles; portrait permission pending.',
@@ -222,12 +239,17 @@ export const familyLegacyRecords: readonly FamilyMemberRecord[] = [
   {
     id: 'dr-vishnu',
     name: 'Dr. Vishnu',
+    tamilName: 'மருத்துவர் விஷ்ணு',
     relation: 'Dental Surgeon',
+    tamilRelation: 'பல் அறுவை சிகிச்சை நிபுணர்',
     generationLabel: 'Third Generation',
+    tamilGenerationLabel: 'மூன்றாம் தலைமுறை',
     status: 'VERIFIED',
     publiclyPublishable: true,
     summary:
       'Carries forward generational medical values alongside contemporary digital workflows at Bellie Dental Clinic in Coimbatore.',
+    tamilSummary:
+      'தலைமுறை மருத்துவ அறநெறிகளுடன் நவீன டிஜிட்டல் பல் மருத்துவ முறைகளை இணைத்து கோவை பெல்லி டென்டல் கிளினிக்கில் பணியாற்றுகிறார்.',
     permissionToPublishPortrait: false,
     verificationNote: 'Working professional identity confirmed; authentic portrait pending.',
   },
@@ -237,9 +259,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'bellie-foundation',
     periodLabel: 'Late 1960s',
+    tamilPeriodLabel: '1960-களின் பிற்பகுதி',
     title: 'Foundation of Bellie Dental Clinic',
+    tamilTitle: 'பெல்லி டென்டல் கிளினிக் நிறுவப்படல்',
     summary:
       'Dr. Capt. R. Bellie establishes Bellie Dental Clinic in Coimbatore, laying a clinical foundation of continuity and patient trust spanning over five decades.',
+    tamilSummary:
+      'டாக்டர் கேப்டன் ஆர். பெல்லி கோவையில் பெல்லி டென்டல் கிளினிக்கை நிறுவி, ஐந்து தசாப்தங்களுக்கும் மேலான நோயாளர் நம்பிக்கைக்கு அடித்தளமிட்டார்.',
     status: 'CLIENT_PROVIDED',
     assetStatus: 'AWAITING_ARCHIVAL_ASSET',
     verificationNote: 'Exact founding year and archival photos pending clinic confirmation.',
@@ -247,9 +273,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'family-medical-values',
     periodLabel: 'Formative Years',
+    tamilPeriodLabel: 'வளர்ச்சிப் பருவம்',
     title: 'Growing Up in a Family of Physicians',
+    tamilTitle: 'மருத்துவக் குடும்பப் பின்னணி',
     summary:
       'As the grandson of Dr. K. N. Sengottaiyan and son of Dr. K. S. Sridhar, Dr. Vishnu absorbs a lifelong respect for medical ethics, humility, and steady patient care.',
+    tamilSummary:
+      'டாக்டர் கே. என். செங்கோட்டையனின் பேரனாகவும் டாக்டர் கே. எஸ். ஸ்ரீதரின் மகனாகவும் வளர்ந்ததால் மருத்துவ அறமும் பணிவும் இயல்பாக அமைந்தன.',
     status: 'CLIENT_PROVIDED',
     assetStatus: 'AWAITING_ARCHIVAL_ASSET',
     verificationNote: 'Family biographies and archival portraits pending formal consent.',
@@ -257,9 +287,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'undergraduate-training',
     periodLabel: 'Undergraduate Education',
+    tamilPeriodLabel: 'இளங்கலைப் பயிற்சி',
     title: 'Foundations in Dental Surgery',
+    tamilTitle: 'பல் அறுவை சிகிச்சையில் அடிப்படைப் பயிற்சி',
     summary:
       'Completes undergraduate dental education, building clinical discipline in restorative anatomy and preventive oral health.',
+    tamilSummary:
+      'பல் உடற்கூறியல், தடுப்புப் பராமரிப்பு மற்றும் சீரமைப்பு முறைகளில் அடிப்படை மருத்துவப் பயிற்சியை நிறைவு செய்தார்.',
     status: 'CONFLICTING',
     assetStatus: 'TEXT_ONLY',
     verificationNote:
@@ -268,9 +302,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'postgraduate-focus',
     periodLabel: 'Postgraduate Training',
+    tamilPeriodLabel: 'முதுகலைப் பயிற்சி',
     title: 'Focus on Conservative Care & Endodontics',
+    tamilTitle: 'பல் பாதுகாப்பு & வேர் சிகிச்சைத் துறை',
     summary:
       'Pursues advanced postgraduate study centered on tooth preservation, root canal therapy, and conservative restorative principles.',
+    tamilSummary:
+      'இயற்கைப் பற்களைப் பாதுகாத்தல், வேர் சிகிச்சை மற்றும் நுண்ணிய சீரமைப்பு முறைகளில் முதுகலைப் பயிற்சி பெற்றார்.',
     status: 'PENDING_VERIFICATION',
     assetStatus: 'TEXT_ONLY',
     verificationNote:
@@ -279,9 +317,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'chennai-consultancy',
     periodLabel: 'Chennai Practice Years',
+    tamilPeriodLabel: 'சென்னை மருத்துவப் பணி',
     title: 'Consultant Clinical Experience',
+    tamilTitle: 'சிறப்பு ஆலோசனை மருத்துவ அனுபவம்',
     summary:
       'Practices in Chennai as a visiting endodontic consultant across dental practices, handling complex tooth-preservation cases and honing clinical judgment.',
+    tamilSummary:
+      'சென்னையில் பல்வேறு பல் மருத்துவமனைகளில் சிறப்பு வேர் சிகிச்சை ஆலோசகராகப் பணியாற்றி சிக்கலான சிகிச்சைகளில் அனுபவம் பெற்றார்.',
     status: 'CLIENT_PROVIDED',
     assetStatus: 'TEXT_ONLY',
     verificationNote: 'Clinic list and exact duration pending client confirmation.',
@@ -289,9 +331,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'coimbatore-transition',
     periodLabel: 'Coimbatore Chapter',
+    tamilPeriodLabel: 'கோயம்புத்தூர் அத்தியாயம்',
     title: 'Continuing the Heritage at Bellie Dental Clinic',
+    tamilTitle: 'பெல்லி டென்டல் கிளினிக்கின் மரபைத் தொடர்தல்',
     summary:
       'Transitions to Bellie Dental Clinic in R.S. Puram, Coimbatore, honoring the clinic’s longstanding principles while expanding clinical capabilities.',
+    tamilSummary:
+      'கோவை ஆர்.எஸ். புரம் பெல்லி டென்டல் கிளினிக்கில் பாரம்பரிய நெறிமுறைகளை மதித்து நவீன சிகிச்சை முறைகளை விரிவுபடுத்தினார்.',
     status: 'CLIENT_PROVIDED',
     assetStatus: 'AWAITING_ARCHIVAL_ASSET',
     verificationNote: 'Exact transition year pending confirmation.',
@@ -299,9 +345,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'digital-dentistry-era',
     periodLabel: 'Digital Integration',
+    tamilPeriodLabel: 'டிஜிட்டல் மருத்துவ இணைப்பு',
     title: 'Integrating Modern Diagnostic & Guided Workflows',
+    tamilTitle: 'நவீன டிஜிட்டல் பரிசோதனை & வழிகாட்டப்பட்ட சிகிச்சை',
     summary:
       'Incorporates Cone Beam Computed Tomography (CBCT), intraoral scanning, and digitally guided planning to support clarity, accuracy, and patient communication.',
+    tamilSummary:
+      'CBCT முப்பரிமாணப் பரிசோதனை, டிஜிட்டல் ஸ்கேனர் மற்றும் வழிகாட்டப்பட்ட சிகிச்சைத் திட்டமிடல் மூலம் துல்லியத்தை மேம்படுத்தினார்.',
     status: 'CLIENT_PROVIDED',
     assetStatus: 'AWAITING_ARCHIVAL_ASSET',
     verificationNote: 'Equipment make/model and installation dates pending clinic input.',
@@ -309,9 +359,13 @@ export const journeyMilestones: readonly TimelineMilestone[] = [
   {
     id: 'continuous-improvement',
     periodLabel: 'Ongoing',
+    tamilPeriodLabel: 'தொடர் பயணம்',
     title: 'Continuous Learning & Patient-Centered Care',
+    tamilTitle: 'தொடர் கற்றல் & நோயாளர் நலன் சார்ந்த சிகிச்சை',
     summary:
       'Continues refining clinical workflows, sterilization discipline, and plain-language patient education with a commitment to steady improvement.',
+    tamilSummary:
+      'சுத்திகரிப்பு ஒழுங்கு, எளிய மொழி நோயாளர் விளக்கம் மற்றும் மருத்துவ மேம்பாட்டில் தொடர்ந்து கவனம் செலுத்தி வருகிறார்.',
     status: 'CLIENT_PROVIDED',
     assetStatus: 'TEXT_ONLY',
     verificationNote: 'Ongoing practice mission.',

@@ -56,6 +56,7 @@ export default async function ArticleDetailPage({
         eyebrow={`${article.category} · ${article.readingTimeMinutes} min read`}
         title={article.title}
         lead={article.excerpt}
+        folioCode={`GUIDE · ${article.readingTimeMinutes} MIN READ`}
       />
 
       <article className="editorial-section">

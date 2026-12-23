@@ -1,19 +1,33 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import type { TimelineMilestone } from '@/config/doctor';
+import { KineticHeading } from '@/components/typography/KineticHeading';
+import { MonoTelemetry } from '@/components/typography/MonoTelemetry';
 import { useLocale } from '@/hooks/use-locale';
+
+const LazyGsapTimelineSpine = dynamic(
+  () =>
+    import('@/components/motion/GsapTimelineSpine').then(
+      (mod) => mod.GsapTimelineSpine
+    ),
+  { ssr: false }
+);
 
 interface HeritageTimelineSectionProps {
   readonly milestones: readonly TimelineMilestone[];
+  readonly showSectionIndex?: boolean;
 }
 
 export function HeritageTimelineSection({
   milestones,
+  showSectionIndex = true,
 }: HeritageTimelineSectionProps) {
-  const { dict } = useLocale();
+  const { locale, dict } = useLocale();
   const sectionRef = useRef<HTMLElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
+  const [enableSpineAnimation, setEnableSpineAnimation] = useState(false);
 
   useEffect(() => {
     if (
@@ -25,65 +39,22 @@ export function HeritageTimelineSection({
     }
 
     const sectionEl = sectionRef.current;
-    if (!sectionEl) return;
-
-    let active = true;
-    let revertFn: (() => void) | undefined;
-
-    const initScrollTrigger = async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import('gsap'),
-        import('gsap/ScrollTrigger'),
-      ]);
-      if (!active || !sectionRef.current || !progressRef.current) return;
-
-      gsap.registerPlugin(ScrollTrigger);
-      const ctx = gsap.context(() => {
-        if (progressRef.current && sectionRef.current) {
-          gsap.fromTo(
-            progressRef.current,
-            { scaleY: 0 },
-            {
-              scaleY: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top 65%',
-                end: 'bottom 75%',
-                scrub: 0.4,
-              },
-            }
-          );
-        }
-      }, sectionRef);
-
-      revertFn = () => ctx.revert();
-    };
-
-    if (typeof IntersectionObserver === 'undefined') {
-      void initScrollTrigger();
-    } else {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            observer.disconnect();
-            void initScrollTrigger();
-          }
-        },
-        { rootMargin: '320px' }
-      );
-      observer.observe(sectionEl);
-      return () => {
-        active = false;
-        observer.disconnect();
-        revertFn?.();
-      };
+    if (!sectionEl || typeof IntersectionObserver === 'undefined') {
+      return;
     }
 
-    return () => {
-      active = false;
-      revertFn?.();
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          setEnableSpineAnimation(true);
+        }
+      },
+      { rootMargin: '160px' }
+    );
+
+    observer.observe(sectionEl);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -92,93 +63,85 @@ export function HeritageTimelineSection({
       aria-labelledby="heritage-timeline-heading"
       className="editorial-section border-b border-[var(--hairline-light)] bg-[#F5F3ED]"
     >
+      {enableSpineAnimation && (
+        <LazyGsapTimelineSpine
+          sectionRef={sectionRef}
+          progressRef={progressRef}
+        />
+      )}
+
       <div className="editorial-container">
-        <div className="max-w-2xl space-y-3 mb-12">
-          <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#6B5836]">
-            {dict.timelineEyebrow}
-          </p>
-          <h2
-            id="heritage-timeline-heading"
-            className="font-serif text-[length:var(--text-h2)] font-medium leading-[1.12] text-[#123D3A]"
-          >
-            {dict.timelineHeadline}
-          </h2>
-          <p className="text-base text-[#4E5955]">
-            A verified milestone outline reflecting family medical values, clinical training, and Bellie Dental Clinic’s ongoing evolution. Incomplete historical years remain unnumbered until archival verification.
-          </p>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Sticky Editorial Index Anchor */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+            <div className="flex items-center gap-3">
+              <MonoTelemetry className="text-[#6B5836]">
+                {showSectionIndex ? '04' : 'CHRONICLE'}
+              </MonoTelemetry>
+              <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#6B5836]">
+                {dict.timelineEyebrow}
+              </p>
+            </div>
+            <KineticHeading
+              as="h2"
+              id="heritage-timeline-heading"
+              className="font-serif text-[length:var(--text-h2)] font-medium leading-[1.09] text-[#123D3A]"
+            >
+              {dict.timelineHeadline}
+            </KineticHeading>
+            <p className="text-base leading-relaxed text-[#4E5955]">
+              {dict.timelineSubtitle}
+            </p>
+            <p className="pt-2 border-t border-[var(--hairline-light)] text-xs text-[#4E5955] leading-relaxed">
+              {dict.timelineDateNote}
+            </p>
+          </div>
 
-        {/* Desktop Staggered Editorial Spine (lg+) */}
-        <div className="hidden lg:block relative">
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-[var(--hairline-light)]"
-          />
-          <div
-            ref={progressRef}
-            aria-hidden="true"
-            className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-[#B49A70] origin-top"
-          />
+          {/* Right Architectural Chronicle with Subpixel-Centered Vertical Spine */}
+          <div className="lg:col-span-8 relative pl-7 sm:pl-10">
+            <div
+              aria-hidden="true"
+              className="absolute left-[11px] sm:left-[15px] -translate-x-1/2 top-2 bottom-2 w-px bg-[var(--hairline-light)]"
+            />
+            <div
+              ref={progressRef}
+              aria-hidden="true"
+              className="hidden lg:block absolute left-[11px] sm:left-[15px] -translate-x-1/2 top-2 bottom-2 w-[2px] bg-[#B49A70] origin-top"
+            />
 
-          <ol className="space-y-10">
-            {milestones.map((item, idx) => {
-              const leftSide = idx % 2 === 0;
-              return (
+            <ol className="divide-y divide-[var(--hairline-light)] border-y border-[var(--hairline-light)]">
+              {milestones.map((item, idx) => (
                 <li
                   key={item.id}
-                  className="grid grid-cols-12 items-start gap-8 relative"
+                  className="relative py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
                 >
-                  <div
-                    className={
-                      leftSide
-                        ? 'col-span-5 text-right pr-4'
-                        : 'col-span-5 col-start-8 pl-4'
-                    }
-                  >
-                    <div className="border border-[var(--hairline-light)] bg-white p-6 rounded-[4px] text-left">
-                      <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#6B5836]">
-                        {item.periodLabel}
-                      </p>
-                      <h3 className="mt-1.5 font-serif text-2xl text-[#123D3A] font-medium">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2.5 text-[15px] leading-relaxed text-[#202523]">
-                        {item.summary}
-                      </p>
-                    </div>
-                  </div>
                   <span
                     aria-hidden="true"
-                    className="absolute left-1/2 top-7 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[#123D3A] bg-[#F5F3ED]"
+                    className="absolute -left-[17px] sm:-left-[25px] -translate-x-1/2 top-7 h-2.5 w-2.5 rounded-full border-[1.5px] border-[#123D3A] bg-[#F5F3ED]"
                   />
-                </li>
-              );
-            })}
-          </ol>
-        </div>
 
-        {/* Mobile Chronological Spine (< lg) */}
-        <ol className="lg:hidden relative border-l border-[#B49A70] pl-6 space-y-6">
-          {milestones.map((item) => (
-            <li key={item.id} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[31px] top-2 h-3 w-3 rounded-full border-2 border-[#123D3A] bg-[#F5F3ED]"
-              />
-              <div className="border border-[var(--hairline-light)] bg-white p-5 rounded-[4px]">
-                <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#6B5836]">
-                  {item.periodLabel}
-                </p>
-                <h3 className="mt-1 font-serif text-xl text-[#123D3A] font-medium">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#202523]">
-                  {item.summary}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+                  <div className="md:col-span-4 flex items-center gap-2.5">
+                    <MonoTelemetry className="text-[#6B5836]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </MonoTelemetry>
+                    <span className="text-xs uppercase tracking-[0.12em] font-semibold text-[#6B5836]">
+                      {locale === 'ta' ? item.tamilPeriodLabel : item.periodLabel}
+                    </span>
+                  </div>
+
+                  <div className="md:col-span-8 space-y-1.5">
+                    <h3 className="font-serif text-2xl text-[#123D3A] font-medium">
+                      {locale === 'ta' ? item.tamilTitle : item.title}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-[#202523]">
+                      {locale === 'ta' ? item.tamilSummary : item.summary}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
   );

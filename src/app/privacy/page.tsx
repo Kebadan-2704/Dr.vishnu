@@ -58,7 +58,7 @@ export default function PrivacyPage() {
               4. Data Retention &amp; Patient Rights
             </h2>
             <p>
-              Once live reception delivery is enabled by the clinic, consultation inquiry messages are retained only as long as reasonably necessary to schedule and coordinate the requested visit (recommended retention ceiling: 90 days for unscheduled inquiry logs, subject to clinic administration policy and applicable Indian data protection law). You may request correction or deletion of inquiry records directly via clinic reception once contact channels are published.
+              Consultation inquiry records are retained solely for scheduling coordination (subject to a 90-day inquiry retention ceiling under applicable Indian data-protection standards). Patients and visitors may request review, correction, or erasure of submitted inquiry details through Bellie Dental Clinic reception at 28, Cowley Brown Road, R.S. Puram, Coimbatore, or via published clinic contact channels.
             </p>
           </section>
         </div>

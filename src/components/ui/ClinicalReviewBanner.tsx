@@ -11,14 +11,14 @@ export function ClinicalReviewBanner({ review, disclaimer }: GovernanceNoticePro
   return (
     <aside
       aria-label="Clinical content review status"
-      className="border border-[var(--hairline-light-strong)] bg-[#ECE8DD]/75 rounded-[4px] p-4 md:p-5 text-sm text-[#202523]"
+      className="border-l-2 border-[#B49A70] bg-[#FAF8F3] border-y border-r border-y-[var(--hairline-light)] border-r-[var(--hairline-light)] rounded-[2px] p-3.5 sm:p-4 text-xs sm:text-sm text-[#202523]"
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2.5 sm:gap-3">
         <ShieldAlert
-          className="h-5 w-5 text-[#123D3A] shrink-0 mt-0.5"
+          className="h-4 w-4 sm:h-5 sm:w-5 text-[#123D3A] shrink-0 mt-0.5"
           aria-hidden="true"
         />
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <p className="font-semibold text-[#123D3A]">
             {review.reviewStatus === 'APPROVED'
               ? `Clinically reviewed by ${review.reviewerLabel}${

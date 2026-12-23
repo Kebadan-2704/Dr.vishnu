@@ -2,38 +2,43 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { AuthenticAssetPlaceholder } from '@/components/ui/AuthenticAssetPlaceholder';
+import { MonoTelemetry } from '@/components/typography/MonoTelemetry';
 
 export const metadata: Metadata = {
   title: 'Professional & Clinic Gallery',
   description:
-    'Photographic archive and clinic showcase status for Dr. Vishnu and Bellie Dental Clinic in Coimbatore.',
+    'Photographic archive and clinic showcase for Dr. Vishnu and Bellie Dental Clinic in Coimbatore.',
   alternates: { canonical: '/gallery' },
 };
 
 const plannedGallerySlots = [
   {
-    code: 'DR-VISHNU-01',
+    code: 'PLATE 01',
+    refId: 'Clinical Portraits',
     title: 'Dr. Vishnu — Clinical & Editorial Portraits',
     caption:
-      'High-resolution portraits taken at Bellie Dental Clinic. No stock photographs or generated portraits are ever substituted.',
+      'Authentic portraits photographed at Bellie Dental Clinic, curated directly without synthetic or stock substitutions.',
   },
   {
-    code: 'HERITAGE-1960S',
+    code: 'PLATE 02',
+    refId: 'Clinic Heritage',
     title: 'Bellie Dental Clinic Archival Photographs',
     caption:
-      'Historical clinic photographs and founder memorabilia documenting five decades in R.S. Puram, pending archival digitization.',
+      'Historical clinic records and founder memorabilia documenting more than five decades in R.S. Puram.',
   },
   {
-    code: 'CLINIC-SPACES',
+    code: 'PLATE 03',
+    refId: 'Patient Spaces',
     title: 'Reception, Operatory & Sterilization Spaces',
     caption:
-      'Authentic interior photography and optional 360-degree panoramic views to be added once supplied by the clinic.',
+      'Real interior documentation highlighting patient comfort seating, lighting, and clinical hygiene zones.',
   },
   {
-    code: 'EQUIPMENT-SUITE',
+    code: 'PLATE 04',
+    refId: 'Diagnostic Suite',
     title: 'Digital Imaging & Scanner Installations',
     caption:
-      'Real photographs of CBCT and intraoral scanning hardware installed at Bellie Dental Clinic.',
+      'Authentic documentation of diagnostic imaging and intraoral optical scanning installations at the clinic.',
   },
 ] as const;
 
@@ -46,33 +51,45 @@ export default function GalleryPage() {
           { name: 'Gallery', path: '/gallery' },
         ]}
         eyebrow="Authentic Visual Archive"
+        tamilEyebrow="நம்பகமான காட்சித் தொகுப்பு"
         title="Clinic & Heritage Gallery"
-        lead="Committed strictly to real photography of Dr. Vishnu, his clinical workspace, and Bellie Dental Clinic’s archival history."
+        tamilTitle="கிளினிக் & பாரம்பரிய புகைப்படத் தொகுப்பு"
+        lead="Dedicated strictly to genuine photography of Dr. Vishnu, clinical workspaces, and Bellie Dental Clinic’s archival history."
+        tamilLead="மருத்துவர் விஷ்ணு, சிகிச்சை அறைகள் மற்றும் பெல்லி டென்டல் கிளினிக்கின் உண்மையான புகைப்படத் தொகுப்பிற்கான பகுதி."
+        folioCode="ARCHIVE · 04 PLATES"
       />
 
       <section className="editorial-section">
-        <div className="editorial-container space-y-8">
-          <div className="border border-[var(--hairline-light-strong)] bg-[#ECE8DD]/70 rounded-[4px] p-5 text-sm text-[#202523]">
-            <strong>Authenticity Policy:</strong> AI-generated clinical interiors, stock medical models, and unapproved patient or family photographs are intentionally excluded. Each frame below maps directly to real assets documented in <code>docs/asset-requirements.md</code>.
+        <div className="editorial-container space-y-10">
+          <div className="border-l-2 border-[#B49A70] bg-[#FAF8F3] px-5 py-4 text-sm text-[#202523]">
+            <strong>Photographic Authenticity Commitment:</strong> Bellie Dental Clinic publishes only genuine clinic, doctor, and archival photographs. Stock imagery and synthetic interior renders are never substituted as authentic practice records.
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {plannedGallerySlots.map((slot) => (
-              <div key={slot.code} className="space-y-2">
+              <div key={slot.code} className="space-y-3 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--hairline-light)] pb-2">
+                  <MonoTelemetry className="text-[#6B5836]">
+                    {slot.code} · {slot.refId}
+                  </MonoTelemetry>
+                  <MonoTelemetry className="text-[#4E5955]">
+                    IN PREPARATION
+                  </MonoTelemetry>
+                </div>
                 <AuthenticAssetPlaceholder
                   title={slot.title}
                   caption={slot.caption}
                   referenceCode={slot.code}
-                  aspectClass="aspect-[16/10]"
+                  aspectClass="min-h-[205px] sm:aspect-[16/10]"
                 />
               </div>
             ))}
           </div>
 
-          <div className="pt-4">
+          <div className="pt-2">
             <Link
               href="/contact"
-              className="min-h-[46px] px-6 py-2.5 inline-flex items-center rounded-[4px] bg-[#123D3A] text-white text-sm font-semibold"
+              className="min-h-[46px] px-6 py-2.5 inline-flex items-center rounded-[4px] bg-[#123D3A] text-white text-sm font-semibold hover:bg-[#0D2F2D]"
             >
               Clinic details &amp; directions
             </Link>

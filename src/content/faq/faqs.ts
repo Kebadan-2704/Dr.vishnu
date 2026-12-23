@@ -11,6 +11,7 @@ export interface GlossaryTerm {
   readonly term: string;
   readonly tamilTerm: string;
   readonly definition: string;
+  readonly tamilDefinition: string;
 }
 
 export const clinicFaqs: readonly FaqItem[] = [
@@ -82,35 +83,47 @@ export const dentalGlossary: readonly GlossaryTerm[] = [
     tamilTerm: 'பல் எனாமல் (வெளிப்புற கடின அடுக்கு)',
     definition:
       'The mineralized outer shell covering the crown of a tooth, protecting deeper layers from daily chewing wear and temperature shifts.',
+    tamilDefinition:
+      'பல்லின் வெளிப்புறத்தை மூடியுள்ள மிகவும் கடினமான பாதுகாப்பு அடுக்கு; வெப்பம் மற்றும் மெல்லும் தேய்மானத்திலிருந்து உள் அடுக்குகளைக் காக்கிறது.',
   },
   {
     term: 'Dentin',
     tamilTerm: 'டென்டின் (நடு அடுக்கு)',
     definition:
       'The resilient supportive tissue directly beneath enamel that surrounds the pulp chamber and transmits sensory signals.',
+    tamilDefinition:
+      'எனாமலுக்கு அடியில் உள்ள மீள்தன்மை கொண்ட நடு அடுக்கு; இது பல் நரம்பு அறையைச் சுற்றி அமைந்துள்ளது.',
   },
   {
     term: 'Dental Pulp',
     tamilTerm: 'பல் நரம்பு அறை (பல்ப்)',
     definition:
       'The inner chamber and root canals housing blood vessels and nerve fibers inside a tooth.',
+    tamilDefinition:
+      'பல்லின் மையப் பகுதியிலும் வேர் குழாய்களிலும் உள்ள இரத்த நாளங்கள் மற்றும் நரம்பு நார்கள் கொண்ட உயிர் திசு.',
   },
   {
     term: 'CBCT (Cone Beam Computed Tomography)',
     tamilTerm: 'முப்பரிமாண பல் ஸ்கேன் (CBCT)',
     definition:
       'Focused 3D radiographic imaging used selectively when axial, sagittal, and coronal cross-sections clarify complex anatomy.',
+    tamilDefinition:
+      'சிக்கலான வேர் அமைப்பு மற்றும் எலும்பு அளவுகளைத் துல்லியமாகக் காணத் தேவைப்படும்போது எடுக்கப்படும் முப்பரிமாண எக்ஸ்-ரே பரிசோதனை.',
   },
   {
     term: 'Intraoral Scanner',
     tamilTerm: 'டிஜிட்டல் பல் அளவு ஸ்கேனர்',
     definition:
       'A handheld optical camera used to capture a digital 3D surface model of teeth and gums without conventional putty trays.',
+    tamilDefinition:
+      'அச்சு மாவு இல்லாமல், கையடக்க ஒளி கேமரா மூலம் பற்கள் மற்றும் ஈறுகளின் டிஜிட்டல் 3D வடிவத்தைப் பதிவு செய்யும் கருவி.',
   },
   {
     term: 'Abutment',
     tamilTerm: 'அபட்மென்ட் (இணைப்புப் பகுதி)',
     definition:
       'The precision connector joining an underlying dental implant fixture to the visible replacement crown.',
+    tamilDefinition:
+      'தாடை எலும்பில் பொருத்தப்பட்ட இம்பிளான்ட் வேரையும் மேலே உள்ள செயற்கைப் பல் கிரீடத்தையும் இணைக்கும் துல்லியப் பகுதி.',
   },
 ] as const;

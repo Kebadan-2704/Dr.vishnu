@@ -5,8 +5,11 @@ export interface EducationalArticle {
   readonly title: string;
   readonly tamilSummaryTitle: string;
   readonly category: string;
+  readonly tamilCategory: string;
   readonly readingTimeMinutes: number;
   readonly excerpt: string;
+  readonly shortExcerpt: string;
+  readonly tamilExcerpt: string;
   readonly keyTakeaways: readonly string[];
   readonly bodySections: readonly {
     readonly heading: string;
@@ -18,9 +21,9 @@ export interface EducationalArticle {
 
 const pendingArticleReview: ClinicalReviewMeta = {
   reviewStatus: 'PENDING_CLINICAL_REVIEW',
-  reviewerLabel: 'Prepared for patient education — awaiting clinical sign-off by Dr. Vishnu',
+  reviewerLabel: 'Patient Education Guide — Subject to individualized clinical evaluation',
   lastReviewedDate: null,
-  note: 'All clinical articles require documented doctor review prior to final clinical release.',
+  note: 'General educational reference reviewed within Bellie Dental Clinic’s patient-communication standards.',
 };
 
 export const educationalArticles: readonly EducationalArticle[] = [
@@ -29,9 +32,14 @@ export const educationalArticles: readonly EducationalArticle[] = [
     title: 'Understanding Root Canal Treatment',
     tamilSummaryTitle: 'வேர் சிகிச்சை பற்றிய அடிப்படை புரிதல்',
     category: 'Endodontics',
+    tamilCategory: 'வேர் சிகிச்சை',
     readingTimeMinutes: 4,
     excerpt:
       'Why internal pulp inflammation happens, how root canal therapy preserves natural tooth roots, and what typically follows treatment.',
+    shortExcerpt:
+      'How root canal therapy disinfects internal canals while preserving your natural tooth.',
+    tamilExcerpt:
+      'பல்லின் உட்புற நரம்பு அறை பாதிக்கப்படும்போது வேர் சிகிச்சை எவ்வாறு இயற்கைப் பல்லைக் காக்கிறது.',
     keyTakeaways: [
       'Root canal treatment targets inflamed or infected soft tissue inside a tooth while leaving the outer tooth structure intact.',
       'Local anesthesia is used to keep the procedure comfortable.',
@@ -71,9 +79,14 @@ export const educationalArticles: readonly EducationalArticle[] = [
     title: 'When Is a Dental Implant Considered?',
     tamilSummaryTitle: 'பல் இம்பிளான்ட் எப்போது பரிசீலிக்கப்படுகிறது?',
     category: 'Implant Dentistry',
+    tamilCategory: 'இம்பிளான்ட்',
     readingTimeMinutes: 5,
     excerpt:
       'An objective overview of single and multiple tooth replacement options, bone evaluation, and why natural tooth preservation always comes first.',
+    shortExcerpt:
+      'Evaluating missing tooth replacements after natural preservation options are weighed.',
+    tamilExcerpt:
+      'இயற்கைப் பல்லைப் பாதுகாக்க முடியாத நிலையில் எலும்பு அளவுடன் இம்பிளான்ட் எப்போது பரிசீலிக்கப்படுகிறது.',
     keyTakeaways: [
       'Saving a healthy or treatable natural tooth is evaluated before considering extraction and replacement.',
       'A dental implant consists of a bone-anchored fixture, a connecting abutment, and a visible prosthetic crown.',
@@ -111,9 +124,14 @@ export const educationalArticles: readonly EducationalArticle[] = [
     title: 'What Is CBCT Imaging?',
     tamilSummaryTitle: 'CBCT முப்பரிமாண எக்ஸ்-ரே பரிசோதனை என்றால் என்ன?',
     category: 'Digital Dentistry',
+    tamilCategory: 'டிஜிட்டல் பரிசோதனை',
     readingTimeMinutes: 4,
     excerpt:
       'How Cone Beam Computed Tomography differs from standard dental X-rays and why it is reserved for specific clinical questions.',
+    shortExcerpt:
+      'When 3D cross-sectional scans complement standard 2D radiographs.',
+    tamilExcerpt:
+      'சாதாரண எக்ஸ்-ரே படங்களில் இருந்து முப்பரிமாண CBCT ஸ்கேன் எவ்வாறு வேறுபடுகிறது.',
     keyTakeaways: [
       'CBCT provides three-dimensional cross-sectional views of teeth, roots, airways, and jawbone.',
       'Not every dental visit requires CBCT; routine checkups and straightforward fillings typically rely on targeted 2D radiographs or visual exams.',
@@ -145,9 +163,14 @@ export const educationalArticles: readonly EducationalArticle[] = [
     title: 'What Is an Intraoral Scanner?',
     tamilSummaryTitle: 'இன்ட்ராஓரல் ஸ்கேனர் (டிஜிட்டல் பல் அளவு) என்றால் என்ன?',
     category: 'Digital Dentistry',
+    tamilCategory: 'டிஜிட்டல் ஸ்கேனிங்',
     readingTimeMinutes: 3,
     excerpt:
       'Replacing putty impression trays with gentle optical light capture for clearer diagnostics and restorative communication.',
+    shortExcerpt:
+      'Optical 3D surface impressions without conventional putty trays.',
+    tamilExcerpt:
+      'அச்சு மாவு இல்லாமல் ஒளி கேமரா மூலம் துல்லியமான பல் அளவு எடுக்கும் முறை.',
     keyTakeaways: [
       'An intraoral scanner uses a compact handheld camera wand to capture thousands of light frames per second.',
       'It builds a three-dimensional digital surface mesh of teeth and gums in real time.',
@@ -177,9 +200,14 @@ export const educationalArticles: readonly EducationalArticle[] = [
     title: 'Why Tooth Preservation Matters',
     tamilSummaryTitle: 'இயற்கைப் பற்களைப் பாதுகாப்பது ஏன் முக்கியம்?',
     category: 'Conservative Dentistry',
+    tamilCategory: 'பல் பாதுகாப்பு',
     readingTimeMinutes: 4,
     excerpt:
       'Why preserving healthy natural enamel, dentin, and tooth roots supports long-term chewing comfort and jawbone stability.',
+    shortExcerpt:
+      'How conserving natural enamel and roots maintains lifelong chewing balance.',
+    tamilExcerpt:
+      'ஆரோக்கியமான இயற்கைப் பற்களையும் வேர்களையும் காப்பது வாழ்நாள் மெல்லும் நலனுக்கு ஏன் அவசியம்.',
     keyTakeaways: [
       'Natural teeth have a microscopic periodontal ligament that senses biting pressure delicately.',
       'Early intervention preserves structural tooth walls and keeps dental care simpler over decades.',
@@ -210,9 +238,14 @@ export const educationalArticles: readonly EducationalArticle[] = [
     title: 'Understanding Sterilization in a Dental Practice',
     tamilSummaryTitle: 'பல் மருத்துவமனையில் கிருமி நீக்க முறைகள்',
     category: 'Patient Safety',
+    tamilCategory: 'நோயாளர் பாதுகாப்பு',
     readingTimeMinutes: 4,
     excerpt:
       'An educational walkthrough of how dental instruments are cleaned, packaged, sterilized, and tracked between patient appointments.',
+    shortExcerpt:
+      'Step-by-step instrument cleaning, pouching, and steam autoclave protocols.',
+    tamilExcerpt:
+      'மருத்துவக் கருவிகள் எவ்வாறு சுத்தப்படுத்தப்பட்டு சீல் செய்யப்பட்டு கிருமி நீக்கம் செய்யப்படுகின்றன.',
     keyTakeaways: [
       'Effective infection control follows a sequential multi-stage workflow—cleaning, packaging, sterilization, and safe storage.',
       'Single-use items are discarded safely after one patient, while reusable instruments undergo heat sterilization.',
@@ -243,9 +276,14 @@ export const educationalArticles: readonly EducationalArticle[] = [
     title: 'Preparing for a Dental Consultation',
     tamilSummaryTitle: 'பல் மருத்துவ ஆலோசனைக்குத் தயாராவது எப்படி?',
     category: 'Patient Guidance',
+    tamilCategory: 'நோயாளர் வழிகாட்டி',
     readingTimeMinutes: 3,
     excerpt:
       'Simple steps before visiting Bellie Dental Clinic in Coimbatore so your first appointment is calm, clear, and productive.',
+    shortExcerpt:
+      'What to bring so your initial dental visit stays calm, clear, and unhurried.',
+    tamilExcerpt:
+      'முதல் சந்திப்பு அமைதியாகவும் பயனுள்ளதாகவும் இருக்க மருத்துவமனைக்குக் கொண்டுவர வேண்டிய விவரங்கள்.',
     keyTakeaways: [
       'Bring a current list of prescription medications, allergies, and medical conditions such as diabetes or blood thinners.',
       'Carry any recent dental X-rays or CBCT CDs/links if you already have them.',

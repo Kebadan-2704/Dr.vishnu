@@ -1,18 +1,54 @@
 import { z } from 'zod';
 
 export const preferredTimePeriodOptions = [
-  { value: 'morning', label: 'Morning session (around 10 AM – 2 PM, subject to clinic hours)' },
-  { value: 'evening', label: 'Evening session (around 5 PM – 8 PM, subject to clinic hours)' },
-  { value: 'either', label: 'Flexible / Either session' },
+  {
+    value: 'morning',
+    label: 'Morning session (confirmed with reception)',
+    tamilLabel: 'காலை நேரம் (வரவேற்பு உறுதிப்படுத்தலின்படி)',
+  },
+  {
+    value: 'evening',
+    label: 'Evening session (confirmed with reception)',
+    tamilLabel: 'மாலை நேரம் (வரவேற்பு உறுதிப்படுத்தலின்படி)',
+  },
+  {
+    value: 'either',
+    label: 'Flexible / Either session',
+    tamilLabel: 'எந்த நேரமும் வசதியானது',
+  },
 ] as const;
 
 export const inquiryTopicOptions = [
-  { value: 'general-consultation', label: 'General Dental Consultation' },
-  { value: 'tooth-pain-root-canal', label: 'Tooth Sensitivity / Root Canal Enquiry' },
-  { value: 'restorative-review', label: 'Crown, Filling or Restorative Review' },
-  { value: 'implant-discussion', label: 'Dental Implant Consultation' },
-  { value: 'digital-imaging-query', label: 'CBCT / Digital Scan Enquiry' },
-  { value: 'follow-up', label: 'Follow-up Visit' },
+  {
+    value: 'general-consultation',
+    label: 'General Consultation & Check-up',
+    tamilLabel: 'பொதுப் பல் மருத்துவ ஆலோசனை',
+  },
+  {
+    value: 'tooth-pain-root-canal',
+    label: 'Tooth Sensitivity / Root Canal',
+    tamilLabel: 'பல் வலி / வேர் சிகிச்சை ஆலோசனை',
+  },
+  {
+    value: 'restorative-review',
+    label: 'Crown, Filling or Restorative',
+    tamilLabel: 'கிரீடம் / நிரப்புதல் / சீரமைப்பு',
+  },
+  {
+    value: 'implant-discussion',
+    label: 'Dental Implant Consultation',
+    tamilLabel: 'பல் இம்பிளான்ட் ஆலோசனை',
+  },
+  {
+    value: 'digital-imaging-query',
+    label: 'CBCT / Digital Scan Enquiry',
+    tamilLabel: 'CBCT / டிஜிட்டல் ஸ்கேன் விவரம்',
+  },
+  {
+    value: 'follow-up',
+    label: 'Follow-up Visit',
+    tamilLabel: 'தொடர் மறுஆய்வு சந்திப்பு',
+  },
 ] as const;
 
 export function getTodayIsoDate(): string {

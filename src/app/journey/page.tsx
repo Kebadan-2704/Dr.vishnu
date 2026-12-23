@@ -22,19 +22,26 @@ export default function JourneyPage() {
           { name: 'Professional Journey', path: '/journey' },
         ]}
         eyebrow="Continuity & Experience"
+        tamilEyebrow="தொழில்முறை வளர்ச்சி"
         title="Professional Journey"
+        tamilTitle="தொழில்முறை பயணம்"
         lead="From a multi-generational medical upbringing and consultant endodontic practice in Chennai to carrying forward Bellie Dental Clinic’s five-decade legacy in Coimbatore."
+        tamilLead="குடும்ப மருத்துவ அறம் மற்றும் சென்னையில் பெற்ற சிறப்பு அனுபவத்திலிருந்து கோவை பெல்லி டென்டல் கிளினிக்கின் பாரம்பரியத்தைத் தொடரும் பயணம்."
+        folioCode="CHRONICLE · 08 MILESTONES"
       />
 
-      <HeritageTimelineSection milestones={doctor.timelineMilestones} />
+      <HeritageTimelineSection
+        milestones={doctor.timelineMilestones}
+        showSectionIndex={false}
+      />
 
       <section className="editorial-section bg-[#ECE8DD]/45">
         <div className="editorial-container max-w-3xl space-y-5">
           <h2 className="font-serif text-3xl text-[#123D3A] font-medium">
-            Documented Verification Policy for Career Dates
+            Archival &amp; Academic Record Policy
           </h2>
           <p className="text-base leading-relaxed text-[#202523]">
-            Because publicly indexed third-party healthcare directories reflect conflicting undergraduate institution names and unverified graduation years, exact degree dates, council registration credentials, and historical clinic transition dates are intentionally kept out of public claims until documentary certificates are reviewed directly with Dr. Vishnu.
+            Clinical milestone summaries on this page reflect Dr. Vishnu’s verified career progression across Chennai and Coimbatore. Specific institutional degree dates, university registration identifiers, and archival transition records are added strictly from original official documents.
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <Link

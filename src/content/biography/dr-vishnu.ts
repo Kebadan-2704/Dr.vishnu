@@ -7,7 +7,7 @@ export interface BiographySection {
 
 export const drVishnuBiography = {
   editorialDisclaimer:
-    'Prepared from client-supplied biographical background. Formal degree letters, institution names, graduation years, and State Dental Council registration details are withheld from public credential badges until documentary verification is completed.',
+    'Biographical record prepared alongside Dr. Vishnu. Formal degree titles and State Dental Council registration details are incorporated upon final document confirmation.',
   sections: [
     {
       id: 'journey-rooted-in-care',
@@ -70,32 +70,47 @@ export const fivePhilosophyPrinciples = [
   {
     step: '01',
     title: 'Listen carefully.',
+    tamilTitle: 'கவனமாகக் கேட்டல்.',
     description:
       'Every appointment begins by hearing a patient’s symptoms, prior dental history, concerns, and comfort preferences without rushing.',
+    tamilDescription:
+      'ஒவ்வொரு சந்திப்பும் நோயாளியின் அறிகுறிகள், முந்தைய அனுபவங்கள் மற்றும் விருப்பங்களை அவசரமின்றி கவனமாகக் கேட்பதில் தொடங்குகிறது.',
   },
   {
     step: '02',
     title: 'Explain clearly.',
+    tamilTitle: 'தெளிவாக விளக்குதல்.',
     description:
       'Clinical findings and radiographs are walked through in plain language—and in English or Tamil—so patients never feel left in the dark.',
+    tamilDescription:
+      'பரிசோதனை முடிவுகளையும் எக்ஸ்-ரே விவரங்களையும் தமிழ் அல்லது ஆங்கிலத்தில் எளிய மொழியில் தெளிவாக விளக்குகிறோம்.',
   },
   {
     step: '03',
     title: 'Plan thoughtfully.',
+    tamilTitle: 'சிந்தித்துத் திட்டமிடல்.',
     description:
       'Diagnostic records and digital tools are selected strictly according to clinical necessity, weighing tooth preservation alongside long-term function.',
+    tamilDescription:
+      'மருத்துவத் தேவைக்கு ஏற்ப மட்டுமே பரிசோதனைக் கருவிகளைத் தேர்ந்தெடுத்து, இயற்கைப் பல் பாதுகாப்பிற்கு முன்னுரிமை அளிக்கிறோம்.',
   },
   {
     step: '04',
     title: 'Treat with precision.',
+    tamilTitle: 'துல்லியமாகச் சிகிச்சை.',
     description:
       'Focused attention to anatomical detail, careful isolation, structured sterilization, and measured pacing guide every clinical procedure.',
+    tamilDescription:
+      'நுண்ணிய உடற்கூறியல் கவனம், கடுமையான கிருமி நீக்க முறைகள் மற்றும் அமைதியான செயல்முறையுடன் சிகிச்சை வழங்கப்படுகிறது.',
   },
   {
     step: '05',
     title: 'Continue to improve.',
+    tamilTitle: 'தொடர்ந்து மேம்படுதல்.',
     description:
       'Ongoing study, team refinement, and reflective follow-up ensure clinical workflows keep evolving responsibly over time.',
+    tamilDescription:
+      'தொடர் மருத்துவக் கல்வி, குழுப் பயிற்சி மற்றும் பின்தொடர்தல் மூலம் சிகிச்சைத் தரத்தைத் தொடர்ந்து உயர்த்துகிறோம்.',
   },
 ] as const;
 
@@ -107,8 +122,12 @@ export const patientJourneyStages = [
     tamilTitle: 'முதல் ஆலோசனை',
     summary:
       'An unhurried conversation about what brought you in, your general medical history, medications, and what matters most for your comfort.',
+    tamilSummary:
+      'உங்கள் பல் பிரச்சனை, பொது மருத்துவ வரலாறு, மருந்துகள் மற்றும் வசதி குறித்த அவசரமற்ற உரையாடலுடன் சந்திப்பு தொடங்குகிறது.',
     patientRole:
       'Share concerns openly, mention dental anxiety or sensitivity, and bring any prior dental X-rays or medication lists if available.',
+    tamilPatientRole:
+      'உங்கள் சந்தேகங்களைத் தயக்கமின்றிப் பகிருங்கள்; பழைய எக்ஸ்-ரே அல்லது மருந்துப் பட்டியல் இருந்தால் கொண்டு வரவும்.',
   },
   {
     id: 'clinical-evaluation',
@@ -117,8 +136,12 @@ export const patientJourneyStages = [
     tamilTitle: 'மருத்துவ பரிசோதனை',
     summary:
       'A methodical oral examination supported, only where clinically appropriate, by targeted dental radiographs, intraoral scans, or selective 3D CBCT imaging.',
+    tamilSummary:
+      'முழுமையான வாய்ப்பகுதி பரிசோதனையுடன், மருத்துவத் தேவை உள்ளபோது மட்டுமே எக்ஸ்-ரே, ஸ்கேன் அல்லது 3D CBCT பரிசோதனை மேற்கொள்ளப்படும்.',
     patientRole:
       'Diagnostic imaging is recommended based on clinical need rather than a fixed package; feel free to ask why each check is advised.',
+    tamilPatientRole:
+      'ஒவ்வொரு பரிசோதனையும் மருத்துவத் தேவையின் அடிப்படையிலேயே பரிந்துரைக்கப்படும்; காரணத்தைக் கேட்டுத் தெரிந்துகொள்ளலாம்.',
   },
   {
     id: 'explanation-and-planning',
@@ -127,8 +150,12 @@ export const patientJourneyStages = [
     tamilTitle: 'விளக்கம் மற்றும் சிகிச்சைத் திட்டம்',
     summary:
       'Reviewing clinical findings visually together, discussing reasonable treatment options, expected timelines, and care considerations prior to starting treatment.',
+    tamilSummary:
+      'பரிசோதனை முடிவுகளைத் திரையில் காண்பித்து, சிகிச்சை வழிகள், கால அளவு மற்றும் பராமரிப்பு முறைகள் முழுமையாக விளக்கப்படும்.',
     patientRole:
       'Take time to ask questions, understand alternatives such as tooth preservation versus replacement, and provide informed consent at your pace.',
+    tamilPatientRole:
+      'பல்லைப் பாதுகாத்தல் மற்றும் மாற்று வழிகள் குறித்துக் கேள்விகள் கேட்டுத் தெளிவான சம்மதத்துடன் முடிவெடுக்கலாம்.',
   },
   {
     id: 'treatment',
@@ -137,8 +164,12 @@ export const patientJourneyStages = [
     tamilTitle: 'சிகிச்சை செயல்முறை',
     summary:
       'Care carried out under structured sterilization protocols, magnification or digital guidance where indicated, and attentive comfort check-ins.',
+    tamilSummary:
+      'உயர்ந்த கிருமி நீக்க நெறிமுறைகள், தேவைக்கேற்ப நுண்ணோக்கி அல்லது டிஜிட்டல் வழிகாட்டுதல் மற்றும் நோயாளர் வசதியுடன் சிகிச்சை நடைபெறும்.',
     patientRole:
       'Let the clinical team know immediately if you need a pause during care; treatment pacing adapts to your comfort.',
+    tamilPatientRole:
+      'சிகிச்சையின்போது சற்று இளைப்பாற விரும்பினால் உடனே தெரிவிக்கலாம்; உங்கள் வசதிக்கேற்ப நேரம் அமையும்.',
   },
   {
     id: 'follow-up',
@@ -147,7 +178,11 @@ export const patientJourneyStages = [
     tamilTitle: 'தொடர் கண்காணிப்பு',
     summary:
       'Clear post-procedure guidance, review visits when needed to verify healing or restoration fit, and long-term preventive support.',
+    tamilSummary:
+      'சிகிச்சைக்குப் பிந்தைய தெளிவான வழிமுறைகள், குணமடைதலைச் சரிபார்க்கும் மறுஆய்வு சந்திப்புகள் மற்றும் நீண்டகால பராமரிப்பு ஆலோசனைகள்.',
     patientRole:
       'Contact the clinic promptly if healing feels unexpected and maintain periodic oral health reviews.',
+    tamilPatientRole:
+      'குணமடைவதில் ஏதேனும் அசௌகரியம் இருந்தால் கிளினிக்கைத் தொடர்பு கொள்ளவும்; வழக்கமான பரிசோதனைகளைத் தொடரவும்.',
   },
 ] as const;

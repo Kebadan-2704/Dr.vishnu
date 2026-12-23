@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import type { SupportedLocale } from '@/types/governance';
 
 export type ImplantPartId = 'crown' | 'abutment' | 'fixture';
 
@@ -8,22 +9,43 @@ interface ImplantDiagramSvgProps {
   readonly selectedPart: ImplantPartId;
   readonly onSelectPart: (part: ImplantPartId) => void;
   readonly exploded: boolean;
+  readonly locale?: SupportedLocale;
 }
 
 export function ImplantDiagramSvg({
   selectedPart,
   onSelectPart,
   exploded,
+  locale = 'en',
 }: ImplantDiagramSvgProps) {
   const crownY = exploded ? 24 : 58;
   const abutmentY = exploded ? 132 : 122;
   const fixtureY = exploded ? 216 : 162;
 
+  const labels =
+    locale === 'ta'
+      ? {
+          crest: 'ஈறு & எலும்பு மட்டம்',
+          crown: 'கிரீடம்',
+          abutment: 'அபட்மென்ட்',
+          fixture: 'வேர்',
+        }
+      : {
+          crest: 'Gingival & bone crest reference',
+          crown: 'Crown',
+          abutment: 'Abutment',
+          fixture: 'Fixture',
+        };
+
   return (
     <svg
       viewBox="0 0 420 400"
       role="img"
-      aria-label="Annotated dental implant restoration showing prosthetic crown, abutment connector, and bone-anchored fixture"
+      aria-label={
+        locale === 'ta'
+          ? 'பல் கிரீடம், அபட்மென்ட் மற்றும் எலும்பில் பொருந்தும் இம்பிளான்ட் வேர் வரைபடம்'
+          : 'Annotated dental implant restoration showing prosthetic crown, abutment connector, and bone-anchored fixture'
+      }
       className="w-full max-w-[360px] mx-auto h-auto select-none"
     >
       {/* Vertical surgical guidance centerline */}
@@ -44,7 +66,7 @@ export function ImplantDiagramSvg({
         strokeWidth="1.5"
       />
       <text x="54" y="200" fill="rgba(201, 216, 211, 0.65)" fontSize="10" fontFamily="sans-serif">
-        Gingival & bone crest reference
+        {labels.crest}
       </text>
 
       {/* Crown */}
@@ -59,9 +81,9 @@ export function ImplantDiagramSvg({
           stroke={selectedPart === 'crown' ? '#B49A70' : '#C9D8D3'}
           strokeWidth={selectedPart === 'crown' ? 2.5 : 1.5}
         />
-        <line x1="252" y1="36" x2="328" y2="36" stroke="#F5F3ED" strokeWidth="1" />
-        <text x="334" y="40" fill={selectedPart === 'crown' ? '#B49A70' : '#F5F3ED'} fontSize="12" fontFamily="sans-serif">
-          Crown
+        <line x1="252" y1="36" x2="324" y2="36" stroke="#F5F3ED" strokeWidth="1" />
+        <text x="330" y="40" fill={selectedPart === 'crown' ? '#B49A70' : '#F5F3ED'} fontSize="12" fontFamily="sans-serif">
+          {labels.crown}
         </text>
       </g>
 
@@ -77,9 +99,9 @@ export function ImplantDiagramSvg({
           stroke={selectedPart === 'abutment' ? '#FFFFFF' : '#123D3A'}
           strokeWidth={selectedPart === 'abutment' ? 2 : 1.25}
         />
-        <line x1="230" y1="24" x2="328" y2="24" stroke="#C9D8D3" strokeWidth="1" />
-        <text x="334" y="28" fill={selectedPart === 'abutment' ? '#B49A70' : '#F5F3ED'} fontSize="12" fontFamily="sans-serif">
-          Abutment
+        <line x1="230" y1="24" x2="324" y2="24" stroke="#C9D8D3" strokeWidth="1" />
+        <text x="330" y="28" fill={selectedPart === 'abutment' ? '#B49A70' : '#F5F3ED'} fontSize="12" fontFamily="sans-serif">
+          {labels.abutment}
         </text>
       </g>
 
@@ -104,9 +126,9 @@ export function ImplantDiagramSvg({
           stroke="#102523"
           strokeWidth="2"
         />
-        <line x1="228" y1="68" x2="328" y2="68" stroke="#B49A70" strokeWidth="1" />
-        <text x="334" y="72" fill={selectedPart === 'fixture' ? '#B49A70' : '#F5F3ED'} fontSize="12" fontFamily="sans-serif">
-          Fixture
+        <line x1="228" y1="68" x2="324" y2="68" stroke="#B49A70" strokeWidth="1" />
+        <text x="330" y="72" fill={selectedPart === 'fixture' ? '#B49A70' : '#F5F3ED'} fontSize="12" fontFamily="sans-serif">
+          {labels.fixture}
         </text>
       </g>
     </svg>

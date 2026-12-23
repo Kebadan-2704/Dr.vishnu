@@ -1,9 +1,18 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Manrope, Noto_Sans_Tamil } from 'next/font/google';
+import {
+  Cormorant_Garamond,
+  IBM_Plex_Mono,
+  Manrope,
+  Noto_Sans_Tamil,
+} from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/config/site';
 import { LocaleProvider } from '@/hooks/use-locale';
-import { AppMotionProvider } from '@/components/motion/MotionPrimitives';
+import {
+  AppMotionProvider,
+  PrecisionCursor,
+} from '@/components/motion/MotionPrimitives';
+import { SmoothScrollProvider } from '@/providers/SmoothScrollProvider';
 import { SiteHeader } from '@/components/navigation/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import {
@@ -32,6 +41,14 @@ const notoTamil = Noto_Sans_Tamil({
   weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-noto-tamil',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  preload: true,
+  variable: '--font-ibm-plex-mono',
 });
 
 export const metadata: Metadata = {
@@ -73,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${cormorant.variable} ${manrope.variable} ${notoTamil.variable}`}
+      className={`${cormorant.variable} ${manrope.variable} ${notoTamil.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[#F5F3ED] text-[#202523]">
         <a
@@ -85,11 +102,14 @@ export default function RootLayout({
 
         <LocaleProvider>
           <AppMotionProvider>
-            <SiteHeader />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
+            <SmoothScrollProvider>
+              <SiteHeader />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+              <PrecisionCursor />
+            </SmoothScrollProvider>
           </AppMotionProvider>
         </LocaleProvider>
 

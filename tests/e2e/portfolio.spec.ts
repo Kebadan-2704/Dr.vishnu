@@ -33,7 +33,10 @@ const allRoutes = [
   '/accessibility',
 ];
 
-const requiredWidths = [320, 360, 375, 390, 430, 768, 820, 1024, 1280, 1440, 1920, 2560];
+const requiredWidths = [
+  320, 360, 375, 390, 414, 430, 480, 600, 768, 820, 1024, 1280, 1366, 1440,
+  1536, 1920, 2560,
+];
 
 test.describe('Portfolio Routes & Governance Audit', () => {
   test('all 28 public routes respond with 200 and zero console or uncaught page errors', async ({
@@ -80,7 +83,7 @@ test.describe('Portfolio Routes & Governance Audit', () => {
 });
 
 test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
-  test('bilingual language toggle switches key UI copy to Tamil cleanly without wrapping desktop nav', async ({
+  test('bilingual language toggle switches UI, interactive panels, FAQ, and appointment form to Tamil cleanly', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -88,6 +91,10 @@ test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
     const toggleBtn = page.getByRole('button', { name: /Switch interface language/i });
     await toggleBtn.click();
     await expect(page.locator('h1')).toContainText('அக்கறையின் பாரம்பரியம்');
+    await expect(page.locator('section[aria-labelledby="patient-journey-heading"] [role="tabpanel"]')).toContainText('உங்கள் பல் பிரச்சனை');
+    await expect(page.locator('section[aria-labelledby="philosophy-heading"]')).toContainText('கவனமாகக் கேட்டல்');
+    await expect(page.getByRole('contentinfo')).toContainText('மருத்துவர் விஷ்ணு');
+    await expect(page.getByRole('contentinfo')).toContainText('கோயம்புத்தூர் · தமிழ்நாடு · இந்தியா');
 
     const navHeights = await page
       .locator('header nav[aria-label="Primary navigation"] a')
@@ -96,8 +103,39 @@ test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
       expect(h).toBeLessThanOrEqual(52);
     }
 
+    await page.goto('/faq');
+    await expect(page.locator('h1')).toContainText('அடிக்கடி கேட்கப்படும் கேள்விகள்');
+    await expect(page).toHaveTitle(/அடிக்கடி கேட்கப்படும் கேள்விகள்/);
+    await expect(page.getByRole('button', { name: 'சிகிச்சைகள்', exact: true })).toBeVisible();
+
+    await page.goto('/appointment');
+    await expect(page.locator('h1')).toContainText('நேர முன்பதிவு கோரிக்கை');
+    await expect(page).toHaveTitle(/நேர முன்பதிவு கோரிக்கை/);
+    await expect(page.getByText('காலை நேரம் (வரவேற்பு உறுதிப்படுத்தலின்படி)')).toBeVisible();
+
     await toggleBtn.click();
+    await page.goto('/');
     await expect(page.locator('h1')).toContainText('A legacy of care.');
+  });
+
+  test('hero precision instrument, discipline selector, CBCT sagittal presets, and 2D cross-section toggle work smoothly', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    await page.getByRole('tab', { name: /03.*Digital Plan/i }).click();
+    await expect(page.getByText(/OPTICAL MESH · SELECTIVE CBCT/i)).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Sagittal View' }).click();
+    await page.getByRole('button', { name: '+2 mm' }).click();
+    await expect(page.getByText(/X-AXIS OFFSET: \+2\.0 MM/i)).toBeVisible();
+
+    await page.getByRole('button', { name: /2D Diagram Mode/i }).click();
+    const csBtn = page.getByRole('button', { name: /Cross-Section/i });
+    await csBtn.click();
+    await expect(csBtn).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('img', { name: /Annotated molar tooth cross-section/i }).locator('text=Dentin')).toHaveCount(0);
   });
 
   test('contact page omits redundant self-link and mobile drawer avoids duplicate appointment link', async ({
@@ -143,13 +181,17 @@ test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
     ).toBeVisible();
   });
 
-  test('interactive tooth anatomy and implant explorers switch 3D/2D modes cleanly with zero console errors', async ({
+  test('interactive tooth anatomy and implant explorers switch 3D/2D modes cleanly with zero console or THREE.Clock warnings', async ({
     page,
   }) => {
     const errors: string[] = [];
+    const warnings: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text());
+      if (msg.type() === 'warning' && msg.text().includes('THREE.Clock')) {
+        warnings.push(msg.text());
+      }
     });
 
     await page.goto('/expertise/root-canal-treatment');
@@ -167,6 +209,17 @@ test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
     await implantToggle.click();
 
     expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+  });
+
+  test('prefers-reduced-motion falls back gracefully to accessible 2D anatomy view', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/expertise/root-canal-treatment');
+    await expect(
+      page.getByRole('img', { name: /Annotated molar tooth cross-section/i })
+    ).toBeVisible();
   });
 });
 
@@ -178,6 +231,7 @@ test.describe('Accessibility (WCAG 2.2 AA via axe-core)', () => {
     '/technology',
     '/appointment',
     '/faq',
+    '/specimen',
   ];
 
   for (const path of auditPaths) {
@@ -186,8 +240,13 @@ test.describe('Accessibility (WCAG 2.2 AA via axe-core)', () => {
     }) => {
       await page.goto(path, { waitUntil: 'networkidle' });
       const results = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
+
+      const labelMismatches = results.violations.filter(
+        (v) => v.id === 'label-content-name-mismatch'
+      );
+      expect(labelMismatches, `WCAG 2.5.3 label mismatches on ${path}`).toEqual([]);
 
       const seriousOrCritical = results.violations.filter(
         (v) => v.impact === 'serious' || v.impact === 'critical'
@@ -201,11 +260,11 @@ test.describe('Accessibility (WCAG 2.2 AA via axe-core)', () => {
 });
 
 test.describe('Responsive Matrix & Visual Screenshots', () => {
-  test('zero horizontal overflow across all 12 required viewport widths (320px to 2560px)', async ({
+  test('zero horizontal overflow across all 17 required viewport widths (320px to 2560px)', async ({
     page,
     browserName,
   }) => {
-    test.skip(browserName !== 'chromium', 'Full 12-width matrix runs once in Google Chrome');
+    test.skip(browserName !== 'chromium', 'Full 17-width matrix runs once in Google Chrome');
     await page.goto('/', { waitUntil: 'networkidle' });
 
     for (const width of requiredWidths) {
@@ -222,6 +281,47 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
       () => document.documentElement.scrollWidth > window.innerWidth
     );
     expect(landscapeOverflow, 'Horizontal overflow in mobile landscape').toBe(false);
+
+    // 320x568 small-mobile check: Hero CTAs sit above fold and inner buttons never clip
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const primaryCtaBox = await page
+      .locator('main a[href="/appointment"]')
+      .first()
+      .boundingBox();
+    expect(primaryCtaBox).not.toBeNull();
+    if (primaryCtaBox) {
+      expect(primaryCtaBox.y + primaryCtaBox.height).toBeLessThanOrEqual(568);
+    }
+
+    await page.goto('/expertise/dental-implants', { waitUntil: 'networkidle' });
+    const schematicBox = await page
+      .getByRole('button', { name: /2D Schematic|3D Explorer/i })
+      .boundingBox();
+    expect(schematicBox).not.toBeNull();
+    if (schematicBox) {
+      expect(schematicBox.x + schematicBox.width).toBeLessThanOrEqual(320);
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/faq', { waitUntil: 'networkidle' });
+    const treatmentsBtnBox = await page
+      .getByRole('button', { name: 'Treatments', exact: true })
+      .boundingBox();
+    expect(treatmentsBtnBox).not.toBeNull();
+    if (treatmentsBtnBox) {
+      expect(treatmentsBtnBox.x + treatmentsBtnBox.width).toBeLessThanOrEqual(390);
+    }
+
+    // Internal Typography Specimen check
+    await page.goto('/specimen', { waitUntil: 'networkidle' });
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const specimenOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth
+      );
+      expect(specimenOverflow, `Specimen overflow at width ${width}px`).toBe(false);
+    }
   });
 
   test('captures representative mobile, tablet, and desktop screenshots', async ({
@@ -229,6 +329,10 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
     browserName,
   }) => {
     test.skip(browserName !== 'chromium', 'Capture canonical screenshots from Google Chrome');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: 'reports/screenshots/home-mobile-390.png', fullPage: false });
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/', { waitUntil: 'networkidle' });
@@ -245,6 +349,12 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
 
     await page.goto('/appointment', { waitUntil: 'networkidle' });
     await page.screenshot({ path: 'reports/screenshots/appointment-desktop-1440.png', fullPage: true });
+
+    await page.goto('/technology', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: 'reports/screenshots/technology-desktop-1440.png', fullPage: true });
+
+    await page.goto('/specimen', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: 'reports/screenshots/specimen-desktop-1440.png', fullPage: true });
   });
 
   test('measures initial JS transfer weight and Core Web Vitals in Google Chrome', async ({
@@ -290,6 +400,9 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
       const jsResources = resources.filter((r) => r.initiatorType === 'script' || r.name.endsWith('.js'));
       const jsTransferBytes = jsResources.reduce((acc, r) => acc + (r.transferSize || 0), 0);
       const jsDecodedBytes = jsResources.reduce((acc, r) => acc + (r.decodedBodySize || 0), 0);
+      const mainHeightPx = Math.round(
+        document.querySelector('main')?.getBoundingClientRect().height ?? 0
+      );
       const vitals = (window as unknown as { __vitals: { lcp: number; cls: number } }).__vitals;
 
       return {
@@ -298,6 +411,7 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
         fcpMs: fcpEntry ? Math.round(fcpEntry.startTime) : 0,
         lcpMs: Math.round(vitals.lcp),
         cls: Number(vitals.cls.toFixed(4)),
+        mainHeightPx,
         initialJsCount: jsResources.length,
         initialJsTransferKb: Number((jsTransferBytes / 1024).toFixed(1)),
         initialJsDecodedKb: Number((jsDecodedBytes / 1024).toFixed(1)),
