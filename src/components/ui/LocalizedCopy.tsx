@@ -29,7 +29,7 @@ export function LocalizedClinicAddress({
 
   if (locale === 'ta') {
     return (
-      <address className="mt-1 not-italic text-sm leading-relaxed text-[#202523]">
+      <address className="mt-1 not-italic text-sm leading-relaxed text-[#16202C]">
         28, கௌலி பிரவுன் ரோடு, ஆர்.எஸ். புரம்
         <br />
         குமரன் மருத்துவமனை அருகில், கோயம்புத்தூர்
@@ -40,7 +40,7 @@ export function LocalizedClinicAddress({
   }
 
   return (
-    <address className="mt-1 not-italic text-sm leading-relaxed text-[#202523]">
+    <address className="mt-1 not-italic text-sm leading-relaxed text-[#16202C]">
       {address.line1}, {address.area}
       <br />
       {address.landmark}, {address.city}

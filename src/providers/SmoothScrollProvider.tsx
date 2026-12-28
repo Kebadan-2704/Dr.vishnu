@@ -1,130 +1,105 @@
 'use client';
 
-import React, { useEffect, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { useEffect, type ReactNode } from 'react';
 
 /**
- * Fine-pointer desktop-only Lenis smooth inertial scroll synchronized cleanly
- * with GSAP ScrollTrigger via a single GSAP ticker loop.
- * Deferred until first scroll/wheel interaction or idle so initial page load
- * stays lean and fast; touch devices and reduced-motion keep 100% native scroll.
+ * Desktop fine-pointer Lenis smooth inertial scrolling synchronized cleanly to
+ * the GSAP ticker & ScrollTrigger.
+ * - Defers import until browser idle or first wheel intent so initial hydration stays lean.
+ * - Never intercepts touch scrolling, mobile viewports (<1024px), or prefers-reduced-motion.
  */
 export function SmoothScrollProvider({ children }: { readonly children: ReactNode }) {
-  const pathname = usePathname();
-
   useEffect(() => {
     if (typeof window === 'undefined') return;
-
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    const isDesktopViewport = window.innerWidth >= 1024;
-
-    if (!isFinePointer || prefersReducedMotion || !isDesktopViewport) {
+    if (
+      !window.matchMedia('(pointer: fine)').matches ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches ||
+      window.innerWidth < 1024
+    ) {
       return;
     }
 
-    let cancelled = false;
-    let booted = false;
-    let destroyFn: (() => void) | undefined;
+    let destroyed = false;
+    let cleanupFn: (() => void) | null = null;
+    let idleTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const boot = async () => {
-      if (booted || cancelled) return;
-      booted = true;
+    const initLenis = async () => {
+      if (destroyed || cleanupFn) return;
+      const [{ default: Lenis }, { gsap, ScrollTrigger, ensureGsapRegistered }] =
+        await Promise.all([import('lenis'), import('@/lib/motion/gsap')]);
 
-      const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] =
-        await Promise.all([
-          import('lenis'),
-          import('gsap'),
-          import('gsap/ScrollTrigger'),
-        ]);
-
-      if (cancelled) return;
-
-      gsap.registerPlugin(ScrollTrigger);
+      if (destroyed) return;
+      ensureGsapRegistered();
 
       const lenis = new Lenis({
         autoRaf: false,
-        duration: 0.92,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.088,
         smoothWheel: true,
-        touchMultiplier: 1,
+        anchors: true,
+        allowNestedScroll: true,
+        respectReducedMotion: true,
       });
 
-      const onLenisScroll = () => {
-        ScrollTrigger.update();
-      };
-      lenis.on('scroll', onLenisScroll);
+      const onScroll = () => ScrollTrigger.update();
+      lenis.on('scroll', onScroll);
 
-      const onTick = (time: number) => {
-        lenis.raf(time * 1000);
+      const tickerFn = (timeSec: number) => {
+        lenis.raf(timeSec * 1000);
       };
-      gsap.ticker.add(onTick);
+
+      gsap.ticker.add(tickerFn);
       gsap.ticker.lagSmoothing(0);
 
-      const handleAnchorClick = (event: MouseEvent) => {
-        const target = event.target as HTMLElement | null;
-        const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
-        if (!anchor) return;
-        const hash = anchor.getAttribute('href');
-        if (!hash || hash === '#') return;
-        const el = document.querySelector(hash);
-        if (el instanceof HTMLElement) {
-          event.preventDefault();
-          lenis.scrollTo(el, { offset: -88 });
-        }
-      };
+      // Pause background Lenis inertia whenever a modal dialog opens
+      const modalObserver = new MutationObserver(() => {
+        const hasOpenDialog = Boolean(
+          document.querySelector('[role="dialog"][data-state="open"]')
+        );
+        if (hasOpenDialog) lenis.stop();
+        else lenis.start();
+      });
+      modalObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-state'],
+      });
 
-      document.addEventListener('click', handleAnchorClick);
-
-      destroyFn = () => {
-        document.removeEventListener('click', handleAnchorClick);
-        gsap.ticker.remove(onTick);
-        lenis.off('scroll', onLenisScroll);
+      cleanupFn = () => {
+        modalObserver.disconnect();
+        gsap.ticker.remove(tickerFn);
+        lenis.off('scroll', onScroll);
         lenis.destroy();
       };
     };
 
-    const onFirstScrollIntent = () => {
-      window.removeEventListener('wheel', onFirstScrollIntent);
-      window.removeEventListener('scroll', onFirstScrollIntent);
-      void boot();
+    const scheduleInit = () => {
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        (
+          window as unknown as {
+            requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
+          }
+        ).requestIdleCallback(() => void initLenis(), { timeout: 1400 });
+      } else {
+        idleTimer = globalThis.setTimeout(() => void initLenis(), 650);
+      }
     };
 
-    window.addEventListener('wheel', onFirstScrollIntent, { passive: true, once: true });
-    window.addEventListener('scroll', onFirstScrollIntent, { passive: true, once: true });
+    const onFirstWheel = () => {
+      window.removeEventListener('wheel', onFirstWheel);
+      void initLenis();
+    };
 
-    const idleTimer = window.setTimeout(() => {
-      void boot();
-    }, 1500);
+    window.addEventListener('wheel', onFirstWheel, { passive: true, once: true });
+    scheduleInit();
 
     return () => {
-      cancelled = true;
-      window.clearTimeout(idleTimer);
-      window.removeEventListener('wheel', onFirstScrollIntent);
-      window.removeEventListener('scroll', onFirstScrollIntent);
-      destroyFn?.();
+      destroyed = true;
+      window.removeEventListener('wheel', onFirstWheel);
+      if (idleTimer !== null) clearTimeout(idleTimer);
+      cleanupFn?.();
     };
   }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.scrollY === 0) return;
-    const refresh = async () => {
-      const { ScrollTrigger, ensureGsapRegistered } = await import(
-        '@/lib/motion/gsap'
-      );
-      ensureGsapRegistered();
-      ScrollTrigger.refresh();
-    };
-    const timerId = window.setTimeout(() => {
-      void refresh();
-    }, 160);
-    return () => {
-      window.clearTimeout(timerId);
-    };
-  }, [pathname]);
 
   return <>{children}</>;
 }

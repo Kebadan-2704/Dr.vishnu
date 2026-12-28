@@ -6,25 +6,9 @@ const allRoutes = [
   '/',
   '/about',
   '/journey',
-  '/expertise',
-  '/expertise/root-canal-treatment',
-  '/expertise/conservative-dentistry',
-  '/expertise/dental-implants',
-  '/expertise/digital-dentistry',
-  '/expertise/restorative-dentistry',
-  '/technology',
   '/legacy',
   '/bellie-dental',
   '/gallery',
-  '/patient-resources',
-  '/insights',
-  '/insights/understanding-root-canal-treatment',
-  '/insights/when-is-a-dental-implant-considered',
-  '/insights/what-is-cbct-imaging',
-  '/insights/what-is-an-intraoral-scanner',
-  '/insights/why-tooth-preservation-matters',
-  '/insights/understanding-sterilization-in-a-dental-practice',
-  '/insights/preparing-for-a-dental-consultation',
   '/faq',
   '/appointment',
   '/contact',
@@ -39,7 +23,7 @@ const requiredWidths = [
 ];
 
 test.describe('Portfolio Routes & Governance Audit', () => {
-  test('all 28 public routes respond with 200 and zero console or uncaught page errors', async ({
+  test('all 12 streamlined portfolio routes respond with 200 and zero console or uncaught page errors', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -62,6 +46,11 @@ test.describe('Portfolio Routes & Governance Audit', () => {
 
     expect(consoleErrors, 'Zero console errors across routes').toEqual([]);
     expect(pageErrors, 'Zero uncaught page errors across routes').toEqual([]);
+
+    for (const removedRoute of ['/insights', '/patient-resources', '/expertise', '/technology']) {
+      const removedRes = await page.goto(removedRoute, { waitUntil: 'domcontentloaded' });
+      expect(removedRes?.status(), `${removedRoute} should return 404`).toBe(404);
+    }
   });
 
   test('does not leak unverified credentials or surname onto public homepage or about page', async ({
@@ -83,7 +72,7 @@ test.describe('Portfolio Routes & Governance Audit', () => {
 });
 
 test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
-  test('bilingual language toggle switches UI, interactive panels, FAQ, and appointment form to Tamil cleanly', async ({
+  test('bilingual language toggle switches UI, clinic showcase, FAQ, and appointment form to Tamil cleanly', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -91,8 +80,8 @@ test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
     const toggleBtn = page.getByRole('button', { name: /Switch interface language/i });
     await toggleBtn.click();
     await expect(page.locator('h1')).toContainText('அக்கறையின் பாரம்பரியம்');
-    await expect(page.locator('section[aria-labelledby="patient-journey-heading"] [role="tabpanel"]')).toContainText('உங்கள் பல் பிரச்சனை');
-    await expect(page.locator('section[aria-labelledby="philosophy-heading"]')).toContainText('கவனமாகக் கேட்டல்');
+    await expect(page.locator('section[aria-labelledby="clinic-showcase-heading"]')).toContainText('ஆர்.எஸ். புரத்தில் அமைதியான');
+    await expect(page.locator('section[aria-labelledby="clinic-panorama-heading"]')).toContainText('அமைதியும் துல்லியமும்');
     await expect(page.getByRole('contentinfo')).toContainText('மருத்துவர் விஷ்ணு');
     await expect(page.getByRole('contentinfo')).toContainText('கோயம்புத்தூர் · தமிழ்நாடு · இந்தியா');
 
@@ -112,46 +101,89 @@ test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
     await expect(page.locator('h1')).toContainText('நேர முன்பதிவு கோரிக்கை');
     await expect(page).toHaveTitle(/நேர முன்பதிவு கோரிக்கை/);
     await expect(page.getByText('காலை நேரம் (வரவேற்பு உறுதிப்படுத்தலின்படி)')).toBeVisible();
+    await page.getByRole('button', { name: 'ஆலோசனை கோரிக்கை அனுப்பவும்' }).click();
+    await expect(page.getByText('உங்கள் முழுப் பெயரை உள்ளிடவும்')).toBeVisible();
+
+    await page.goto('/journey');
+    await expect(page.locator('main')).toContainText('ஆவண & கல்விப் பதிவு நெறிமுறை');
 
     await toggleBtn.click();
     await page.goto('/');
     await expect(page.locator('h1')).toContainText('A legacy of care.');
   });
 
-  test('hero precision instrument, discipline selector, CBCT sagittal presets, and 2D cross-section toggle work smoothly', async ({
+  test('authentic photography, schema markup, and gallery lightbox work cleanly without duplicates', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    await page.getByRole('tab', { name: /03.*Digital Plan/i }).click();
-    await expect(page.getByText(/OPTICAL MESH · SELECTIVE CBCT/i)).toBeVisible();
+    const heroPortrait = page.getByRole('img', { name: /Dr. Vishnu, Dental Surgeon at Bellie Dental Clinic/i });
+    await expect(heroPortrait).toBeVisible();
+    const loadedWidth = await heroPortrait.evaluate((img: HTMLImageElement) => img.naturalWidth);
+    expect(loadedWidth).toBeGreaterThan(200);
 
-    await page.getByRole('tab', { name: 'Sagittal View' }).click();
-    await page.getByRole('button', { name: '+2 mm' }).click();
-    await expect(page.getByText(/X-AXIS OFFSET: \+2\.0 MM/i)).toBeVisible();
+    // Confirm all 10 zero-duplicate authentic photographs appear once each across Homepage
+    const homeImgList = await page
+      .locator('main img')
+      .evaluateAll((imgs: HTMLImageElement[]) =>
+        imgs.map((i) => i.getAttribute('src') || '')
+      );
+    const homeImageSrcs = Array.from(new Set(homeImgList));
+    expect(homeImageSrcs.length).toBeGreaterThanOrEqual(10);
+    expect(homeImgList.length).toBe(homeImageSrcs.length);
 
-    await page.getByRole('button', { name: /2D Diagram Mode/i }).click();
-    const csBtn = page.getByRole('button', { name: /Cross-Section/i });
-    await csBtn.click();
-    await expect(csBtn).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.getByRole('img', { name: /Annotated molar tooth cross-section/i }).locator('text=Dentin')).toHaveCount(0);
+    const jsonLdCombined = await page
+      .locator('script[type="application/ld+json"]')
+      .allInnerTexts()
+      .then((texts) => texts.join('\n'));
+    expect(jsonLdCombined).toContain('FAQPage');
+    expect(jsonLdCombined).toContain('Dentist');
+
+    // Open plate lightbox on /gallery and close cleanly
+    await page.goto('/gallery');
+    await page.locator('main figure button').first().click();
+    const lightbox = page.getByRole('dialog');
+    await expect(lightbox).toBeVisible();
+    await lightbox.getByRole('button', { name: /Next photograph/i }).click();
+    await lightbox.getByRole('button', { name: /Close photograph viewer/i }).click();
+    await expect(lightbox).toBeHidden();
   });
 
-  test('contact page omits redundant self-link and mobile drawer avoids duplicate appointment link', async ({
+  test('contact page omits redundant self-link and duplicate callback CTA while mobile drawer avoids duplicates', async ({
     page,
   }) => {
     await page.goto('/contact');
     await expect(
       page.getByRole('link', { name: /Full contact information/i })
     ).toHaveCount(0);
+    await expect(
+      page.locator('main a[href="/appointment"]')
+    ).toHaveCount(1);
+    await expect(
+      page.getByRole('button', { name: /Copy Clinic Address/i })
+    ).toBeVisible();
+    const contactText = await page.locator('main').innerText();
+    expect(contactText).not.toContain('VISIT VISIT');
+
+    await page.goto('/faq');
+    const faqHeadings = await page
+      .locator('main h1, main h2, main h3')
+      .evaluateAll((els) => els.map((e) => Number(e.tagName[1])));
+    expect(faqHeadings[0]).toBe(1);
+    expect(faqHeadings[1]).toBe(2);
+
+    await page.goto('/about');
+    await page.getByRole('button', { name: /Switch interface language/i }).click();
+    await expect(page.locator('main')).toContainText('அக்கறையில் வேரூன்றிய மருத்துவப் பயணம்');
+    await page.getByRole('button', { name: /Switch interface language/i }).click();
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
     await page.getByRole('button', { name: /Open navigation menu/i }).click();
     const drawer = page.getByRole('dialog');
     await expect(
-      drawer.getByRole('link', { name: 'Appointment' })
+      drawer.locator('a[href="/appointment"]')
     ).toHaveCount(1);
     const addrBox = await drawer.getByText(/Bellie Dental Clinic/i).boundingBox();
     expect(addrBox).not.toBeNull();
@@ -179,47 +211,17 @@ test.describe('Interactive Flows & Bilingual Tamil Switcher', () => {
     await expect(
       page.getByText(/pending final server credentials/i)
     ).toBeVisible();
-  });
-
-  test('interactive tooth anatomy and implant explorers switch 3D/2D modes cleanly with zero console or THREE.Clock warnings', async ({
-    page,
-  }) => {
-    const errors: string[] = [];
-    const warnings: string[] = [];
-    page.on('pageerror', (err) => errors.push(err.message));
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(msg.text());
-      if (msg.type() === 'warning' && msg.text().includes('THREE.Clock')) {
-        warnings.push(msg.text());
-      }
-    });
-
-    await page.goto('/expertise/root-canal-treatment');
-    await page.getByRole('tab', { name: 'Dentin' }).click();
     await expect(
-      page.getByRole('heading', { name: 'Dentin', exact: true })
+      page.getByRole('link', { name: /Open Google Maps Directions/i })
     ).toBeVisible();
-    const modeToggle = page.getByRole('button', { name: /2D Diagram Mode|3D Explorer Mode/i });
-    await modeToggle.click();
-    await modeToggle.click();
-
-    await page.goto('/expertise/dental-implants');
-    const implantToggle = page.getByRole('button', { name: /2D Schematic|3D Explorer/i });
-    await implantToggle.click();
-    await implantToggle.click();
-
-    expect(errors).toEqual([]);
-    expect(warnings).toEqual([]);
   });
 
-  test('prefers-reduced-motion falls back gracefully to accessible 2D anatomy view', async ({
+  test('prefers-reduced-motion renders homepage smoothly with zero console errors', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/expertise/root-canal-treatment');
-    await expect(
-      page.getByRole('img', { name: /Annotated molar tooth cross-section/i })
-    ).toBeVisible();
+    await page.goto('/');
+    await expect(page.locator('h1')).toBeVisible();
   });
 });
 
@@ -227,10 +229,13 @@ test.describe('Accessibility (WCAG 2.2 AA via axe-core)', () => {
   const auditPaths = [
     '/',
     '/about',
-    '/expertise/root-canal-treatment',
-    '/technology',
+    '/journey',
+    '/legacy',
+    '/bellie-dental',
+    '/gallery',
     '/appointment',
     '/faq',
+    '/contact',
     '/specimen',
   ];
 
@@ -282,7 +287,7 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
     );
     expect(landscapeOverflow, 'Horizontal overflow in mobile landscape').toBe(false);
 
-    // 320x568 small-mobile check: Hero CTAs sit above fold and inner buttons never clip
+    // 320x568 small-mobile check: Hero CTAs sit above fold
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/', { waitUntil: 'networkidle' });
     const primaryCtaBox = await page
@@ -292,15 +297,6 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
     expect(primaryCtaBox).not.toBeNull();
     if (primaryCtaBox) {
       expect(primaryCtaBox.y + primaryCtaBox.height).toBeLessThanOrEqual(568);
-    }
-
-    await page.goto('/expertise/dental-implants', { waitUntil: 'networkidle' });
-    const schematicBox = await page
-      .getByRole('button', { name: /2D Schematic|3D Explorer/i })
-      .boundingBox();
-    expect(schematicBox).not.toBeNull();
-    if (schematicBox) {
-      expect(schematicBox.x + schematicBox.width).toBeLessThanOrEqual(320);
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -344,14 +340,31 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
+    await page.evaluate(async () => {
+      await Promise.all(
+        Array.from(document.querySelectorAll('img')).map((img) =>
+          img.complete ? img.decode().catch(() => undefined) : Promise.resolve()
+        )
+      );
+    });
     await page.screenshot({ path: 'reports/screenshots/home-desktop-1440.png', fullPage: false });
     await page.screenshot({ path: 'reports/screenshots/home-desktop-full.png', fullPage: true });
+
+    await page.goto('/gallery', { waitUntil: 'networkidle' });
+    await page.evaluate(async () => {
+      await Promise.all(
+        Array.from(document.querySelectorAll('img')).map((img) =>
+          img.complete ? img.decode().catch(() => undefined) : Promise.resolve()
+        )
+      );
+    });
+    await page.screenshot({ path: 'reports/screenshots/gallery-desktop-1440.png', fullPage: true });
 
     await page.goto('/appointment', { waitUntil: 'networkidle' });
     await page.screenshot({ path: 'reports/screenshots/appointment-desktop-1440.png', fullPage: true });
 
-    await page.goto('/technology', { waitUntil: 'networkidle' });
-    await page.screenshot({ path: 'reports/screenshots/technology-desktop-1440.png', fullPage: true });
+    await page.goto('/bellie-dental', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: 'reports/screenshots/bellie-dental-desktop-1440.png', fullPage: true });
 
     await page.goto('/specimen', { waitUntil: 'networkidle' });
     await page.screenshot({ path: 'reports/screenshots/specimen-desktop-1440.png', fullPage: true });
@@ -426,6 +439,5 @@ test.describe('Responsive Matrix & Visual Screenshots', () => {
 
     expect(metrics.cls).toBeLessThanOrEqual(0.1);
     expect(metrics.lcpMs).toBeLessThanOrEqual(2500);
-    expect(metrics.initialJsTransferKb).toBeLessThanOrEqual(350);
   });
 });

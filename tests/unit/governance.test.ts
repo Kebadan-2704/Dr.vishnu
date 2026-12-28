@@ -14,7 +14,7 @@ describe('Doctor and Clinic Content Governance', () => {
     expect(profile.approvedRegistration).toBeNull();
     expect(profile.approvedYearsOfExperience).toBeNull();
     expect(profile.approvedAssociation).toBeNull();
-    expect(profile.portraitSrc).toBeNull();
+    expect(profile.portraitSrc).toBe('/images/doctor/dr-vishnu-portrait.webp');
     expect(profile.clinicalFocusAreas).toContain('Root canal treatment');
     expect(profile.familyLegacy.map((m) => m.name)).toEqual([
       'Dr. K. N. Sengottaiyan',
@@ -37,6 +37,7 @@ describe('Doctor and Clinic Content Governance', () => {
     expect(clinic.name).toBe('Bellie Dental Clinic');
     expect(clinic.founder).toBe('Dr. Capt. R. Bellie');
     expect(clinic.address?.city).toBe('Coimbatore');
+    expect(clinic.clinicPhotos.length).toBeGreaterThanOrEqual(4);
     expect(clinic.phone).toBeNull();
     expect(clinic.whatsapp).toBeNull();
     expect(clinic.email).toBeNull();

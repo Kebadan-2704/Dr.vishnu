@@ -26,3 +26,6 @@ reports/
 Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw unoptimized client camera dumps (only optimized public/images/*.webp assets belong in git)
+pics/

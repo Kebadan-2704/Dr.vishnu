@@ -7,11 +7,11 @@ export const featureFlags = {
   strictPublicationMode:
     process.env.NEXT_PUBLIC_STRICT_PUBLICATION_MODE !== 'false',
 
-  /** Interactive medical educational modules (Section 12) */
-  enable3DToothExplorer: true,
-  enable3DImplantExplorer: true,
-  enableDigitalScanVisualizer: true,
-  enableCbctEducationalDiagram: true,
+  /** Interactive ambient visualizers disabled when reduced motion is active */
+  enable3DToothExplorer: false,
+  enable3DImplantExplorer: false,
+  enableDigitalScanVisualizer: false,
+  enableCbctEducationalDiagram: false,
 
   /**
    * Bilingual support (English / Tamil) prioritized for patients in Coimbatore,
@@ -56,6 +56,11 @@ export function isAppointmentDeliveryConfigured(): boolean {
       process.env.RESEND_API_KEY &&
         process.env.APPOINTMENT_FROM_EMAIL &&
         process.env.APPOINTMENT_TO_EMAIL
+    );
+  }
+  if (provider === 'supabase') {
+    return Boolean(
+      process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
     );
   }
   return false;

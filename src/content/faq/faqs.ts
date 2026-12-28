@@ -7,13 +7,6 @@ export interface FaqItem {
   readonly tamilAnswer: string;
 }
 
-export interface GlossaryTerm {
-  readonly term: string;
-  readonly tamilTerm: string;
-  readonly definition: string;
-  readonly tamilDefinition: string;
-}
-
 export const clinicFaqs: readonly FaqItem[] = [
   {
     id: 'confirming-appointment',
@@ -71,59 +64,8 @@ export const clinicFaqs: readonly FaqItem[] = [
     question: 'Can this website diagnose tooth pain or recommend treatment for my specific symptoms?',
     tamilQuestion: 'இந்த இணையதளம் எனது பல் வலிக்கு நேரடியாக மருத்துவ ஆலோசனை வழங்குமா?',
     answer:
-      'No. All educational articles, diagrams, and interactive 3D tooth or implant models on this website are purely for general understanding and never replace an in-person clinical evaluation.',
+      'No. Clinic overview details and visual guides on Dr. Vishnu’s portfolio provide general practice orientation and never replace an in-person clinical examination at Bellie Dental Clinic.',
     tamilAnswer:
-      'இல்லை. இந்த இணையதளத்தில் உள்ள தகவல்களும் 3D மாதிரிகளும் பொதுவான விழிப்புணர்வுக்காக மட்டுமே; இவை நேரடி மருத்துவப் பரிசோதனைக்கு மாற்றாகாது.',
-  },
-] as const;
-
-export const dentalGlossary: readonly GlossaryTerm[] = [
-  {
-    term: 'Enamel',
-    tamilTerm: 'பல் எனாமல் (வெளிப்புற கடின அடுக்கு)',
-    definition:
-      'The mineralized outer shell covering the crown of a tooth, protecting deeper layers from daily chewing wear and temperature shifts.',
-    tamilDefinition:
-      'பல்லின் வெளிப்புறத்தை மூடியுள்ள மிகவும் கடினமான பாதுகாப்பு அடுக்கு; வெப்பம் மற்றும் மெல்லும் தேய்மானத்திலிருந்து உள் அடுக்குகளைக் காக்கிறது.',
-  },
-  {
-    term: 'Dentin',
-    tamilTerm: 'டென்டின் (நடு அடுக்கு)',
-    definition:
-      'The resilient supportive tissue directly beneath enamel that surrounds the pulp chamber and transmits sensory signals.',
-    tamilDefinition:
-      'எனாமலுக்கு அடியில் உள்ள மீள்தன்மை கொண்ட நடு அடுக்கு; இது பல் நரம்பு அறையைச் சுற்றி அமைந்துள்ளது.',
-  },
-  {
-    term: 'Dental Pulp',
-    tamilTerm: 'பல் நரம்பு அறை (பல்ப்)',
-    definition:
-      'The inner chamber and root canals housing blood vessels and nerve fibers inside a tooth.',
-    tamilDefinition:
-      'பல்லின் மையப் பகுதியிலும் வேர் குழாய்களிலும் உள்ள இரத்த நாளங்கள் மற்றும் நரம்பு நார்கள் கொண்ட உயிர் திசு.',
-  },
-  {
-    term: 'CBCT (Cone Beam Computed Tomography)',
-    tamilTerm: 'முப்பரிமாண பல் ஸ்கேன் (CBCT)',
-    definition:
-      'Focused 3D radiographic imaging used selectively when axial, sagittal, and coronal cross-sections clarify complex anatomy.',
-    tamilDefinition:
-      'சிக்கலான வேர் அமைப்பு மற்றும் எலும்பு அளவுகளைத் துல்லியமாகக் காணத் தேவைப்படும்போது எடுக்கப்படும் முப்பரிமாண எக்ஸ்-ரே பரிசோதனை.',
-  },
-  {
-    term: 'Intraoral Scanner',
-    tamilTerm: 'டிஜிட்டல் பல் அளவு ஸ்கேனர்',
-    definition:
-      'A handheld optical camera used to capture a digital 3D surface model of teeth and gums without conventional putty trays.',
-    tamilDefinition:
-      'அச்சு மாவு இல்லாமல், கையடக்க ஒளி கேமரா மூலம் பற்கள் மற்றும் ஈறுகளின் டிஜிட்டல் 3D வடிவத்தைப் பதிவு செய்யும் கருவி.',
-  },
-  {
-    term: 'Abutment',
-    tamilTerm: 'அபட்மென்ட் (இணைப்புப் பகுதி)',
-    definition:
-      'The precision connector joining an underlying dental implant fixture to the visible replacement crown.',
-    tamilDefinition:
-      'தாடை எலும்பில் பொருத்தப்பட்ட இம்பிளான்ட் வேரையும் மேலே உள்ள செயற்கைப் பல் கிரீடத்தையும் இணைக்கும் துல்லியப் பகுதி.',
+      'இல்லை. மருத்துவர் விஷ்ணுவின் இந்த இணையதளத் தகவல்கள் பொதுவான அறிமுகத்திற்காக மட்டுமே; இவை பெல்லி டென்டல் கிளினிக்கின் நேரடி மருத்துவப் பரிசோதனைக்கு மாற்றாகாது.',
   },
 ] as const;

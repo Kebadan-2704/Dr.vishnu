@@ -8,9 +8,10 @@ export interface ClinicFacilityZone {
   readonly tamilDescription: string;
   readonly highlights: readonly string[];
   readonly tamilHighlights: readonly string[];
-  readonly assetStatus: 'AWAITING_CLINIC_PHOTOGRAPHY';
-  readonly photoRequirement: string;
-  readonly tamilPhotoRequirement: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
+  readonly imageFocusClass?: string;
+  readonly aspectOrientation: 'portrait' | 'landscape';
 }
 
 export const bellieDentalHistory = {
@@ -26,113 +27,118 @@ export const bellieDentalHistory = {
   facilityZones: [
     {
       id: 'reception-consultation',
-      title: 'Reception & Consultation Lounge',
-      tamilTitle: 'வரவேற்பு & ஆலோசனை அறை',
-      subtitle: 'Unhurried Welcome & Treatment Discussions',
-      tamilSubtitle: 'அமைதியான வரவேற்பு மற்றும் சிகிச்சை விளக்கங்கள்',
+      title: 'Reception & Welcome Desk',
+      tamilTitle: 'வரவேற்பு & ஆலோசனைப் பகுதி',
+      subtitle: 'Unhurried Welcome & Appointment Support',
+      tamilSubtitle: 'அமைதியான வரவேற்பு மற்றும் நேர ஒருங்கிணைப்பு',
       description:
-        'A calm front-of-house environment designed with older visitors and accompanying family members in mind, making check-in, questions, and post-visit instructions straightforward.',
+        'A calm, welcoming front desk in R.S. Puram designed with elderly visitors and families in mind, making check-in, treatment queries, and follow-up visits straightforward in English and Tamil.',
       tamilDescription:
-        'மூத்த குடிமக்கள் மற்றும் குடும்பத்தினருக்கு வசதியாக அமைதியான சூழலுடன், எளிமையான வரவேற்பு மற்றும் ஆலோசனைக்காக வடிவமைக்கப்பட்ட பகுதி.',
+        'மூத்த குடிமக்கள் மற்றும் குடும்பத்தினருக்கு வசதியாக தமிழ் மற்றும் ஆங்கிலத்தில் அமைதியான வரவேற்பு மற்றும் ஆலோசனை வழிகாட்டுதல்.',
       highlights: [
-        'Accessible ground-level reception orientation with seating for accompanying family members',
-        'Visual consultation review space for discussing scans and radiographs calmly',
+        'Warm front-desk guidance for patients and accompanying family members',
+        'Clear consultation preparation and follow-up coordination',
       ],
       tamilHighlights: [
-        'உடனிருக்கும் குடும்பத்தினருக்கும் வசதியான அமைதியான வரவேற்புச் சூழல்',
-        'எக்ஸ்-ரே மற்றும் ஸ்கேன் விவரங்களை அமைதியாகக் கலந்துரையாடும் இடம்',
+        'நோயாளிகள் மற்றும் குடும்பத்தினருக்கான அன்பான வரவேற்பு வழிகாட்டுதல்',
+        'தெளிவான ஆலோசனை மற்றும் மறுஆய்வு நேர ஒருங்கிணைப்பு',
       ],
-      assetStatus: 'AWAITING_CLINIC_PHOTOGRAPHY',
-      photoRequirement: 'Authentic reception and consultation lounge photography curated directly with the clinic.',
-      tamilPhotoRequirement: 'கிளினிக் வரவேற்பு மற்றும் ஆலோசனை அறையின் உண்மையான புகைப்படம் தயாரிப்பில் உள்ளது.',
+      imageSrc: '/images/clinic/bellie-reception.webp',
+      imageAlt: 'Bellie Dental Clinic reception desk and welcoming clinical support staff in Coimbatore',
+      imageFocusClass: 'object-top',
+      aspectOrientation: 'portrait',
     },
     {
       id: 'treatment-rooms',
       title: 'Clinical Operatory Suites',
       tamilTitle: 'மருத்துவ சிகிச்சை அறைகள்',
-      subtitle: 'Precision Endodontic & Restorative Care',
+      subtitle: 'Loupe-Assisted Endodontic & Restorative Care',
       tamilSubtitle: 'துல்லியமான வேர் சிகிச்சை மற்றும் சீரமைப்பு',
       description:
-        'Dedicated clinical rooms configured for focused lighting, patient comfort, ergonomic access, and structured infection-control barriers between visits.',
+        'Private wood-trimmed operatory rooms configured for focused surgical illumination, magnification loupes, calm ergonomic positioning, and unhurried clinical precision.',
       tamilDescription:
-        'கவனமான ஒளி அமைப்பு, நோயாளர் வசதி மற்றும் ஒவ்வொரு சந்திப்பிற்கும் இடையேயான சுகாதாரப் பாதுகாப்புடன் அமைக்கப்பட்ட சிகிச்சை அறைகள்.',
+        'கவனமான ஒளி அமைப்பு, உருப்பெருக்கி லூப்கள் மற்றும் நோயாளர் வசதியுடன் அமைக்கப்பட்ட தனிப்பட்ட சிகிச்சை அறைகள்.',
       highlights: [
-        'Focus on endodontics, conservative restorations, and prosthetic care',
-        'Measured appointment pacing with clear communication throughout procedures',
+        'Focused illumination & magnification loupes for detailed endodontics',
+        'Calm, acoustic-friendly environment designed for comfort',
       ],
       tamilHighlights: [
-        'வேர் சிகிச்சை, பல் பாதுகாப்பு மற்றும் சீரமைப்பு முறைகளுக்கான தனித்துவ கவனம்',
-        'சிகிச்சையின் ஒவ்வொரு கட்டத்திலும் தெளிவான விளக்கம் மற்றும் அமைதியான செயல்முறை',
+        'துல்லியமான வேர் சிகிச்சைக்கான உருப்பெருக்கி மற்றும் ஒளி வசதி',
+        'நோயாளர் வசதிக்கு ஏற்ற அமைதியான சிகிச்சைச் சூழல்',
       ],
-      assetStatus: 'AWAITING_CLINIC_PHOTOGRAPHY',
-      photoRequirement: 'Verified interior documentation of clinical suites curated directly with Bellie Dental Clinic.',
-      tamilPhotoRequirement: 'சிகிச்சை அறைகளின் நேரடிப் புகைப்படங்கள் கிளினிக் ஒப்புதலுடன் வெளியிடப்படும்.',
+      imageSrc: '/images/clinic/operatory-consultation.webp',
+      imageAlt: 'Clean dental operatory suite during patient care at Bellie Dental Clinic, R.S. Puram',
+      imageFocusClass: 'object-center',
+      aspectOrientation: 'landscape',
     },
     {
       id: 'digital-imaging',
-      title: 'Digital Imaging & Scanning Area',
-      tamilTitle: 'டிஜிட்டல் பரிசோதனை & ஸ்கேனிங் பகுதி',
-      subtitle: 'Selective CBCT & Intraoral Optical Capture',
-      tamilSubtitle: 'தேவைக்கேற்ற CBCT மற்றும் 3D பல் ஸ்கேனர்',
+      title: 'Collaborative Four-Handed Dentistry',
+      tamilTitle: 'ஒருங்கிணைந்த மருத்துவப் பராமரிப்பு',
+      subtitle: 'Team Precision & Selective Digital Diagnostics',
+      tamilSubtitle: 'குழு ஒருங்கிணைப்பு மற்றும் நவீனப் பரிசோதனை',
       description:
-        'Equipped for intraoral digital scanning and Cone Beam Computed Tomography (CBCT) when three-dimensional anatomy supports safe treatment planning.',
+        'Coordinated four-handed chairside care paired selectively with CBCT imaging and optical intraoral scanning whenever three-dimensional anatomy supports safe planning.',
       tamilDescription:
-        'முப்பரிமாணப் புரிதல் தேவைப்படும்போது CBCT ஸ்கேன் மற்றும் அச்சு மாவு இல்லாத டிஜிட்டல் பல் ஸ்கேனிங் வசதி.',
+        'தேவைக்கேற்ப 3D CBCT ஸ்கேன் மற்றும் டிஜிட்டல் திட்டமிடலுடன் இணைந்த ஒருங்கிணைந்த சிகிச்சை.',
       highlights: [
-        'Three-dimensional evaluation reserved for specific clinical indications',
-        'Optical scanning replaces putty impression trays in appropriate cases',
+        'CBCT and digital planning ordered strictly by clinical necessity',
+        'Coordinated chairside support reducing appointment fatigue',
       ],
       tamilHighlights: [
-        'மருத்துவத் தேவை உள்ளவர்களுக்கு மட்டுமே முப்பரிமாண CBCT பரிசோதனை',
-        'தேவையான இடங்களில் அச்சு மாவு இல்லாத டிஜிட்டல் பல் அளவு எடுத்தல்',
+        'மருத்துவத் தேவை உள்ளவர்களுக்கு மட்டுமே 3D பரிசோதனை',
+        'நோயாளர்களின் சோர்வைக் குறைக்கும் விரைவான மற்றும் கனிவான சிகிச்சை',
       ],
-      assetStatus: 'AWAITING_CLINIC_PHOTOGRAPHY',
-      photoRequirement: 'Verified digital imaging and scanning suite documentation curated with clinic administration.',
-      tamilPhotoRequirement: 'டிஜிட்டல் ஸ்கேனிங் கருவிகளின் நேரடிப் புகைப்படம் கிளினிக் ஒப்புதலுக்குப் பிறகு வெளியிடப்படும்.',
+      imageSrc: '/images/clinic/operatory-teamwork.webp',
+      imageAlt: 'Dr. Vishnu working with dental assistant using magnification loupes at Bellie Dental Clinic',
+      imageFocusClass: 'object-top',
+      aspectOrientation: 'portrait',
     },
     {
       id: 'sterilization',
-      title: 'Instrument Sterilization Bay',
-      tamilTitle: 'கருவி கிருமி நீக்கப் பிரிவு',
-      subtitle: 'Structured Reprocessing & Hygiene Discipline',
-      tamilSubtitle: 'ஒழுங்குபடுத்தப்பட்ட சுத்திகரிப்பு மற்றும் சுகாதார நெறிமுறைகள்',
+      title: 'Instrument Hygiene & Reprocessing',
+      tamilTitle: 'கருவி சுகாதாரம் & கிருமி நீக்க ஒழுங்கு',
+      subtitle: 'Prepared Steel Trays & Sterile Barrier Protocols',
+      tamilSubtitle: 'ஒழுங்குபடுத்தப்பட்ட சுத்திகரிப்பு மற்றும் பாதுகாப்பு நெறிமுறைகள்',
       description:
-        'Instrument workflows follow clear separation between contaminated and sterilized trays—covering debris cleaning, individual pouching, and steam autoclave cycles.',
+        'Clean stainless-steel instrument setups, disposable single-use covers on light handles, protective shielding, and disciplined clinical hygiene between every patient visit.',
       tamilDescription:
-        'பயன்படுத்தப்பட்ட கருவிகளைத் தனித்தனியாகப் பிரித்து, சுத்தம் செய்து, தனிப் பைகளில் சீல் இட்டு ஆட்டோகிளேவ் முறையில் கிருமி நீக்கம் செய்யும் பகுதி.',
+        'சுத்தமான எஃகு மருத்துவக் கருவிகள், ஒருமுறை மட்டுமே பயன்படுத்தும் பாதுகாப்பு உறைகள் மற்றும் கடுமையான கிருமி நீக்க நடைமுறைகள்.',
       highlights: [
-        'Strict single-use disposal for eligible consumables',
-        'Transparent adherence to clinical hygiene protocols across every procedure',
+        'Wrapped handles, sterile trays, and single-use barrier precautions',
+        'Strict separation between used and autoclaved clinical kits',
       ],
       tamilHighlights: [
-        'ஒருமுறை மட்டும் பயன்படுத்தும் பொருட்களைத் தவறாமல் அகற்றும் நடைமுறை',
-        'அனைத்து சிகிச்சைகளிலும் தொடர்ந்து கடைப்பிடிக்கப்படும் மருத்துவ சுகாதார ஒழுங்கு',
+        'ஒவ்வொரு நோயாளருக்கும் தனித்தனி கிருமி நீக்கம் செய்யப்பட்ட கருவிகள்',
+        'சிகிச்சை விளக்குகள் மற்றும் கைப்பிடிகளில் பாதுகாப்பு உறைகள்',
       ],
-      assetStatus: 'AWAITING_CLINIC_PHOTOGRAPHY',
-      photoRequirement: 'Verified sterilization reprocessing suite photography prepared with clinic oversight.',
-      tamilPhotoRequirement: 'கிருமி நீக்கப் பிரிவின் நேரடிப் புகைப்படம் கிளினிக் ஒப்புதலுடன் வெளியிடப்படும்.',
+      imageSrc: '/images/doctor/dr-vishnu-loupes.webp',
+      imageAlt: 'Dr. Vishnu preparing sterile clinical instruments at Bellie Dental Clinic, Coimbatore',
+      imageFocusClass: 'object-top',
+      aspectOrientation: 'portrait',
     },
     {
       id: 'clinical-team',
-      title: 'Clinical Team & Atmosphere',
-      tamilTitle: 'மருத்துவக் குழு & பராமரிப்புச் சூழல்',
-      subtitle: 'Coordinated, Respectful Patient Support',
-      tamilSubtitle: 'ஒருங்கிணைந்த மற்றும் கனிவான நோயாளர் ஆதரவு',
+      title: 'Attentive Restorative Care',
+      tamilTitle: 'கவனமான பல் சீரமைப்புச் சிகிச்சை',
+      subtitle: 'Calm Support in English & Tamil',
+      tamilSubtitle: 'தமிழ் மற்றும் ஆங்கிலத்தில் பொறுமையான விளக்கம்',
       description:
-        'From chairside assistance to appointment coordination and follow-up check-ins, the clinical team supports patients with patience and clarity in both English and Tamil.',
+        'From preventive conservative fillings and crowns to patient-friendly explanations during curing and finishing steps, the team keeps patients comfortable at every step.',
       tamilDescription:
-        'சிகிச்சை உதவி முதல் நேர ஒருங்கிணைப்பு மற்றும் மறுஆய்வு வரை தமிழ் மற்றும் ஆங்கிலத்தில் பொறுமையாக வழிகாட்டும் மருத்துவக் குழு.',
+        'பல் நிரப்புதல் முதல் கிரீடம் பொருத்துதல் வரை நோயாளருக்கு அச்சமின்றிப் பொறுமையாக விளக்கும் மருத்துவக் குழு.',
       highlights: [
-        'Bilingual patient communication support (English & Tamil)',
-        'Personal team introductions prepared alongside signed staff consent',
+        'Patient communication comfortably in English or Tamil',
+        'Unhurried pacing tailored to anxious and senior visitors',
       ],
       tamilHighlights: [
-        'தமிழ் மற்றும் ஆங்கிலத்தில் தெளிவான நோயாளர் உரையாடல்',
-        'பணியாளர்களின் ஒப்புதலுடன் அறிமுகப் புகைப்படங்கள் வெளியிடப்படும்',
+        'தமிழ் மற்றும் ஆங்கிலத்தில் தெளிவான விளக்கம்',
+        'மூத்த குடிமக்களுக்கு ஏற்ற அமைதியான சிகிச்சை நேரம்',
       ],
-      assetStatus: 'AWAITING_CLINIC_PHOTOGRAPHY',
-      photoRequirement: 'Clinical team portrait documentation prepared with written staff consent.',
-      tamilPhotoRequirement: 'மருத்துவக் குழுவினரின் ஒப்புதலுடன் குழுப் புகைப்படம் வெளியிடப்படும்.',
+      imageSrc: '/images/clinic/clinical-care-suite.webp',
+      imageAlt: 'Clinician and dental assistant performing UV-shielded restorative care at Bellie Dental Clinic',
+      imageFocusClass: 'object-top',
+      aspectOrientation: 'landscape',
     },
   ] satisfies readonly ClinicFacilityZone[],
 } as const;

@@ -7,7 +7,7 @@ export interface BiographySection {
 
 export const drVishnuBiography = {
   editorialDisclaimer:
-    'Biographical record prepared alongside Dr. Vishnu. Formal degree titles and State Dental Council registration details are incorporated upon final document confirmation.',
+    'Biographical record prepared alongside Dr. Vishnu at Bellie Dental Clinic, R.S. Puram, Coimbatore.',
   sections: [
     {
       id: 'journey-rooted-in-care',

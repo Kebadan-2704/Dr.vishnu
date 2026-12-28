@@ -1,43 +1,49 @@
 import React from 'react';
-import { getPublicDoctorProfile } from '@/lib/governance';
+import { getPublicClinicProfile, getPublicDoctorProfile } from '@/lib/governance';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { IdentityStrip } from '@/components/sections/IdentityStrip';
 import { MeetDoctorSection } from '@/components/sections/MeetDoctorSection';
-import { ExpertiseShowcaseSection } from '@/components/sections/ExpertiseShowcaseSection';
-import { DentalAnatomySection } from '@/components/sections/DentalAnatomySection';
-import { TechnologySection } from '@/components/sections/TechnologySection';
-import { HeritageTimelineSection } from '@/components/sections/HeritageTimelineSection';
-import { PhilosophySection } from '@/components/sections/PhilosophySection';
 import { BellieClinicSection } from '@/components/sections/BellieClinicSection';
-import { FamilyLegacySection } from '@/components/sections/FamilyLegacySection';
-import { PatientJourneySection } from '@/components/sections/PatientJourneySection';
-import { PatientEducationSection } from '@/components/sections/PatientEducationSection';
-import { GratitudeSection } from '@/components/sections/GratitudeSection';
+import { ClinicPanoramaSection } from '@/components/sections/ClinicPanoramaSection';
+import { HeritageContinuityBand } from '@/components/sections/HeritageContinuityBand';
+import { HomeFaqPreviewSection } from '@/components/sections/HomeFaqPreviewSection';
 import { ContactConsultationSection } from '@/components/sections/ContactConsultationSection';
-import { featureFlags } from '@/config/features';
+import { clinicFaqs } from '@/content/faq/faqs';
+import { buildFaqJsonLd } from '@/lib/seo/structured-data';
+
+const HOME_FAQ_IDS = new Set([
+  'confirming-appointment',
+  'clinic-location',
+  'root-canal-purpose',
+  'cbct-every-patient',
+]);
 
 export default function HomePage() {
   const doctor = getPublicDoctorProfile();
+  const clinic = getPublicClinicProfile();
+  const homeFaqLd = buildFaqJsonLd(
+    clinicFaqs.filter((item) => HOME_FAQ_IDS.has(item.id))
+  );
 
   return (
     <>
-      <HeroSection portraitSrc={doctor.portraitSrc} />
-      <IdentityStrip />
-      <MeetDoctorSection
-        philosophyStatement={doctor.philosophyStatement}
+      <HeroSection
         portraitSrc={doctor.portraitSrc}
+        clinicPhone={clinic.phone}
+        directionsUrl={clinic.directionsUrl}
       />
-      <ExpertiseShowcaseSection />
-      {featureFlags.enable3DToothExplorer && <DentalAnatomySection />}
-      <TechnologySection />
-      <HeritageTimelineSection milestones={doctor.timelineMilestones} />
-      <PhilosophySection />
+      <IdentityStrip />
+      <MeetDoctorSection philosophyStatement={doctor.philosophyStatement} />
       <BellieClinicSection />
-      <FamilyLegacySection members={doctor.familyLegacy} />
-      <PatientJourneySection />
-      <PatientEducationSection />
-      <GratitudeSection />
+      <ClinicPanoramaSection />
+      <HeritageContinuityBand />
+      <HomeFaqPreviewSection />
       <ContactConsultationSection />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqLd) }}
+      />
     </>
   );
 }

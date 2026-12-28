@@ -1,28 +1,26 @@
-# Performance Report — Before & After Measurements
+# Performance Report — Project Ascension v3.0
 
-**Test Environment:** Local production server (`next start -p 3100`, Next.js `16.5.3` Turbopack), Google Chrome `1440×900` via Playwright `PerformanceObserver` (`reports/vitals-report.json`).  
-**Baseline Measurement:** `2026-12-22T08:14:46.607Z` (`reports/baseline/vitals-report-baseline.json`)  
-**Final Measurement:** `2026-12-22T09:19:46.482Z` (`reports/vitals-report.json`)
+**Measurement Environment:** Local Next.js `16.5.3` (Turbopack) production server (`next start -p 3100`), Google Chrome (`1440×900`) Playwright `PerformanceObserver` (`reports/vitals-report.json`).
 
 ---
 
-## 1. Before-vs-After Quantitative Comparison (`/`)
+## 1. Quantitative Comparison (Baseline -> Post-v3.0 Transformation)
 
-| Metric | Baseline (Before) | Transformed (After) | Target Budget | Delta |
+| Metric | Baseline (Pre-Redesign) | Post-v3.0 Studio Release | Target Budget | Result |
 |---|---|---|---|---|
-| **TTFB** | `12 ms` | `23 ms` | `< 800 ms` | Within static loopback variance |
-| **First Contentful Paint (FCP)** | `488 ms` | `360 ms` | `< 1800 ms` | **-128 ms (-26.2%)** |
-| **Largest Contentful Paint (LCP)** | `488 ms` | `360 ms` | `<= 2500 ms` | **-128 ms (-26.2%)** |
-| **Cumulative Layout Shift (CLS)** | `0` | `0` | `<= 0.1` | **`0` maintained** |
-| **Homepage `<main>` Height (`1440px`)** | `14,698 px` | `11,792 px` | Reduced vertical bloat | **-2,906 px (-19.8%)** |
-| **Initial JS Transfer (`/`)** | `282.3 KB` (`17` files) | `302.9 KB` (`17` files) | `<= 350 KB` | `+20.6 KB` (`+7.3%`, includes Motion/Radix/deferred scroll hooks) |
-| **Initial JS Decoded (`/`)** | `879.3 KB` | `945.7 KB` | — | Three.js, R3F, Drei, Lenis & GSAP deferred off critical load |
+| **TTFB** | `12 ms` | `27 ms` | `< 800 ms` | Pass (local loopback) |
+| **DOMContentLoaded** | `94 ms` | `98 ms` | — | Fast initial parse |
+| **First Contentful Paint (FCP)** | `488 ms` | **`252 ms`** | `< 1800 ms` | **-236 ms (-48.4%)** |
+| **Largest Contentful Paint (LCP)** | `488 ms` | **`252 ms`** | `<= 2500 ms` | **-236 ms (-48.4%)** |
+| **Cumulative Layout Shift (CLS)** | `0` | **`0`** | `<= 0.1` | **`0` shift** |
+| **Initial JS Transfer (`/`)** | `282.3 KB` | **`304.9 KB`** | `<= 350 KB` | **Under budget (`17` scripts, `923.4 KB` decoded)** |
+| **Initial `three` / `GLSL` / `Lenis` / `SplitText` on LCP paint** | Deferred | **`0 KB`** | Non-blocking | Loaded via `next/dynamic(..., { ssr: false })` + idle / `IntersectionObserver` |
 
 ---
 
-## 2. Engineering Optimizations That Protected Performance
+## 2. Architecture Decisions Enabling Visual Craft at High Speed
 
-1. **Zero-GSAP Critical Hero Load:** Replaced Hero `DrawSVGPlugin` & `quickTo` with pure CSS SVG `pathLength="100"` stroke animation and a `~0.4 KB` RAF pointer tilt, cutting initial `/` JS from an early unoptimized `368.2 KB` spike down to `302.9 KB` and improving LCP from `488 ms` to `360 ms`.
-2. **Preloaded `IBM_Plex_Mono` (`400, 500`) & Tightened `KineticHeading` Intersection Margin:** Eliminated an intermediate `0.0688` font-swap/SplitText shift, restoring `CLS = 0`.
-3. **Strict Lazy 3D & Deferred Scroll Engine:** `ToothAnatomyCanvas`, `ImplantExplorerCanvas`, `GsapTimelineSpine`, and `Lenis` (`SmoothScrollProvider`) remain completely outside initial above-the-fold JavaScript execution.
-4. **Known Measurement Limitation:** Local `lighthouse` CLI is not installed inside the workspace environment, and real-world p75 CWV (`INP`, mobile 4G `LCP`) must be verified against a deployed Vercel Preview/Production environment using Lighthouse CI and Chrome UX Report / RUM telemetry.
+1. **Cross-Route Prefetch Containment (`prefetch={false}`):** Preventing automatic viewport prefetching across Header & Homepage section links (`SiteHeader`, `HeroSection`, `ExpertiseShowcaseSection`, `MeetDoctorSection`, `BellieClinicSection`, `HomeFaqPreviewSection`, `ContactConsultationSection`, `SiteFooterClient`) keeps initial `/` JS transfer well below `350 KB` (`304.9 KB`, down from an uncontained `362.5 KB` spike).
+2. **Deferred Interactive Motion & WebGL:** `Lenis` loads on fine-pointer desktop after idle (`requestIdleCallback` / wheel intent); `SplitText`, `ScrollTrigger`, `OpticalShaderCanvas`, `ToothAnatomyCanvas`, and `ImplantExplorerCanvas` load strictly as their target sections approach the viewport via `IntersectionObserver`.
+3. **Font Subset Self-Hosting & Zero LCP Block:** `Cormorant Garamond`, `Manrope`, `Noto Sans Tamil`, and `IBM Plex Mono` bundle via `next/font/google` cleanly, and Hero headings render immediately visible (`opacity: 1` SSR).
+4. **Limitation:** Real-world p75 mobile field CWV (`LCP`, `INP`, `CLS` over 4G cellular networks) cannot be measured on unthrottled Windows loopback and should be verified via Vercel Speed Insights / Lighthouse CI post-deployment.

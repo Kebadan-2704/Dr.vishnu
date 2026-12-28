@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { HeritageTimelineSection } from '@/components/sections/HeritageTimelineSection';
+import { JourneyPolicyContent } from '@/components/views/JourneyPolicyContent';
 import { getPublicDoctorProfile } from '@/lib/governance';
 
 export const metadata: Metadata = {
@@ -35,30 +35,7 @@ export default function JourneyPage() {
         showSectionIndex={false}
       />
 
-      <section className="editorial-section bg-[#ECE8DD]/45">
-        <div className="editorial-container max-w-3xl space-y-5">
-          <h2 className="font-serif text-3xl text-[#123D3A] font-medium">
-            Archival &amp; Academic Record Policy
-          </h2>
-          <p className="text-base leading-relaxed text-[#202523]">
-            Clinical milestone summaries on this page reflect Dr. Vishnu’s verified career progression across Chennai and Coimbatore. Specific institutional degree dates, university registration identifiers, and archival transition records are added strictly from original official documents.
-          </p>
-          <div className="pt-2 flex flex-wrap gap-3">
-            <Link
-              href="/bellie-dental"
-              className="min-h-[46px] px-6 py-2.5 inline-flex items-center rounded-[4px] bg-[#123D3A] text-white text-sm font-semibold"
-            >
-              Explore Bellie Dental Clinic history
-            </Link>
-            <Link
-              href="/appointment"
-              className="min-h-[46px] px-6 py-2.5 inline-flex items-center rounded-[4px] border border-[#123D3A] text-[#123D3A] text-sm font-semibold"
-            >
-              Request an appointment
-            </Link>
-          </div>
-        </div>
-      </section>
+      <JourneyPolicyContent />
     </>
   );
 }

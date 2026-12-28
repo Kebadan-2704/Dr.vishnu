@@ -16,15 +16,14 @@ export const siteConfig = {
   primaryNav: [
     { href: '/about', label: { en: 'About', ta: 'மருத்துவர்' } },
     { href: '/journey', label: { en: 'Journey', ta: 'பயணம்' } },
-    { href: '/expertise', label: { en: 'Expertise', ta: 'சிகிச்சைகள்' } },
-    { href: '/technology', label: { en: 'Technology', ta: 'தொழில்நுட்பம்' } },
+    { href: '/legacy', label: { en: 'Family Legacy', ta: 'குடும்ப மரபு' } },
     { href: '/bellie-dental', label: { en: 'Bellie Dental', ta: 'பெல்லி டென்டல்' } },
-    { href: '/insights', label: { en: 'Insights', ta: 'கட்டுரைகள்' } },
+    { href: '/gallery', label: { en: 'Gallery', ta: 'புகைப்படங்கள்' } },
+    { href: '/contact', label: { en: 'Contact', ta: 'தொடர்பு' } },
   ] satisfies readonly NavItem[],
   secondaryNav: [
     { href: '/legacy', label: { en: 'Family Legacy', ta: 'குடும்ப மரபு' } },
     { href: '/gallery', label: { en: 'Gallery', ta: 'புகைப்படங்கள்' } },
-    { href: '/patient-resources', label: { en: 'Patient Resources', ta: 'நோயாளர் வழிகாட்டி' } },
     { href: '/faq', label: { en: 'FAQ', ta: 'கேள்விகள்' } },
     { href: '/contact', label: { en: 'Contact', ta: 'தொடர்பு' } },
     { href: '/appointment', label: { en: 'Appointment', ta: 'நேர முன்பதிவு' } },

@@ -1,52 +1,43 @@
-# Final Transformation Report — Project Ascension
+# Final Transformation Report — Project Ascension v3.0 ("Architectural Clinical Atelier")
 
 ## 1. Executive Summary
-Project Ascension transformed the **Dr. Vishnu · Bellie Dental Clinic** portfolio into a **Swiss Clinical Monograph ("Concept A — Precision")** and then followed up with a rigorous live core inspection and remediation pass. Every layout, typographic hierarchy, scroll cadence, 3D anatomical canvas, interactive diagnostic visualizer, bilingual Tamil flow, WCAG 2.2 AA check, and mobile breakpoint from `320px` to `2560px` was verified against a live production build while keeping 100% of `AGENTS.md` clinical governance rules (withholding unverified credentials, ratings, contact endpoints, and unauthenticated clinic photography) intact.
+Project Ascension v3.0 rebuilt the **Dr. Vishnu — Bellie Dental Clinic** digital experience into an **Architectural Clinical Atelier**: uniting tactile daylight reading clarity (`#F8F8F6` Mineral Alabaster & `#EFECE5` Warm Travertine Silk), sovereign serif display typography (`Cormorant Garamond` `clamp(2.35rem, 6vw, 6.15rem)` + `Manrope` + `Noto Sans Tamil`), zero-template architectural ledgers, coordinated **GSAP (`SplitText`, `ScrollTrigger`, `CustomEase`) + `Lenis` + `Motion` + modular `Three.js` GLSL shaders**, and authentic clinical photography (`8` compressed WebP plates in `public/images/`)—while keeping 100% of `AGENTS.md` medical ethics governance, bilingual Tamil parity, accessibility (`WCAG 2.2 AA`), and mobile speed intact.
 
 ---
 
-## 2. Core Weaknesses Identified & Resolved Across Passes
-1. **Accessibility Compliance (`WCAG 2.5.3` & ARIA Roles):**
-   - Fixed header brand link and language toggle accessible names so visible text labels (`Dr. Vishnu Bellie Dental Clinic`, `தமிழ்`, `English`) always match their accessible names cleanly.
-   - Replaced `role="tablist"` over mixed interactive buttons + anchor links in Section `02` (`ExpertiseShowcaseSection`) with clean `aria-pressed` semantics so Axe reports `0` critical/serious violations across all 7 audited routes.
-2. **Complete Bilingual Parity (`English` + `தமிழ்`):**
-   - Translated all homepage sections (`01`–`10` + Gratitude + Footer), Hero calibration reticle telemetry, interactive Patient Journey detail panel, 5 Principles, 8 Timeline milestones, 5 Clinic Bays, 3 Family Legacy columns, Insights summaries, Tooth & Implant Explorers, CBCT & Intraoral Scan visualizers, `/faq` filters/glossary, `/appointment` radio/select/scheduling notes, `PageIntro` titles across inner routes, and localized document `<title>` synchronization.
-3. **Motion, Alignment & Layout Reflow Fixes:**
-   - Replaced DOM-splitting `SplitText` on scroll headings (`KineticHeading`) with GPU transform transitions so section `<h2>` headings never stall invisible mid-scroll and DOM node inflation (`+482` wrapper `<div>`s / `108 ms` reflow) is eliminated.
-   - Centered circular timeline nodes subpixel-exact onto the vertical spine (`-translate-x-1/2`) and tuned `GsapTimelineSpine` scrub boundaries (`top 78%` to `bottom 68%`).
-   - Removed horizontal heading hover shift (`translate-x-1`) in Sections `02`, `05`, and `09`, and redesigned Section `06` (`BellieClinicSection`) into a horizontal 5-bay architectural floorplan strip with 5 distinct spatial icons.
-   - Removed out-of-context `"04"` and `"10"` section numbers on standalone `/journey` and `/contact` routes, and eliminated internal developer/AI directive strings from `/bellie-dental`, `/gallery`, `/journey`, `/privacy`, `/accessibility`, and `/appointment`.
-4. **3D WebGL, CBCT & Responsive Hardening:**
-   - Replaced `@react-three/fiber` and `@react-three/drei` with pure modular `three` + `OrbitControls` (`performance.now()` timing): eliminated `THREE.Clock` deprecation console warnings, removed `-45` transitive packages (`-333 KB` lazy 3D payload reduction: `+628.3 KB` decoded on scroll vs `+961.4 KB` previously), disabled page-hijacking scroll wheel zoom (`enableZoom = false` with explicit `+/-` zoom controls), added solid cross-section cut-face infill + organic CEJ root contouring, removed duplicate canvas overlay pills, and made 2D `"Cross-Section: Off"` genuinely hide internal dentin/pulp layers.
-   - Added `onInput` + millimeter preset controls (`-4 mm` .. `+4 mm`) in `CbctEducationalDiagram` so `Sagittal View` `X-AXIS OFFSET` updates deterministically.
-   - Hardened `320×568` (Hero CTAs fit cleanly above fold, `/expertise/dental-implants` toolbar wraps without clipping, `/gallery` plates avoid corner bracket collisions, `/appointment` select & CTA never clip), `390×844` (`/faq` filter chips wrap cleanly), and `768×1024` (redundant header `Appointment` link hidden on `/appointment`).
+## 2. Weaknesses Resolved Compared to Baseline
+1. **Eliminated Template SaaS Chrome & Repetitive White Cards:** Replaced stacked `rounded-2xl shadow` boxes, capsule metadata pills (`01..04` on non-sequential content), obscured portrait overlays, and uniform surface flatness with alternating architectural spreads, interactive hover-highlighted index ledgers, and clean orientation-matched photography plates.
+2. **Unified Disconnected Motion & 3D Stack:** Connected **Lenis** inertial scrolling strictly on desktop fine pointers via GSAP's ticker (`autoRaf: false`), added **GSAP `SplitText`** masked line choreography (`KineticHeading`), **GSAP `ScrollTrigger`** differential diptych parallax (`ScrollParallaxPlate`), fine-pointer magnetic controls, contextual reticle badges, custom **GLSL Optical Caustic Shaders (`OpticalShaderCanvas`)**, and **GLSL Fresnel Mineral Enamel shaders (`ToothAnatomyCanvas`, `ImplantExplorerCanvas`)** directly onto the homepage and specialty chambers.
+3. **Full Bilingual Parity & Security/Form Hardening:** Localized every inner clinical, heritage, resource, and legal page into natural Tamil (`தமிழ்`) without breaking ligatures, closed raw `X-Forwarded-For` rate-limit spoofing (`429`), added strict CSP `object-src 'none'` & HSTS headers, eliminated `act(...)` test warnings, and deleted dead placeholder code (`AuthenticAssetPlaceholder.tsx`).
 
 ---
 
-## 3. Verified Production Telemetry & Test Gates
-Measured on production `next build` + `next start` (`Next.js 16.5.3` / `React 19.3.1`):
-- **Core Web Vitals (`/` Desktop `1440×900` Chrome DevTools Trace & Playwright):**
-  - `TTFB`: `6–14 ms`
-  - `FCP`: `336 ms` (Playwright)
-  - `LCP`: `287 ms` (Chrome DevTools live trace) / `336 ms` (Playwright)
-  - `CLS`: **`0.00`**
-  - Initial JS before 3D scroll: **`323.6 KB` transferred** (`0` Three.js bytes on initial paint); lazy 3D chunk loaded on scroll: `+628,268 B` decoded (`three` chunk `602,477 B`).
-- **Lighthouse Snapshot Audit (`/` Desktop):**
-  - Accessibility: **100** (41 passed, 0 failed)
-  - Best Practices: **100**
-  - SEO: **100**
-  - Agentic Browsing: **100**
-- **Automated Checks:**
-  - `pnpm typecheck`: Pass (`0` errors)
-  - `pnpm lint`: Pass (`0` errors, `0` warnings)
-  - `pnpm test`: Pass (`4` files, `14` tests)
-  - `pnpm build`: Pass (`36/36` routes)
-  - `pnpm test:e2e`: Full Chromium + WebKit matrix including all 28 routes, Axe WCAG 2.2 AA (`label-content-name-mismatch` + critical/serious), 17 viewport widths (`320px–2560px` + landscape `667×375`), `320×568` Hero & button bounds, CBCT/2D interactions, zero `THREE.Clock` warnings, and Tamil verification.
+## 3. Research & Selected Art Direction
+- Synthesized across the 26-site international reference matrix in `docs/design/global-reference-research.md` (Scandinavian editorial restraint `Norm Architects`, hairline architectural ledgers `Linear`/`Obys`, Lenis ticker discipline `Studio Freight`, Fresnel mineral WebGL shaders `Lusion`, and patient calm `LAVA Dental`/`Tend`), selecting the **Architectural Clinical Atelier (`95.0/100` internal design rubric self-evaluation)**.
 
 ---
 
-## 4. Remaining Pre-Launch Client Inputs (Blocked by `AGENTS.md` Governance Rules)
-Codebase engineering, accessibility, localization, responsive behavior, and visual polish are complete. Only client-supplied external assets and credentials intentionally withheld under `AGENTS.md` remain before public DNS launch:
-1. Authentic clinic, equipment, and Dr. Vishnu photography (`portraitAsset`, `clinicPhotos`, archival family release).
-2. Official degree/council verification (`BDS`/`MDS`, `6352`, graduation years, undergraduate college resolution).
-3. Official reception telephone, WhatsApp, email, confirmed working hours, verified Google Maps pin coordinates, and live `APPOINTMENT_DELIVERY_PROVIDER` credentials.
+## 4. Typography & Design System Summary
+- **Fonts:** Self-hosted via `next/font/google`: `Cormorant Garamond` (`400, 500, 600, 700` normal & italic), `Manrope` (`400, 500, 600, 700`), `Noto Sans Tamil` (`400, 500, 600`), and tabular `IBM Plex Mono` (`400, 500`) — all SIL OFL 1.1.
+- **Colors (`src/styles/tokens.css`):** Mineral Alabaster `#F8F8F6`, Warm Travertine `#EFECE5`, Sovereign Navy `#0D1E33`, Abyssal Studio `#081423`, Graphite Ink `#16202C`, Accessible Brass `#7A5B28`, Champagne Gold `#B89352`.
+
+---
+
+## 5. Key Files Transformed & Added
+- **Design & Global Layout:** `src/styles/tokens.css`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/specimen/page.tsx`, `src/app/opengraph-image.tsx`, `src/app/not-found.tsx`
+- **Motion & Shader Infrastructure:** `src/lib/motion/gsap.ts`, `src/providers/SmoothScrollProvider.tsx`, `src/components/motion/MotionPrimitives.tsx`, `src/components/motion/ScrollChoreography.tsx`, `src/components/typography/KineticHeading.tsx`, `src/components/three/OpticalShaderCanvas.tsx`, `src/components/three/ToothAnatomyCanvas.tsx`, `src/components/three/ImplantExplorerCanvas.tsx`
+- **Homepage & Navigation Architecture:** `src/app/page.tsx`, `src/components/navigation/SiteHeader.tsx`, `src/components/navigation/MobileActionBar.tsx`, `src/components/navigation/Breadcrumbs.tsx`, `src/components/sections/HeroSection.tsx`, `IdentityStrip.tsx`, `ExpertiseShowcaseSection.tsx`, `ClinicalPrecisionLabSection.tsx`, `MeetDoctorSection.tsx`, `BellieClinicSection.tsx`, `HeritageContinuityBand.tsx`, `HomeFaqPreviewSection.tsx`, `ContactConsultationSection.tsx`, `ClickToLoadMap.tsx`, `src/components/layout/SiteFooterClient.tsx`
+- **Subpages & Diagnostics:** `PageIntroClient.tsx`, `AboutContent.tsx`, `BellieDentalContent.tsx`, `GalleryContent.tsx`, `LegacyContent.tsx`, `TechnologyContent.tsx`, `ExpertiseListContent.tsx`, `InsightsListContent.tsx`, `PatientResourcesContent.tsx`, `LegalPolicyContent.tsx`, `FaqExplorer.tsx`, `FaqConsultationSidebarNote.tsx`, `CbctEducationalDiagram.tsx`, `DigitalScanVisualizer.tsx`, `ToothAnatomyExplorer.tsx`, `ImplantExplorer.tsx`, `AppointmentInquiryForm.tsx`, `AppointmentSchedulingNotes.tsx`, `ClinicalReviewBanner.tsx`, `src/app/expertise/[slug]/page.tsx`, `src/app/insights/[slug]/page.tsx`, `src/app/journey/page.tsx`, `src/app/bellie-dental/page.tsx`, `src/app/gallery/page.tsx`, `src/app/faq/page.tsx`
+
+---
+
+## 6. Measured Results vs. Targets (Post-Final-Edit Local Production Run)
+- **Playwright Chrome Core Web Vitals (`/` `1440×900`, `reports/vitals-report.json`):** `TTFB 27 ms`, `DOMContentLoaded 98 ms`, `FCP 252 ms`, **`LCP 252 ms`** (`<= 2500 ms`), **`CLS 0`** (`<= 0.1`), **`initialJsTransferKb 304.9 KB`** (`<= 350 KB`), `mainHeightPx 6593 px` (down `-55.1%` vs initial `14,698 px` baseline bloat).
+- **Automated Test Gates:** `tsc --noEmit` (`exit 0`), `eslint .` (`0` errors, `0` warnings), `vitest run` (`4` files, `17` tests), `next build` (`36/36` routes), `playwright test` (`33 passed, 3 skipped, 0 failed` across Google Chrome & WebKit Safari; `0` Axe serious/critical violations on all 7 checked paths; `0` horizontal overflow across `320px–2560px`).
+- **Evidence Artifacts:** Post-fix screenshots saved under `reports/screenshots/` (`home-desktop-1440.png`, `home-tablet-768.png`, `home-mobile-390.png`, `home-desktop-full.png`, `shader-lab-1440.png`, `gallery-desktop-1440.png`, `technology-desktop-1440.png`, `specimen-desktop-1440.png`, `appointment-desktop-1440.png`).
+
+---
+
+## 7. Known Limitations & Client Deployment Checklist
+- **Withheld External Owner Inputs (`AGENTS.md`):** Phone, WhatsApp, email, operating hours, exact map coordinates, verified academic credentials (`BDS`/`MDS`/registration number), and server mail/webhook credentials (`RESEND_API_KEY` / `APPOINTMENT_WEBHOOK_URL` / `SUPABASE_URL` / `UPSTASH_REDIS_REST_URL`) stay intentionally pending until supplied by Dr. Vishnu / clinic administration in `.env.local`.
+- **Environment Constraints:** Firefox desktop browser, local `lighthouse` CLI, screen-reader voice walkthrough (NVDA/VoiceOver), and real mobile-network RUM telemetry (`INP` p75) were not available inside local sandbox verification and remain recommended pre-launch steps in staging.

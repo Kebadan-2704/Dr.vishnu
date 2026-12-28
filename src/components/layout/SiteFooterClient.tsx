@@ -2,9 +2,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { siteConfig } from '@/config/site';
+import { ArrowUpRight } from 'lucide-react';
+import { SapphireGoldBackdrop } from '@/components/three/SapphireGoldBackdrop';
 import { useLocale } from '@/hooks/use-locale';
-import { MonoTelemetry } from '@/components/typography/MonoTelemetry';
 import { LocalizedClinicAddress } from '@/components/ui/LocalizedCopy';
 
 interface SiteFooterClientProps {
@@ -51,11 +51,7 @@ export function SiteFooterClient({
   ];
 
   const clinicalLinks = [
-    { href: '/expertise', label: { en: 'Areas of Expertise', ta: 'சிகிச்சைத் துறைகள்' } },
-    { href: '/technology', label: { en: 'Digital Dentistry', ta: 'டிஜிட்டல் பல் மருத்துவம்' } },
-    { href: '/patient-resources', label: { en: 'Patient Resources', ta: 'நோயாளர் வழிகாட்டி' } },
-    { href: '/insights', label: { en: 'Educational Articles', ta: 'மருத்துவக் கட்டுரைகள்' } },
-    { href: '/faq', label: { en: 'Frequently Asked Questions', ta: 'அடிக்கடி கேட்கப்படும் கேள்விகள்' } },
+    { href: '/faq', label: { en: 'Clinic FAQ', ta: 'அடிக்கடி கேட்கப்படும் கேள்விகள்' } },
     { href: '/appointment', label: { en: 'Appointment Inquiry', ta: 'நேர முன்பதிவு' } },
     { href: '/contact', label: { en: 'Contact & Directions', ta: 'தொடர்பு & வழிகாட்டி' } },
   ];
@@ -67,70 +63,68 @@ export function SiteFooterClient({
   ];
 
   return (
-    <footer className="bg-[#102523] text-[#F5F3ED] border-t border-[var(--hairline-dark)]">
-      <div className="editorial-container py-14 md:py-16">
-        {/* Top Monumental Identity Band */}
+    <footer className="relative overflow-hidden bg-[#081423] text-[#F8F8F6] border-t border-[var(--hairline-dark)]">
+      <SapphireGoldBackdrop mode="live" tone="abyss" intensity="subtle" />
+      <div className="editorial-container relative z-10 py-14 md:py-20">
+        {/* Monumental Architectural Signature */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[var(--hairline-dark)]">
           <div>
-            <MonoTelemetry className="text-[#DECAA6]">
-              {locale === 'ta' ? 'துல்லியத்தின் கலை' : siteConfig.brandConcept} ·{' '}
-              {dict.heroCoordinate}
-            </MonoTelemetry>
-            <h2 className="mt-2 font-serif text-4xl sm:text-5xl md:text-6xl text-white font-medium tracking-[-0.025em] leading-none">
+            <p className="text-xs font-medium tracking-[0.04em] text-[#E8CC96]">
+              {locale === 'ta'
+                ? 'துல்லியத்தின் கலை — கோவை, 1960-கள் முதல்'
+                : 'The Art of Precision — R.S. Puram, Coimbatore'}
+            </p>
+            <h2 className="mt-2 font-serif text-4xl sm:text-5xl md:text-6xl text-white font-medium tracking-[-0.03em] leading-none">
               {displayName}
             </h2>
-            <p className="mt-2 text-sm text-[#C9D8D3]">
+            <p className="mt-3 text-sm text-[#CBD5E1]">
               {displayProfession}
               {approvedQualifications ? ` · ${approvedQualifications.join(', ')}` : ''}
-              {' · '}
+              {' — '}
               {displayClinic}
             </p>
           </div>
           <Link
             href="/appointment"
-            className="min-h-[46px] px-6 py-2.5 inline-flex items-center justify-center rounded-[4px] bg-[#F5F3ED] text-[#102523] text-sm font-semibold hover:bg-[#E1EAE6] transition-colors self-start md:self-auto"
+            prefetch={false}
+            className="min-h-[48px] px-7 py-2.5 inline-flex items-center justify-center gap-2 rounded-[3px] bg-white text-[#081423] text-sm font-semibold hover:bg-[#EFECE5] transition-colors self-start md:self-auto"
           >
-            {dict.contactAppointmentCta}
+            <span>{dict.contactAppointmentCta}</span>
+            <ArrowUpRight className="h-4 w-4 text-[#7A5B28]" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* 12-Column Swiss Navigation Ledger */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 py-12 border-b border-[var(--hairline-dark)]">
+        {/* 12-Column Architectural Navigation Ledger */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 py-12 border-b border-[var(--hairline-dark)]">
           <div className="md:col-span-5 space-y-4">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#DECAA6]">
+            <p className="text-xs font-semibold tracking-[0.04em] text-[#E8CC96]">
               {displayClinic}
             </p>
             {address && (
-              <div className="[&_address]:text-[#C9D8D3] [&_address]:mt-0">
+              <div className="[&_address]:text-[#CBD5E1] [&_address]:mt-0">
                 <LocalizedClinicAddress address={address} />
               </div>
             )}
-            <p className="text-xs text-[#DECAA6]/90 leading-relaxed max-w-sm">
+            <p className="text-xs text-[#E8CC96]/90 leading-relaxed max-w-sm">
               {workingHours
                 ? locale === 'ta'
                   ? `ஆலோசனை நேரம்: ${workingHours}`
                   : `Consultation hours: ${workingHours}`
                 : dict.contactHoursPending}
             </p>
-            {!approvedQualifications && (
-              <p className="text-xs text-[#C9D8D3]/75 leading-relaxed max-w-sm">
-                {locale === 'ta'
-                  ? 'கல்வித் தகுதி மற்றும் மருத்துவப் பதிவு எண் விவரங்கள் நேரடி ஆவணச் சரிபார்ப்பிற்குப் பிறகே வெளியிடப்படும்.'
-                  : 'Academic degree details and council registration identifiers are published only after direct verification.'}
-              </p>
-            )}
           </div>
 
-          <div className="md:col-span-2 space-y-3">
-            <h3 className="font-sans text-xs uppercase tracking-[0.14em] text-[#DECAA6] font-semibold">
+          <div className="md:col-span-2 space-y-2.5">
+            <h3 className="font-sans text-xs tracking-[0.04em] text-[#E8CC96] font-semibold">
               {dict.footerPortfolioHeading}
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-0.5 text-sm">
               {portfolioLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-block py-1 text-[#C9D8D3] hover:text-white transition-colors"
+                    prefetch={false}
+                    className="min-h-[44px] inline-flex items-center py-1 text-[#CBD5E1] hover:text-white transition-colors"
                   >
                     {link.label[locale]}
                   </Link>
@@ -139,16 +133,17 @@ export function SiteFooterClient({
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h3 className="font-sans text-xs uppercase tracking-[0.14em] text-[#DECAA6] font-semibold">
+          <div className="md:col-span-3 space-y-2.5">
+            <h3 className="font-sans text-xs tracking-[0.04em] text-[#E8CC96] font-semibold">
               {dict.footerClinicalHeading}
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-0.5 text-sm">
               {clinicalLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-block py-1 text-[#C9D8D3] hover:text-white transition-colors"
+                    prefetch={false}
+                    className="min-h-[44px] inline-flex items-center py-1 text-[#CBD5E1] hover:text-white transition-colors"
                   >
                     {link.label[locale]}
                   </Link>
@@ -157,16 +152,17 @@ export function SiteFooterClient({
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
-            <h3 className="font-sans text-xs uppercase tracking-[0.14em] text-[#DECAA6] font-semibold">
+          <div className="md:col-span-2 space-y-2.5">
+            <h3 className="font-sans text-xs tracking-[0.04em] text-[#E8CC96] font-semibold">
               {dict.footerComplianceHeading}
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-0.5 text-sm">
               {legalLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-block py-1 text-[#C9D8D3] hover:text-white transition-colors"
+                    prefetch={false}
+                    className="min-h-[44px] inline-flex items-center py-1 text-[#CBD5E1] hover:text-white transition-colors"
                   >
                     {link.label[locale]}
                   </Link>
@@ -176,16 +172,14 @@ export function SiteFooterClient({
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#C9D8D3]/80">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#CBD5E1]">
           <p>
-            &copy; {currentYear} {displayName} &middot; {displayClinic}.{' '}
-            {dict.footerLegalNote}
-          </p>
-          <MonoTelemetry className="text-[#C9D8D3]/70">
+            © {currentYear} {displayName} &amp; {displayClinic}.{' '}
             {locale === 'ta'
               ? 'கோயம்புத்தூர் · தமிழ்நாடு · இந்தியா'
-              : 'COIMBATORE · TAMIL NADU · INDIA'}
-          </MonoTelemetry>
+              : 'Coimbatore · Tamil Nadu · India'}
+          </p>
+          <p className="max-w-xl text-[#CBD5E1]/90">{dict.footerLegalNote}</p>
         </div>
       </div>
     </footer>

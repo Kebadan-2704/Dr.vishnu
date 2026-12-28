@@ -1,30 +1,28 @@
-# Accessibility Report — Project Ascension (WCAG 2.2 AA)
+# Accessibility Report — Project Ascension v3.0 (WCAG 2.2 AA)
 
-**Verification Engines:** `@axe-core/playwright` (`4.14.1` with tags `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`) across Google Chrome and WebKit Safari, plus manual live keyboard/focus/reduced-motion verification in Chrome DevTools (`http://localhost:3002`).
+**Verification Tools:** `@axe-core/playwright` (`4.14.1` with tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`) across Google Chrome and WebKit Safari, plus Playwright heading-hierarchy & reduced-motion tests and 29-route forensic probe verification.
 
 ---
 
 ## 1. Automated Axe-Core Audit Matrix
 
-| Route | Chrome Serious/Critical | WebKit Serious/Critical | Status |
-|---|---|---|---|
-| `/` | `0` | `0` | Pass |
-| `/about` | `0` | `0` | Pass |
-| `/expertise/root-canal-treatment` | `0` | `0` | Pass |
-| `/technology` | `0` | `0` | Pass |
-| `/appointment` | `0` | `0` | Pass |
-| `/faq` | `0` | `0` | Pass |
-| `/specimen` (internal QA) | `0` | `0` | Pass |
+| Route | Chrome Serious/Critical | WebKit Serious/Critical | Label Mismatches (WCAG 2.5.3) | Status |
+|---|---|---|---|---|
+| `/` | `0` | `0` | `0` | Pass |
+| `/about` | `0` | `0` | `0` | Pass |
+| `/expertise/root-canal-treatment` | `0` | `0` | `0` | Pass |
+| `/technology` | `0` | `0` | `0` | Pass |
+| `/appointment` | `0` | `0` | `0` | Pass |
+| `/faq` | `0` | `0` | `0` | Pass |
+| `/specimen` (internal QA) | `0` | `0` | `0` | Pass |
 
 ---
 
-## 2. Manual Keyboard, Focus, Motion & Screen-Reader Checks
+## 2. Structural, Reduced-Motion & Assistive Safeguards
 
-1. **Skip Navigation & Landmarks:** `<a href="#main-content">Skip to main content</a>` is the first focusable control across every page; `<header>`, `<nav>`, `<main>`, `<aside>`, and `<footer>` landmarks are cleanly structured with single `<h1>` headings.
-2. **Mobile Drawer Focus Management (`SiteHeader.tsx`):** Opening the Radix `Dialog` menu traps focus inside the drawer, `Escape` closes it cleanly, and focus returns directly to `"Open navigation menu"`.
-3. **Reduced-Motion Support (`prefers-reduced-motion: reduce`):**
-   - Verified via Playwright (`emulateMedia({ reducedMotion: 'reduce' })`) on `/expertise/root-canal-treatment`: 3D WebGL canvas automatically yields to the accessible 2D annotated `ToothCrossSectionSvg`.
-   - Verified across `globals.css`, `MotionConfig reducedMotion="user"`, `SmoothScrollProvider.tsx` (Lenis disabled), `KineticHeading.tsx` (`SplitText` disabled), `HeroPrecisionInstrument.tsx` (RAF micro-tilt disabled), and `PrecisionCursor` (disabled).
-4. **Tamil Ligature & Bilingual Integrity:** `SplitText` intentionally bypasses `locale === 'ta'` so compound Tamil glyphs (`க + ொ`, `வேர்`) never split mid-ligature.
-5. **Contrast & Elderly Ergonomics:** Body font `17px–19px`, line-height `1.65`, measure capped at `64ch`, touch targets `>= 44px`, `#123D3A` (`10.6:1`) & `#202523` (`13.8:1`) on `#F5F3ED`, `#DECAA6` (`> 6.5:1`) on `#123D3A`/`#102523`, and `#6B5836` (`5.9:1`) on `#F5F3ED`.
-6. **Known Limitation:** Automated Axe checks plus Chrome DevTools keyboard/ARIA verification do not replace full testing with dedicated screen-reader software (NVDA/JAWS/VoiceOver) prior to public production launch.
+1. **Heading Hierarchy Integrity (`29` routes verified):** Forensic probe reported `Heading skips/h1 issues: []` (`0` single-route skipped headings; resolved `/faq` `<h2 class="sr-only">` structure cleanly).
+2. **Reduced Motion Parity (`prefers-reduced-motion: reduce`):**
+   - Verified in both Chrome and WebKit Playwright specs: `ToothAnatomyExplorer` renders interactive 2D SVG anatomy directly when `prefers-reduced-motion: reduce` is set.
+   - CSS resets animations/transitions to `0.01ms` (`globals.css`), `MotionConfig reducedMotion="user"` snaps React Motion transitions, `SmoothScrollProvider` skips Lenis completely, `KineticHeading` skips `SplitText`, `OpticalShaderCanvas` halts GPU draws, and `ScrollParallaxPlate` / `PrecisionCursor` detach cleanly.
+3. **Tamil Screen-Reader & Glyphs Safety:** `KineticHeading` preserves semantic `<h1>`/`<h2>`/`<h3>` elements at `opacity: 1` pre-JS and skips GSAP `SplitText` DOM wrapping whenever `locale === 'ta'` or Tamil characters match `[\u0B80-\u0BFF]`.
+4. **Limitation:** Automated Axe sweeps and Playwright keyboard/focus tests do not constitute certification; full manual screen-reader verification (NVDA / VoiceOver) should precede clinical marketing announcements.

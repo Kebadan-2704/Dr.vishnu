@@ -1,38 +1,34 @@
-# Typography System — Project Ascension
+# Typography System — Project Ascension v3.0
 
-## 1. Typeface Selection & Licensing
+## 1. Typeface Pairing & Self-Hosted Licensing
 
-Strict maximum of **two principal type families**, plus **one constrained technical monospace treatment** (and Tamil script parity), all self-hosted at build time via `next/font/google` with zero runtime Google font requests:
+Maximum of **two principal Latin type families** paired with **Tamil bilingual parity** and **constrained technical coordinates**, self-hosted via `next/font/google` (`src/app/layout.tsx`) with zero runtime font network overhead:
 
-| Role | Typeface | Weights & Styles | License | Loading Policy |
+| Role | Font Family | Weights & Styles | License | Loading Policy |
 |---|---|---|---|---|
-| **Primary Display & Editorial Serif** | `Cormorant Garamond` | `400, 500, 600, 700` (normal + italic) | SIL Open Font License 1.1 | Critical preload (`display: 'swap'`, latin subset) |
-| **Primary Body & Interface Sans** | `Manrope` | `400, 500, 600, 700` | SIL Open Font License 1.1 | Critical preload (`display: 'swap'`, latin subset) |
-| **Tamil Bilingual Script** | `Noto Sans Tamil` | `400, 500, 600, 700` | SIL Open Font License 1.1 | Automatic unicode-range subsetting (`display: 'swap'`) |
-| **Limited Technical Metadata Mono** | `IBM Plex Mono` | `400, 500` | SIL Open Font License 1.1 | Non-blocking (`preload: false`, `display: 'swap'`) for indices, coordinates, CBCT/scan telemetry |
+| **Display & Editorial Headings** | `Cormorant Garamond` | `400, 500, 600, 700` (normal + italic) | SIL OFL 1.1 | Preloaded critical font (`display: 'swap'`, latin subset) |
+| **Body Prose & Interactive UI** | `Manrope` | `400, 500, 600, 700` | SIL OFL 1.1 | Preloaded critical font (`display: 'swap'`, latin subset) |
+| **Tamil Script Localization** | `Noto Sans Tamil` | `400, 500, 600` | SIL OFL 1.1 | Unicode-range subset (`display: 'swap'`) |
+| **Coordinates & Diagnostic Telemetry** | `IBM Plex Mono` | `400, 500` | SIL OFL 1.1 | Tabular numerals (`font-variant-numeric: tabular-nums`) |
 
 ---
 
-## 2. Fluid Type Scale (`clamp()`) & Optical Rules
+## 2. Studio Fluid Type Scale (`clamp()`)
 
-| Token | Role | Fluid Size Range | Line Height | Tracking / Measure |
+| Token | Element Role | Fluid Scale | Line Height | Tracking & Rules |
 |---|---|---|---|---|
-| `--text-hero` | Hero Display | `clamp(2.85rem, 6.1vw, 5.75rem)` (`45.6px`–`92px`) | `1.01` | `-0.026em`, `text-wrap: balance`, `font-kerning: normal` |
-| `--text-h1` | Inner Page H1 | `clamp(2.35rem, 4.4vw, 4.25rem)` (`37.6px`–`68px`) | `1.04` | `-0.022em`, `text-wrap: balance` |
-| `--text-h2` | Section Heading | `clamp(1.95rem, 3.2vw, 3.25rem)` (`31.2px`–`52px`) | `1.09` | `-0.018em`, `text-wrap: balance` |
-| `--text-h3` | Sub-heading / Discipline Title | `clamp(1.375rem, 1.9vw, 1.95rem)` (`22px`–`31.2px`) | `1.20` | `-0.012em` |
-| `--text-body` | Elderly-Friendly Body Copy | `clamp(1.0625rem, 0.96rem + 0.28vw, 1.1875rem)` (`17px`–`19px`) | `1.65` | `max-width: 64ch`, `text-wrap: pretty` |
-| `--text-small` | Secondary / Table Copy | `0.9375rem` (`15px`) | `1.55` | `0em` |
-| `--text-label` | Eyebrows & Navigation | `0.8125rem` (`13px`) | `1.35` | `0.12em` uppercase for index eyebrows |
-| `--text-mono` | Coordinates, Indices & Telemetry | `0.75rem` (`12px`) | `1.4` | `0.08em`, `font-variant-numeric: tabular-nums` |
+| `--text-hero` | Homepage Hero Display (`<h1>`) | `clamp(2.35rem, 6vw, 6.15rem)` (`37.6px`–`98.4px`) | `0.96` | `-0.03em`, `text-wrap: balance`, italic secondary phrase interplay |
+| `--text-h1` | Inner Page `<h1>` | `clamp(2.35rem, 4.7vw, 4.45rem)` (`37.6px`–`71.2px`) | `1.03` | `-0.028em`, `text-wrap: balance` |
+| `--text-h2` | Section Headings (`<h2>`) | `clamp(1.85rem, 3.35vw, 3.35rem)` (`29.6px`–`53.6px`) | `1.06` | `-0.025em`, `font-kerning: normal` |
+| `--text-h3` | Subheadings (`<h3>`) | `clamp(1.32rem, 1.85vw, 1.95rem)` | `1.18` | `-0.015em` |
+| `--text-body` | Patient Reading Prose | `clamp(1.02rem, 0.97rem + 0.25vw, 1.15rem)` (`16.3px`–`18.4px`) | `1.66` | `max-width: 62ch` (`prose-measure`), `text-wrap: pretty` |
+| `--text-label` | Navigation & Structural Labels | `0.8125rem` (`13px`) | `1.35` | Clean sentence case by default (avoiding ALL-CAPS chrome) |
+| `--text-mono` | Numeric Step Indices & Offsets | `0.75rem` (`12px`) | `1.4` | `tabular-nums` preventing jitter in CBCT/scan counters |
 
 ---
 
-## 3. CSS Typographic Craft & Accessibility Safeguards
+## 3. Kinetic SplitText Safeguards & Tamil Preservation
 
-- `font-kerning: normal;` & `font-optical-sizing: auto;` applied on serif display headings.
-- `font-variant-numeric: tabular-nums;` applied on timeline labels, step counters (`01`–`05`), and CBCT/optical telemetry readouts so changing numbers never jitter horizontally.
-- `text-wrap: balance;` on `h1`–`h3` to prevent awkward single-word widows on narrow viewports.
-- `text-wrap: pretty;` on editorial prose paragraphs (`<p>`).
-- **Tamil Script Integrity:** `SplitText` word/line splitting NEVER runs over Tamil text (`locale === 'ta'`), preventing ligature breaking (`கொ`, `கு`, `வேர்`), instead falling back cleanly to masked block reveals.
-- **Internal Typography Specimen:** Verified at `/specimen` (`robots: noindex, nofollow`, excluded from `sitemap.xml` and patient nav) across `320px`, `375px`, `768px`, `1024px`, `1440px`, and `2560px`.
+- **`KineticHeading.tsx`** (`src/components/typography/KineticHeading.tsx`): Dynamically loads `GSAP SplitText` after `document.fonts.ready` strictly for English headings approaching the viewport (`IntersectionObserver`), splitting into clean vertical line masks (`type: 'lines', mask: 'lines', aria: 'auto', autoSplit: true`) without ever hiding SSR `<h1>`/`<h2>` at `opacity: 0`.
+- **Tamil Script Integrity:** Automatically detects `locale === 'ta'` or Unicode `\u0B80-\u0BFF` and skips DOM line splitting so Tamil vowel ligatures (`கொ`, `வேர்`, `சிகிச்சை`) remain completely intact cleanly.
+- **Verification Specimen:** Checked visually and automatically at `/specimen` (`robots: noindex, nofollow`) across `320px`, `768px`, and `1440px`.

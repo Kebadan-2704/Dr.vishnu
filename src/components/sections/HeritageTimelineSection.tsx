@@ -2,9 +2,11 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import type { TimelineMilestone } from '@/config/doctor';
 import { KineticHeading } from '@/components/typography/KineticHeading';
 import { MonoTelemetry } from '@/components/typography/MonoTelemetry';
+import { OrnatePhotoFrame } from '@/components/ui/OrnateDecor';
 import { useLocale } from '@/hooks/use-locale';
 
 const LazyGsapTimelineSpine = dynamic(
@@ -61,7 +63,7 @@ export function HeritageTimelineSection({
     <section
       ref={sectionRef}
       aria-labelledby="heritage-timeline-heading"
-      className="editorial-section border-b border-[var(--hairline-light)] bg-[#F5F3ED]"
+      className="editorial-section border-b border-[var(--hairline-light)] bg-[#F8F8F6]"
     >
       {enableSpineAnimation && (
         <LazyGsapTimelineSpine
@@ -73,28 +75,40 @@ export function HeritageTimelineSection({
       <div className="editorial-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Sticky Editorial Index Anchor */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
             <div className="flex items-center gap-3">
-              <MonoTelemetry className="text-[#6B5836]">
+              <MonoTelemetry className="text-[#7A5C29]">
                 {showSectionIndex ? '04' : 'CHRONICLE'}
               </MonoTelemetry>
-              <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#6B5836]">
+              <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#7A5C29]">
                 {dict.timelineEyebrow}
               </p>
             </div>
             <KineticHeading
               as="h2"
               id="heritage-timeline-heading"
-              className="font-serif text-[length:var(--text-h2)] font-medium leading-[1.09] text-[#123D3A]"
+              className="font-serif text-[length:var(--text-h2)] font-medium leading-[1.09] text-[#0F2744]"
             >
               {dict.timelineHeadline}
             </KineticHeading>
-            <p className="text-base leading-relaxed text-[#4E5955]">
+            <p className="text-base leading-relaxed text-[#4E5D6E]">
               {dict.timelineSubtitle}
             </p>
-            <p className="pt-2 border-t border-[var(--hairline-light)] text-xs text-[#4E5955] leading-relaxed">
+            <p className="pt-2 border-t border-[var(--hairline-light)] text-xs text-[#4E5D6E] leading-relaxed">
               {dict.timelineDateNote}
             </p>
+            <OrnatePhotoFrame className="max-w-[270px] mt-4 hidden lg:block">
+              <div className="atelier-plate aspect-[2/3] w-full">
+                <Image
+                  src="/images/doctor/dr-vishnu-examination.webp"
+                  alt="Dr. Vishnu performing focused dental work inside Bellie Dental Clinic"
+                  fill
+                  loading="lazy"
+                  sizes="270px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </OrnatePhotoFrame>
           </div>
 
           {/* Right Architectural Chronicle with Subpixel-Centered Vertical Spine */}
@@ -106,7 +120,7 @@ export function HeritageTimelineSection({
             <div
               ref={progressRef}
               aria-hidden="true"
-              className="hidden lg:block absolute left-[11px] sm:left-[15px] -translate-x-1/2 top-2 bottom-2 w-[2px] bg-[#B49A70] origin-top"
+              className="hidden lg:block absolute left-[11px] sm:left-[15px] -translate-x-1/2 top-2 bottom-2 w-[2px] bg-[#B89352] origin-top"
             />
 
             <ol className="divide-y divide-[var(--hairline-light)] border-y border-[var(--hairline-light)]">
@@ -117,23 +131,23 @@ export function HeritageTimelineSection({
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[17px] sm:-left-[25px] -translate-x-1/2 top-7 h-2.5 w-2.5 rounded-full border-[1.5px] border-[#123D3A] bg-[#F5F3ED]"
+                    className="absolute -left-[17px] sm:-left-[25px] -translate-x-1/2 top-7 h-2.5 w-2.5 rounded-full border-[1.5px] border-[#0D1E33] bg-[#F8F8F6]"
                   />
 
                   <div className="md:col-span-4 flex items-center gap-2.5">
-                    <MonoTelemetry className="text-[#6B5836]">
+                    <MonoTelemetry className="text-[#7A5C29]">
                       {String(idx + 1).padStart(2, '0')}
                     </MonoTelemetry>
-                    <span className="text-xs uppercase tracking-[0.12em] font-semibold text-[#6B5836]">
+                    <span className="text-xs uppercase tracking-[0.12em] font-semibold text-[#7A5C29]">
                       {locale === 'ta' ? item.tamilPeriodLabel : item.periodLabel}
                     </span>
                   </div>
 
                   <div className="md:col-span-8 space-y-1.5">
-                    <h3 className="font-serif text-2xl text-[#123D3A] font-medium">
+                    <h3 className="font-serif text-2xl text-[#0D1E33] font-medium">
                       {locale === 'ta' ? item.tamilTitle : item.title}
                     </h3>
-                    <p className="text-[15px] leading-relaxed text-[#202523]">
+                    <p className="text-[15px] leading-relaxed text-[#16202C]">
                       {locale === 'ta' ? item.tamilSummary : item.summary}
                     </p>
                   </div>

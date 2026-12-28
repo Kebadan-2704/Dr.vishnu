@@ -1,5 +1,6 @@
 import React from 'react';
 import { PageIntroClient } from '@/components/layout/PageIntroClient';
+import { HeroArchitecturalWash } from '@/components/ui/OrnateDecor';
 import {
   buildBreadcrumbJsonLd,
   type BreadcrumbEntry,
@@ -14,6 +15,7 @@ interface PageIntroProps {
   readonly lead: string;
   readonly tamilLead?: string;
   readonly folioCode?: string;
+  readonly tamilFolioCode?: string;
 }
 
 export function PageIntro({
@@ -25,21 +27,26 @@ export function PageIntro({
   lead,
   tamilLead,
   folioCode,
+  tamilFolioCode,
 }: PageIntroProps) {
   const breadcrumbLd = buildBreadcrumbJsonLd(breadcrumbs);
 
   return (
-    <section className="border-b border-[var(--hairline-light)] bg-[#ECE8DD]/45 surface-paper-grid pt-7 pb-9 md:pt-11 md:pb-12">
-      <PageIntroClient
-        breadcrumbs={breadcrumbs}
-        eyebrow={eyebrow}
-        tamilEyebrow={tamilEyebrow}
-        title={title}
-        tamilTitle={tamilTitle}
-        lead={lead}
-        tamilLead={tamilLead}
-        folioCode={folioCode}
-      />
+    <section className="relative overflow-hidden border-b border-[var(--hairline-light)] surface-paper-grid pt-7 pb-9 md:pt-10 md:pb-12">
+      <HeroArchitecturalWash />
+      <div className="relative z-10">
+        <PageIntroClient
+          breadcrumbs={breadcrumbs}
+          eyebrow={eyebrow}
+          tamilEyebrow={tamilEyebrow}
+          title={title}
+          tamilTitle={tamilTitle}
+          lead={lead}
+          tamilLead={tamilLead}
+          folioCode={folioCode}
+          tamilFolioCode={tamilFolioCode}
+        />
+      </div>
 
       <script
         type="application/ld+json"

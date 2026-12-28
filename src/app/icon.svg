@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="sapphireBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1E33" />
+      <stop offset="100%" stop-color="#071220" />
+    </linearGradient>
+    <linearGradient id="goldEdge" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2DEB4" />
+      <stop offset="50%" stop-color="#B89352" />
+      <stop offset="100%" stop-color="#E8CC96" />
+    </linearGradient>
+    <linearGradient id="toothPearl" x1="16" y1="16" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F3EFE6" />
+      <stop offset="100%" stop-color="#E2D3B3" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#sapphireBg)" stroke="url(#goldEdge)" stroke-width="3" />
+  <path
+    d="M21 17.5C15.2 17.5 12.2 22.8 14 29.8C15.6 35.8 18.4 40.8 19.6 47.4C20.3 50.8 24.4 51.2 25.8 46.8L29.1 37.8C30.2 34.8 33.8 34.8 34.9 37.8L38.2 46.8C39.6 51.2 43.7 50.8 44.4 47.4C45.6 40.8 48.4 35.8 50 29.8C51.8 22.8 48.8 17.5 43 17.5C39.2 17.5 35.8 19.8 32 19.8C28.2 19.8 24.8 17.5 21 17.5Z"
+    fill="url(#toothPearl)"
+    stroke="url(#goldEdge)"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M19.5 23.8C22 21.6 25 21.6 27.6 22.8"
+    stroke="#B89352"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.7"
+  />
+</svg>

@@ -15,6 +15,8 @@ import {
 import { SmoothScrollProvider } from '@/providers/SmoothScrollProvider';
 import { SiteHeader } from '@/components/navigation/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { MobileActionBar } from '@/components/navigation/MobileActionBar';
+import { getPublicClinicProfile } from '@/lib/governance';
 import {
   buildClinicJsonLd,
   buildDoctorPersonJsonLd,
@@ -54,11 +56,20 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: 'Dr. Vishnu | Bellie Dental Clinic, Coimbatore — The Art of Precision',
-    template: '%s | Dr. Vishnu — Bellie Dental Clinic',
+    default: 'Dr. Vishnu · Bellie Dental, Coimbatore',
+    template: '%s | Bellie Dental Clinic',
   },
   description:
-    'Personal medical portfolio of Dr. Vishnu, Dental Surgeon at Bellie Dental Clinic in R.S. Puram, Coimbatore. Focused on root canal care, tooth preservation, restorative dentistry, and digital treatment planning.',
+    'Dr. Vishnu at Bellie Dental Clinic, R.S. Puram, Coimbatore (est. late 1960s). Root canal care, tooth preservation, implants & digital diagnostics.',
+  keywords: [
+    'Bellie Dental Clinic Coimbatore',
+    'Dr. Vishnu Dentist Coimbatore',
+    'Dental Clinic R.S. Puram Coimbatore',
+    'Root Canal Treatment Coimbatore',
+    'Tooth Preservation Dentist R.S. Puram',
+    'Dental Implants Coimbatore',
+    'Digital Dentistry CBCT Coimbatore',
+  ],
   alternates: {
     canonical: '/',
   },
@@ -67,9 +78,24 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: '/',
     siteName: siteConfig.siteName,
-    title: 'Dr. Vishnu — Bellie Dental Clinic, Coimbatore',
+    title: 'Dr. Vishnu — Bellie Dental Clinic, R.S. Puram, Coimbatore',
     description:
-      'A legacy of care. A vision for tomorrow. Combining clinical experience, modern dental technology, and patient-centered dentistry in Coimbatore.',
+      'Calm, patient-centered dental care in R.S. Puram, Coimbatore — carrying forward a 50+ year clinical legacy in endodontics, tooth preservation, and restorative dentistry.',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Dr. Vishnu — Bellie Dental Clinic, R.S. Puram, Coimbatore',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Dr. Vishnu — Bellie Dental Clinic, R.S. Puram, Coimbatore',
+    description:
+      'Bellie Dental Clinic, R.S. Puram, Coimbatore (est. late 1960s). Root canal care, tooth preservation, implants & digital diagnostics.',
+    images: ['/opengraph-image'],
   },
   verification: siteConfig.googleSiteVerification
     ? { google: siteConfig.googleSiteVerification }
@@ -81,6 +107,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const clinic = getPublicClinicProfile();
   const structuredData = [
     buildWebsiteJsonLd(),
     buildDoctorPersonJsonLd(),
@@ -92,10 +119,10 @@ export default function RootLayout({
       lang="en-IN"
       className={`${cormorant.variable} ${manrope.variable} ${notoTamil.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#F5F3ED] text-[#202523]">
+      <body className="min-h-screen flex flex-col bg-[#F8F8F6] text-[#16202C] pb-16 sm:pb-0">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#123D3A] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-[#0D1E33] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
           Skip to main content
         </a>
@@ -103,11 +130,15 @@ export default function RootLayout({
         <LocaleProvider>
           <AppMotionProvider>
             <SmoothScrollProvider>
-              <SiteHeader />
+              <SiteHeader clinicPhone={clinic.phone} />
               <main id="main-content" className="flex-1">
                 {children}
               </main>
               <SiteFooter />
+              <MobileActionBar
+                clinicPhone={clinic.phone}
+                directionsUrl={clinic.directionsUrl}
+              />
               <PrecisionCursor />
             </SmoothScrollProvider>
           </AppMotionProvider>

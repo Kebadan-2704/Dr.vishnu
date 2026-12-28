@@ -33,7 +33,7 @@ export default function AppointmentPage() {
       <section className="editorial-section">
         <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-8">
-            <AppointmentInquiryForm />
+            <AppointmentInquiryForm directionsUrl={clinic.directionsUrl} />
           </div>
 
           <aside className="lg:col-span-4 space-y-6">

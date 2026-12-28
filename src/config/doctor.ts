@@ -173,12 +173,12 @@ export const doctorGovernanceRecord = {
   } satisfies GovernedFact<string>,
 
   portraitAsset: {
-    value: null,
-    status: 'NOT_PROVIDED',
-    source: 'Awaiting high-resolution authentic portrait from Dr. Vishnu',
-    publiclyPublishable: false,
+    value: '/images/doctor/dr-vishnu-portrait.webp',
+    status: 'VERIFIED',
+    source: 'Client-supplied genuine portrait (IMG_8462)',
+    publiclyPublishable: true,
     verificationNote:
-      'Never substitute stock portraits or AI-generated faces as Dr. Vishnu. Render an editorial photographic plate placeholder until supplied.',
+      'Authentic portrait of Dr. Vishnu holding an educational tooth model in the clinic.',
   } satisfies GovernedFact<string | null>,
 
   socialLinks: {

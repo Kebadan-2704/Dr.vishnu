@@ -1,23 +1,24 @@
-# Responsive Design Strategy — Project Ascension
+# Responsive Design Strategy — Project Ascension v3.0
 
-## 1. Breakpoint & Grid Architecture
+## 1. Breakpoint & Composition Engineering
 
-- **Small / Standard / Large Mobile (`320px`, `360px`, `375px`, `390px`, `414px`, `430px`, `480px`, `600px`):**
-  - 4-column grid, `20px` outer horizontal gutters (`clamp(1.25rem, 4vw, 4rem)`), single-column editorial reading stacks.
-  - **Dedicated Mobile Art Direction:**
-    - `/about`: Long-form biography renders *above* the profile summary and archival plate (`order-1 lg:order-2`) so patients read prose immediately.
-    - `/faq`: Category filter buttons sit in a single horizontal scrollable rail (`overflow-x-auto flex-nowrap sm:flex-wrap`) so filters never stack across 4 vertical lines.
-    - `ToothAnatomyExplorer` & `ImplantExplorer`: Compact 2-row control toolbar keeps the 3D/2D anatomy visible above the lower fold.
-    - Disabled desktop-only enhancements: Lenis inertial scroll, magnetic hover offsets, fine-pointer precision reticle, and timeline `ScrollTrigger` scrubbing.
-- **Tablet (`768px`, `820px`, `1024px`):**
-  - 8-column adaptive layout (`md:grid-cols-2` / `md:grid-cols-12` spreads).
-  - Concise form input placeholders (`Optional email for updates`) prevent mid-word clipping at `768px`.
-  - Grouped mobile/tablet navigation drawer (`01 Practice & Heritage`, `02 Clinical & Education`, numbered `01`–`11`, `data-lenis-prevent`).
-- **Laptop / Desktop / Ultrawide (`1280px`, `1366px`, `1440px`, `1536px`, `1920px`, `2560px`):**
-  - 12-column mathematical grid bounded by `max-width: 1480px` (`--container-max`) so line lengths never stretch beyond `64ch` (`--prose-measure`) even on 2560px ultrawide displays.
-  - Desktop `1024px+` activates single-row primary nav with animated `layoutId` indicator, sticky side columns (`lg:sticky lg:top-28`), and fine-pointer Lenis scroll + precision cursor reticle.
+Every viewport class from `320px` to `2560px` receives dedicated layout and motion budgeting rather than scaling desktop containers down blindly:
 
-## 2. Orientation & Safe Viewport Verification
+- **Small & Standard Mobile (`320×568`, `360×800`, `375×812`, `390×844`, `414×896`, `430×932`, `480px`, `600px`):**
+  - 4-column structural grid (`20px` horizontal gutters).
+  - **`320×568` Small Mobile Fold Protection:** `HeroSection` compacts display scale smoothly via `clamp(2.35rem, 6vw, 6.15rem)` so headline, supporting overview, and the primary `main a[href="/appointment"]` button sit cleanly above `y <= 568px` without overlapping the scroll-gated `MobileActionBar` (`scrollY > 240`).
+  - **Mobile Drawer Fit (`375×812`):** Radix focus-trapped `#081423` full-height editorial menu fits grouped links (`01 Practice & Heritage`, `02 Clinical & Education`), single `/appointment` action, and clinic address cleanly within `812px`.
+  - **`/about` Mobile Reading Order:** Biography prose renders *first* (`order-1 lg:order-2`) ahead of the sticky portrait and profile ledger so mobile visitors immediately reach Dr. Vishnu’s narrative.
+  - Zero Lenis inertial interception, zero GLSL ambient canvas passes (`<768px`), and zero cursor-tracking listeners preserve touch scrolling and mobile battery life.
+- **Tablet & Landscape Mobile (`768×1024`, `820px`, `1024×768`, `667×375` landscape):**
+  - 8-column layout adaptation: Hero portrait constrains clean `aspect-[4/5]` ratio (`md:max-w-[460px]`) to eliminate horizontal head-cropping distortion, CBCT multiplanar viewer stacks cleanly up to `lg` (`1024px`), and form inputs avoid horizontal clipping.
+- **Laptop, Desktop & Ultrawide (`1280px`, `1366px`, `1440px`, `1536px`, `1920px`, `2560px`):**
+  - 12-column asymmetrical grid capped at `--container-max: 1440px` with reading measures locked to `62ch`.
+  - Fine-pointer `(pointer: fine)` activates `Lenis` + `gsap.ticker`, `ScrollParallaxPlate` differential depth, `PrecisionCursor` context badges, and `OpticalShaderCanvas` (`DPR <= 1.5`, paused offscreen).
 
-- Tested in portrait (`390×844`, `768×1024`) and mobile landscape (`667×375`) plus full 17-width matrix (`320px` to `2560px`) in automated Playwright specs (`tests/e2e/portfolio.spec.ts`) asserting `document.documentElement.scrollWidth <= window.innerWidth`.
-- Every interactive control enforces `min-h-[44px]` (`44px–50px`) touch targets and WCAG 2.2 AA visible focus rings.
+---
+
+## 2. Verified Overflow & Touch Telemetry
+
+- **Playwright 17-Width + Landscape Spec:** `0` horizontal overflow failures across `320`, `360`, `375`, `390`, `414`, `430`, `480`, `600`, `768`, `820`, `1024`, `1280`, `1366`, `1440`, `1536`, `1920`, `2560px`, and `667×375` landscape.
+- **Forensic Probe (`390×844` Mobile & `1440×900` Desktop Touch Bounds):** Down to `1` sub-`44px` node total (solely the visually hidden `1×1` `Skip to main content` skip link which expands to full size on keyboard focus); every visible link, pill filter, accordion trigger, zoom button, and CTA satisfies `>= 44×44px`.

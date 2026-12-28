@@ -1,37 +1,27 @@
-# Functional Regression & Content Governance Report
+# Functional Regression & Security Report — Project Ascension v3.0
 
-**Verification Scope:** Post-final-edit checks executed across Vitest (`4` files, `14` tests), Playwright E2E (`33` executed tests across Chrome and WebKit), Next.js production build (`36` routes), and live browser verification (`http://localhost:3002`).
+**Verification Date:** `2026-12-28` (`next build`, `vitest run`, `playwright test`, and `forensic-probe.mjs` executed after all final edits).
 
 ---
 
-## 1. Business Logic & Governance Verification (`AGENTS.md` Rules)
+## 1. Governance, Forms & Security Verification
 
-| Requirement | Verification Result | Evidence |
+| Control Area | Verification Evidence | Result |
 |---|---|---|
-| **Central Governance Sources (`doctor.ts`, `clinic.ts`, `governance.ts`)** | **Pass** | Verified in `tests/unit/governance.test.ts` (`3/3` tests) and Playwright DOM inspection (`/` & `/about`). |
-| **Unverified Credentials & Discrepancies Withheld** | **Pass** | Zero public appearance of `BDS`, `MDS`, `6352`, `2001`, `2002`, `2004`, `Sridhar`, `Aditya Dental`, `Saveetha`, or `24–25 years`. |
-| **No Fabricated Quotes, Ratings, or Stock/AI Portraits** | **Pass** | `featureFlags.enablePatientFeedbackSection === false`; zero `98%` / `574 votes`; zero stock/AI doctor or clinic photos; Hero uses abstract optical reticle instrument. |
-| **Honest Contact & `/api/appointment` Integration** | **Pass** | `tests/integration/appointment-api.test.ts` (`3/3` tests): validates `400 VALIDATION_ERROR` (no PII echo), `503 PENDING_BACKEND_INTEGRATION` when unconfigured, `429 RATE_LIMITED` after 5 requests / 10 min; live client validation verified in browser with zero false submission. |
-| **All 28 Public Routes & SEO Endpoints Preserved** | **Pass** | All 28 routes return HTTP `200` with visible `<h1>`, 0 console errors, 0 hydration warnings; `sitemap.xml`, `robots.txt`, `opengraph-image`, JSON-LD preserved (`/specimen` marked `noindex` & omitted from `sitemap.xml`). |
-| **Bilingual English / Tamil Switcher** | **Pass** | Switches header, hero, identity strip, sections, patient journey, FAQ, and footer cleanly without desktop nav wrapping. |
-| **3D Bundles Behind `next/dynamic` + `IntersectionObserver` + 2D Fallback** | **Pass** | Verified in `ToothAnatomyExplorer.tsx` & `ImplantExplorer.tsx`; reduced-motion & 2D/3D toggle verified in Chrome & WebKit. |
+| **`AGENTS.md` Clinical Governance (`doctor.ts`, `clinic.ts`, `governance.ts`)** | `vitest` (`governance.test.ts` `3/3`), Playwright DOM checks on `/` and `/about` | **Pass** — zero leaked `BDS`/`MDS`/`6352`/`Dr. Vishnu Sridhar`/fabricated ratings |
+| **`/api/appointment` Validation & Security** | `vitest` (`appointment-validation.test.ts` `4/4`, `appointment-api.test.ts` `5/5`) + 29-route live API probe | **Pass** — malformed JSON, invalid phone, honeypot, `<`/`>` bracket inputs return `400`; `16 KB` body limit (`413`); unconfigured backend honestly returns `503 PENDING_BACKEND_INTEGRATION`; trusted proxy IP resolution blocks raw `X-Forwarded-For` rate-limit spoofing (`429`); mocked Supabase adapter returns `202` |
+| **Security Headers (`next.config.ts`)** | HTTP response header probe | **Pass** — `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, CSP with `object-src 'none'` & `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `X-Powered-By` stripped |
+| **All 28 Public Routes + Bilingual Tamil Parity** | Playwright Chrome + WebKit route audit (`28/28`) & forensic Tamil probe (`14` routes) | **Pass** — HTTP `200`, `0` console/page errors, `0` broken images, full Tamil copy across Hero/Expertise/About/Clinic/Gallery/Legacy/Technology/Resources/Insights/FAQ/Appointment/Contact/Legal pages |
 
 ---
 
-## 2. Automated Test Suite Summary (Run After Final Edit)
+## 2. Final Automated Verification Gate Output
 
-| Check | Command | Result |
+| Check | Outcome | Scope / Exclusions |
 |---|---|---|
-| **TypeScript** | `pnpm --config.verifyDepsBeforeRun=false typecheck` | Pass (`0` errors) |
-| **ESLint** | `pnpm --config.verifyDepsBeforeRun=false lint` | Pass (`0` errors, `0` warnings) |
-| **Unit & API Integration** | `pnpm --config.verifyDepsBeforeRun=false test` | Pass (`4` files, `14` tests) |
-| **Production Build** | `pnpm --config.verifyDepsBeforeRun=false build` | Pass (`36/36` routes built) |
-| **Playwright E2E + Axe** | `pnpm --config.verifyDepsBeforeRun=false test:e2e` | Pass (`18/18` Google Chrome + `15/15` WebKit run; `3` Chrome-only specs skipped on WebKit) |
-
----
-
-## 3. Pre-Existing Non-Blocking Environmental Notes
-
-- `@react-three/fiber@9.8.2` emits a benign deprecation warning (`THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.`) against `three@0.188.0` when `<Canvas>` mounts; zero `THREE.Clock` calls exist in repository code.
-- `tests/unit/components.test.tsx` logs a React `act(...)` warning inside Radix `AccordionCollectionInit` during the `FaqExplorer` filter test (pre-existing behavior; all assertions pass).
-- Firefox Playwright project is not configured in `playwright.config.ts`; Chrome (`Blink`) and WebKit (`Safari`) were tested.
+| `pnpm --config.verifyDepsBeforeRun=false typecheck` | **Pass (`exit 0`)** | Full repository (`tsc --noEmit`) |
+| `pnpm --config.verifyDepsBeforeRun=false lint` | **Pass (`exit 0`)** | Full repository (`eslint .`, `0` warnings) |
+| `pnpm --config.verifyDepsBeforeRun=false test` | **Pass (`4/4` files, `17/17` tests)** | `governance`, `appointment-validation`, `appointment-api`, `components` — zero warnings |
+| `pnpm --config.verifyDepsBeforeRun=false build` | **Pass (`36/36` routes)** | Next.js `16.5.3` Turbopack static/SSG/API build |
+| `npx playwright test` | **33 passed, 3 skipped, 0 failed (`31.1s`)** | Chrome (`18/18`) & WebKit (`15/15`); 3 Chrome-only responsive/screenshot/CWV tests skipped on `webkit-safari` as configured |
+| `forensic-probe.mjs` | **Pass (`0` failures)** | `29` routes, `0` unused files, `0` heading skips, `0` broken images, `0/12` viewport overflow (`WebKit` passed cleanly; inline headless Edge probe detached) |

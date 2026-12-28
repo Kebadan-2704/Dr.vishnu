@@ -15,6 +15,7 @@ interface PageIntroClientProps {
   readonly lead: string;
   readonly tamilLead?: string;
   readonly folioCode?: string;
+  readonly tamilFolioCode?: string;
 }
 
 export function PageIntroClient({
@@ -26,6 +27,7 @@ export function PageIntroClient({
   lead,
   tamilLead,
   folioCode,
+  tamilFolioCode,
 }: PageIntroClientProps) {
   const { locale } = useLocale();
 
@@ -42,21 +44,21 @@ export function PageIntroClient({
     <div className="editorial-container">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Breadcrumbs items={localizedBreadcrumbs} />
-        {folioCode && (
-          <MonoTelemetry className="text-[#6B5836] mb-6 hidden sm:inline">
-            {folioCode}
+        {(folioCode || tamilFolioCode) && (
+          <MonoTelemetry className="text-[#7A5B28] mb-6 hidden sm:inline">
+            {locale === 'ta' && tamilFolioCode ? tamilFolioCode : folioCode}
           </MonoTelemetry>
         )}
       </div>
 
-      <div className="max-w-4xl space-y-3.5">
-        <p className="text-xs uppercase tracking-[0.14em] font-semibold text-[#6B5836]">
+      <div className="max-w-4xl space-y-4">
+        <p className="text-xs font-semibold tracking-[0.04em] text-[#7A5B28]">
           {locale === 'ta' && tamilEyebrow ? tamilEyebrow : eyebrow}
         </p>
-        <h1 className="font-serif text-[length:var(--text-h1)] font-medium leading-[1.08] text-[#123D3A]">
+        <h1 className="font-serif text-[length:var(--text-h1)] font-medium leading-[1.03] tracking-[-0.028em] text-[#0D1E33]">
           {locale === 'ta' && tamilTitle ? tamilTitle : title}
         </h1>
-        <p className="text-base sm:text-lg leading-relaxed text-[#202523] max-w-[64ch]">
+        <p className="text-base sm:text-lg leading-[1.64] text-[#4B5866] max-w-[62ch]">
           {locale === 'ta' && tamilLead ? tamilLead : lead}
         </p>
       </div>

@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import {
   appointmentInquirySchema,
+  createAppointmentInquirySchema,
   getTodayIsoDate,
 } from '@/lib/validation/appointment';
 
 describe('Appointment Inquiry Zod Schema', () => {
-  it('accepts valid minimal inquiry input', () => {
+  it('accepts valid inquiry input with optional blank date for rapid callbacks', () => {
+    const res = appointmentInquirySchema.safeParse({
+      name: 'Meenakshi Sundaram',
+      contactNumber: '+91 98422 12345',
+      email: '',
+      preferredDate: '',
+      preferredTimePeriod: 'morning',
+      consentToContact: true,
+      website: '',
+    });
+    expect(res.success).toBe(true);
+  });
+
+  it('accepts explicit upcoming consultation date and normalizes output', () => {
     const res = appointmentInquirySchema.safeParse({
       name: 'Meenakshi Sundaram',
       contactNumber: '+91 98422 12345',
@@ -18,9 +32,9 @@ describe('Appointment Inquiry Zod Schema', () => {
     expect(res.success).toBe(true);
   });
 
-  it('rejects short phone numbers, missing consent, and past dates', () => {
+  it('rejects short phone numbers, missing consent, angle brackets, and past dates', () => {
     const res = appointmentInquirySchema.safeParse({
-      name: 'A',
+      name: '<script>alert(1)</script>',
       contactNumber: '12345',
       preferredDate: '2020-01-01',
       preferredTimePeriod: 'evening',
@@ -47,5 +61,23 @@ describe('Appointment Inquiry Zod Schema', () => {
       website: 'https://spam.example.com',
     });
     expect(res.success).toBe(false);
+  });
+
+  it('produces Tamil validation messages when locale schema is set to ta', () => {
+    const taSchema = createAppointmentInquirySchema('ta');
+    const res = taSchema.safeParse({
+      name: 'X',
+      contactNumber: '123',
+      preferredDate: '',
+      preferredTimePeriod: 'morning',
+      consentToContact: false,
+      website: '',
+    });
+    expect(res.success).toBe(false);
+    if (!res.success) {
+      const messages = res.error.issues.map((i) => i.message).join(' ');
+      expect(messages).toContain('உங்கள் முழுப் பெயரை உள்ளிடவும்');
+      expect(messages).toContain('சரியான தொடர்புத் தொலைபேசி');
+    }
   });
 });

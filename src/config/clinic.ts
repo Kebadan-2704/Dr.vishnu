@@ -249,11 +249,21 @@ export const clinicGovernanceRecord = {
   } satisfies GovernedFact<string | null>,
 
   clinicPhotos: {
-    value: [] as readonly string[],
-    status: 'NOT_PROVIDED',
-    source: 'Awaiting real interior/exterior/equipment photography',
-    publiclyPublishable: false,
-    verificationNote: 'Never represent AI-generated interiors as the actual clinic.',
+    value: [
+      '/images/clinic/bellie-reception.webp',
+      '/images/clinic/operatory-teamwork.webp',
+      '/images/clinic/clinical-care-suite.webp',
+      '/images/clinic/operatory-consultation.webp',
+      '/images/doctor/dr-vishnu-loupes.webp',
+      '/images/doctor/dr-vishnu-endodontics.webp',
+      '/images/doctor/dr-vishnu-restorative.webp',
+      '/images/doctor/dr-vishnu-focused.webp',
+      '/images/doctor/dr-vishnu-examination.webp',
+    ] as readonly string[],
+    status: 'VERIFIED',
+    source: 'Client-supplied authentic clinic and clinical photography (10 distinct plates)',
+    publiclyPublishable: true,
+    verificationNote: 'Genuine photographs of Dr. Vishnu, clinical care team, and Bellie Dental Clinic.',
   } satisfies GovernedFact<readonly string[]>,
 } as const;
 

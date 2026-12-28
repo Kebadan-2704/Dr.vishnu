@@ -5,17 +5,22 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Dialog } from 'radix-ui';
 import { m } from 'motion/react';
-import { ArrowUpRight, Globe, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Globe, Menu, Phone, X } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { featureFlags } from '@/config/features';
 import { useLocale } from '@/hooks/use-locale';
+import { SapphireGoldBackdrop } from '@/components/three/SapphireGoldBackdrop';
 import {
   MagneticControl,
   ScrollProgressRail,
 } from '@/components/motion/MotionPrimitives';
 import { MOTION_SPRINGS } from '@/lib/motion/tokens';
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  readonly clinicPhone?: string | null;
+}
+
+export function SiteHeader({ clinicPhone = null }: SiteHeaderProps) {
   const pathname = usePathname();
   const { locale, toggleLocale, dict } = useLocale();
   const [scrolled, setScrolled] = useState(false);
@@ -33,38 +38,34 @@ export function SiteHeader() {
   const practiceLinks = [
     siteConfig.primaryNav[0]!, // About
     siteConfig.primaryNav[1]!, // Journey
-    siteConfig.secondaryNav[0]!, // Legacy
-    siteConfig.primaryNav[4]!, // Bellie Dental
-    siteConfig.secondaryNav[1]!, // Gallery
+    siteConfig.primaryNav[2]!, // Family Legacy
+    siteConfig.primaryNav[3]!, // Bellie Dental
+    siteConfig.primaryNav[4]!, // Gallery
   ];
 
   const clinicalLinks = [
-    siteConfig.primaryNav[2]!, // Expertise
-    siteConfig.primaryNav[3]!, // Technology
-    siteConfig.secondaryNav[2]!, // Patient Resources
-    siteConfig.primaryNav[5]!, // Insights
-    siteConfig.secondaryNav[3]!, // FAQ
-    siteConfig.secondaryNav[4]!, // Contact
+    siteConfig.secondaryNav[2]!, // FAQ
+    siteConfig.primaryNav[5]!, // Contact
   ];
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
+      className={`sticky top-0 z-40 border-t-2 border-t-[#B89352] transition-colors duration-300 ${
         scrolled
-          ? 'bg-[#F5F3ED]/96 border-b border-[var(--hairline-light)] shadow-[0_1px_14px_rgba(16,37,35,0.06)] backdrop-blur-md'
-          : 'bg-[#F5F3ED]/92 border-b border-[var(--hairline-light)]'
+          ? 'bg-[#FFFFFF]/96 border-b border-[var(--hairline-light-strong)] shadow-[0_8px_28px_-16px_rgba(8,20,35,0.12)] backdrop-blur-xl'
+          : 'bg-[#FCFBF8]/95 border-b border-[#D8D0C2] backdrop-blur-md'
       }`}
     >
-      <div className="editorial-container flex h-20 items-center justify-between gap-3">
-        {/* Left Wordmark — accessible name includes full visible brand tokens (WCAG 2.5.3) */}
+      <div className="editorial-container flex h-[72px] items-center justify-between gap-4">
+        {/* Architectural Brand Signature */}
         <Link
           href="/"
           className="group inline-flex flex-col py-1 min-h-[44px] justify-center shrink-0"
         >
-          <span className="font-serif text-[1.45rem] md:text-[1.65rem] font-semibold tracking-tight text-[#123D3A] leading-none whitespace-nowrap">
+          <span className="font-serif text-[1.45rem] md:text-[1.72rem] font-semibold tracking-[-0.02em] text-[#0D1E33] leading-none whitespace-nowrap">
             {locale === 'ta' ? 'மருத்துவர் விஷ்ணு' : siteConfig.shortBrand}
           </span>
-          <span className="mt-1 font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-[#6B5836] leading-none whitespace-nowrap">
+          <span className="mt-1 text-[11px] font-medium tracking-[0.04em] text-[#7A5B28] leading-none whitespace-nowrap">
             {locale === 'ta' ? 'பெல்லி டென்டல் கிளினிக்' : 'Bellie Dental Clinic'}
           </span>
           <span className="sr-only">
@@ -72,10 +73,10 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* Primary Desktop Navigation — single-row architectural strip */}
+        {/* Primary Desktop Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+          className="hidden lg:flex items-center gap-1 xl:gap-2"
         >
           {siteConfig.primaryNav.map((item) => {
             const active =
@@ -85,14 +86,15 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative min-h-[44px] whitespace-nowrap inline-flex items-center font-medium rounded-[2px] transition-colors ${
+                prefetch={false}
+                className={`relative min-h-[44px] whitespace-nowrap inline-flex items-center font-medium transition-colors ${
                   locale === 'ta'
                     ? 'px-2.5 text-[13px] xl:px-3 xl:text-[14px]'
-                    : 'px-3 text-[15px] xl:px-3.5'
+                    : 'px-3 text-[14.5px] xl:px-3.5'
                 } ${
                   active
-                    ? 'text-[#123D3A]'
-                    : 'text-[#202523] hover:text-[#123D3A] hover:bg-[#ECE8DD]/60'
+                    ? 'text-[#0D1E33] font-semibold'
+                    : 'text-[#4B5866] hover:text-[#0D1E33]'
                 }`}
               >
                 <span>{item.label[locale]}</span>
@@ -101,7 +103,7 @@ export function SiteHeader() {
                     layoutId="header-active-rule"
                     transition={MOTION_SPRINGS.indicator}
                     aria-hidden="true"
-                    className="absolute inset-x-2.5 bottom-1.5 h-[2px] bg-[#B49A70]"
+                    className="absolute inset-x-3 bottom-1.5 h-[1.5px] bg-[#B89352]"
                   />
                 )}
               </Link>
@@ -109,8 +111,8 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Right Actions: Language Switcher + Appointment CTA + Editorial Drawer Trigger */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Right Actions: Bilingual Switch + Sharp Architectural Booking / Call Control */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {featureFlags.enableTamilLocalization && (
             <button
               type="button"
@@ -120,89 +122,102 @@ export function SiteHeader() {
                   ? 'தமிழ் — Switch interface language to Tamil'
                   : 'English — Switch interface language to English'
               }
-              className="min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--hairline-light-strong)] bg-[#FAF8F3] text-xs sm:text-sm font-medium text-[#123D3A] hover:bg-[#E1EAE6] transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--hairline-light-strong)] bg-white text-xs sm:text-sm font-medium text-[#0D1E33] hover:border-[#0D1E33] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Globe className="h-4 w-4 text-[#6B5836]" aria-hidden="true" />
+              <Globe className="h-3.5 w-3.5 text-[#7A5B28]" aria-hidden="true" />
               <span>{locale === 'en' ? 'தமிழ்' : 'English'}</span>
             </button>
           )}
 
-          {pathname !== '/appointment' && (
+          {clinicPhone ? (
             <MagneticControl className="hidden sm:inline-block" strength={4}>
-              <Link
-                href="/appointment"
-                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 xl:px-5 rounded-[4px] bg-[#123D3A] text-white text-sm font-semibold hover:bg-[#0D2F2D] transition-colors whitespace-nowrap"
+              <a
+                href={`tel:${clinicPhone.replace(/\s+/g, '')}`}
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 rounded-[3px] border border-[#B89352]/45 shadow-[inset_0_1px_0_rgba(232,204,150,0.22)] bg-[#0D1E33] text-white text-sm font-semibold hover:bg-[#071322] transition-colors whitespace-nowrap"
               >
-                <span>{dict.appointmentCta}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#DECAA6]" aria-hidden="true" />
-              </Link>
+                <Phone className="h-3.5 w-3.5 text-[#E8CC96]" aria-hidden="true" />
+                <span>{clinicPhone}</span>
+              </a>
             </MagneticControl>
+          ) : (
+            pathname !== '/appointment' && (
+              <MagneticControl className="hidden sm:inline-block" strength={4}>
+                <Link
+                  href="/appointment"
+                  prefetch={false}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 rounded-[3px] border border-[#B89352]/45 shadow-[inset_0_1px_0_rgba(232,204,150,0.22)] bg-[#0D1E33] text-white text-sm font-semibold hover:bg-[#071322] transition-colors whitespace-nowrap"
+                >
+                  <span>{dict.appointmentCta}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E8CC96]" aria-hidden="true" />
+                </Link>
+              </MagneticControl>
+            )
           )}
 
-          {/* Editorial Navigation Drawer (Mobile/Tablet) */}
+          {/* Editorial Navigation Drawer (Mobile / Tablet) */}
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
             <Dialog.Trigger asChild>
               <button
                 type="button"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
-                className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--hairline-light-strong)] bg-[#FAF8F3] text-[#123D3A] hover:bg-[#E1EAE6] transition-colors cursor-pointer"
+                className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[var(--hairline-light-strong)] bg-white text-[#0D1E33] hover:border-[#0D1E33] transition-colors cursor-pointer"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-50 bg-[#102523]/60 backdrop-blur-xs" />
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-[#081423]/65 backdrop-blur-xs" />
               <Dialog.Content
                 data-lenis-prevent
                 aria-describedby={undefined}
-                className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#F5F3ED] text-[#202523] shadow-2xl border-l border-[var(--hairline-light-strong)] flex flex-col p-5 overflow-y-auto focus:outline-none"
+                className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#081423] text-[#F8F8F6] border-l border-[var(--hairline-dark-strong)] flex flex-col p-5 overflow-y-auto overflow-x-hidden focus:outline-none"
               >
-                <div className="flex items-center justify-between border-b border-[var(--hairline-light)] pb-3">
+                <SapphireGoldBackdrop mode="svg" tone="abyss" intensity="subtle" />
+                <div className="relative z-10 flex items-center justify-between border-b border-[var(--hairline-dark)] pb-3">
                   <div>
-                    <Dialog.Title className="font-serif text-2xl font-semibold text-[#123D3A] leading-none">
-                      {siteConfig.shortBrand}
+                    <Dialog.Title className="font-serif text-2xl font-medium text-white leading-none">
+                      {locale === 'ta' ? 'மருத்துவர் விஷ்ணு' : siteConfig.shortBrand}
                     </Dialog.Title>
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5836]">
-                      Coimbatore · Est. Late 1960s
+                    <p className="mt-1.5 text-xs text-[#E8CC96]">
+                      {locale === 'ta'
+                        ? 'கோவை · 1960-கள் முதல்'
+                        : 'Coimbatore · Est. late 1960s'}
                     </p>
                   </div>
                   <Dialog.Close asChild>
                     <button
                       type="button"
                       aria-label="Close navigation menu"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--hairline-light-strong)] bg-white text-[#123D3A] hover:bg-[#E1EAE6] cursor-pointer"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[var(--hairline-dark-strong)] bg-[#0F233A] text-white hover:border-[#E8CC96] cursor-pointer"
                     >
                       <X className="h-5 w-5" aria-hidden="true" />
                     </button>
                   </Dialog.Close>
                 </div>
 
-                <nav aria-label="Mobile navigation" className="mt-4 space-y-5">
+                <nav aria-label="Mobile navigation" className="relative z-10 mt-4 space-y-4">
                   <div>
-                    <p className="px-2 pb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B5836]">
+                    <p className="pb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E8CC96]">
                       {locale === 'ta' ? '01 · அறிமுகம்' : '01 · Practice & Heritage'}
                     </p>
-                    <div className="divide-y divide-[var(--hairline-light)] border-y border-[var(--hairline-light)]">
+                    <div className="divide-y divide-[var(--hairline-dark)] border-y border-[var(--hairline-dark)]">
                       {practiceLinks.map((item, idx) => {
                         const active = pathname === item.href;
                         return (
                           <Link
                             key={item.href}
                             href={item.href}
+                            prefetch={false}
                             onClick={() => setMobileOpen(false)}
-                            className={`min-h-[44px] px-2 py-2 flex items-center justify-between text-[15px] font-medium transition-colors ${
+                            className={`min-h-[44px] py-1.5 flex items-center justify-between text-[15px] transition-colors ${
                               active
-                                ? 'bg-[#123D3A] text-white'
-                                : 'text-[#202523] hover:bg-[#ECE8DD]'
+                                ? 'text-[#E8CC96] font-semibold'
+                                : 'text-[#F8F8F6] hover:text-[#E8CC96]'
                             }`}
                           >
-                            <span>{item.label[locale]}</span>
-                            <span
-                              className={`font-mono text-[11px] ${
-                                active ? 'text-[#DECAA6]' : 'text-[#6B5836]'
-                              }`}
-                            >
+                            <span className="font-serif text-[17px] leading-none">{item.label[locale]}</span>
+                            <span className="font-mono text-[11px] text-[#E8CC96]/80">
                               0{idx + 1}
                             </span>
                           </Link>
@@ -212,29 +227,26 @@ export function SiteHeader() {
                   </div>
 
                   <div>
-                    <p className="px-2 pb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B5836]">
-                      {locale === 'ta' ? '02 · மருத்துவம் & கல்வி' : '02 · Clinical & Education'}
+                    <p className="pb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E8CC96]">
+                      {locale === 'ta' ? '02 · கிளினிக் & வருகை' : '02 · Clinic & Visits'}
                     </p>
-                    <div className="divide-y divide-[var(--hairline-light)] border-y border-[var(--hairline-light)]">
+                    <div className="divide-y divide-[var(--hairline-dark)] border-y border-[var(--hairline-dark)]">
                       {clinicalLinks.map((item, idx) => {
                         const active = pathname === item.href;
                         return (
                           <Link
                             key={item.href}
                             href={item.href}
+                            prefetch={false}
                             onClick={() => setMobileOpen(false)}
-                            className={`min-h-[44px] px-2 py-2 flex items-center justify-between text-[15px] font-medium transition-colors ${
+                            className={`min-h-[44px] py-1.5 flex items-center justify-between text-[15px] transition-colors ${
                               active
-                                ? 'bg-[#123D3A] text-white'
-                                : 'text-[#202523] hover:bg-[#ECE8DD]'
+                                ? 'text-[#E8CC96] font-semibold'
+                                : 'text-[#F8F8F6] hover:text-[#E8CC96]'
                             }`}
                           >
-                            <span>{item.label[locale]}</span>
-                            <span
-                              className={`font-mono text-[11px] ${
-                                active ? 'text-[#DECAA6]' : 'text-[#6B5836]'
-                              }`}
-                            >
+                            <span className="font-serif text-[17px] leading-none">{item.label[locale]}</span>
+                            <span className="font-mono text-[11px] text-[#E8CC96]/80">
                               {String(idx + 6).padStart(2, '0')}
                             </span>
                           </Link>
@@ -244,16 +256,17 @@ export function SiteHeader() {
                   </div>
                 </nav>
 
-                <div className="mt-auto pt-4 border-t border-[var(--hairline-light)] space-y-2.5">
+                <div className="relative z-10 mt-auto pt-4 border-t border-[var(--hairline-dark)] space-y-2">
                   <Link
                     href="/appointment"
+                    prefetch={false}
                     onClick={() => setMobileOpen(false)}
-                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#123D3A] text-white font-semibold hover:bg-[#0D2F2D]"
+                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-[3px] bg-white text-[#081423] font-semibold hover:bg-[#EFECE5] transition-colors"
                   >
                     <span>{dict.appointmentCta}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#DECAA6]" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-[#7A5B28]" aria-hidden="true" />
                   </Link>
-                  <p className="text-xs leading-snug text-[#4E5955]">
+                  <p className="text-xs leading-snug text-[#CBD5E1]">
                     {locale === 'ta'
                       ? 'பெல்லி டென்டல் கிளினிக் · 28, கௌலி பிரவுன் ரோடு, ஆர்.எஸ். புரம், கோவை'
                       : 'Bellie Dental Clinic · 28, Cowley Brown Road, R.S. Puram, Coimbatore'}

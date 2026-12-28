@@ -1,25 +1,31 @@
 :root {
-  /* === Semantic Color Architecture === */
-  --color-ivory: #F5F3ED;
-  --color-ivory-deep: #ECE8DD;
-  --color-ivory-elevated: #FAF8F3;
-  --color-teal: #123D3A;
-  --color-teal-hover: #0D2F2D;
-  --color-forest: #102523;
-  --color-forest-elevated: #15312E;
-  --color-bronze: #B49A70;
-  --color-bronze-ink: #6B5836; /* WCAG AA contrast (5.9:1) on #F5F3ED */
-  --color-bronze-light: #DECAA6; /* WCAG AA/AAA contrast (>6.5:1) on #123D3A / #102523 */
-  --color-sage: #C9D8D3;
-  --color-sage-soft: #E1EAE6;
-  --color-graphite: #202523;
-  --color-muted: #4E5955;
+  /* === Semantic Color Architecture: Mineral Alabaster, Deep Sapphire & Brushed Brass === */
+  --color-alabaster: #F8F8F6; /* Primary tactile architectural pearl ground */
+  --color-travertine: #EFECE5; /* Warm silk stone alternating band */
+  --color-porcelain: #FFFFFF; /* Pure porcelain strict focus / input plane */
+  --color-ivory: #F8F8F6; /* Compatibility alias */
+  --color-ivory-deep: #EFECE5; /* Compatibility alias */
+  --color-ivory-elevated: #FFFFFF;
+
+  --color-teal: #0D1E33; /* Deep Sovereign Sapphire (Primary Ink & Action Authority) */
+  --color-teal-hover: #071322; /* Deeper Sapphire Hover */
+  --color-forest: #081423; /* Abyssal Sapphire Studio Chamber / Dark Canvas */
+  --color-forest-elevated: #0F233A; /* Elevated Sapphire Panel on Dark */
+
+  --color-bronze: #B89352; /* Brushed Champagne Gold Accent & Hairlines */
+  --color-bronze-ink: #7A5B28; /* WCAG AA readable dark brass text on Alabaster (5.9:1) */
+  --color-bronze-light: #E8CC96; /* Luminous champagne highlight on Dark Sapphire */
+
+  --color-sage: #CBD5E1; /* Muted architectural steel on dark */
+  --color-sage-soft: #E8EDF4; /* Cool ice tint for focus/hover fills */
+  --color-graphite: #16202C; /* Deep Charcoal primary prose ink (>14:1 on Alabaster) */
+  --color-muted: #4B5866; /* Slate secondary ink (6.7:1 on Alabaster) */
   --color-white: #FFFFFF;
 
   /* Semantic Surface & Ink Aliases */
-  --surface-ground: var(--color-ivory);
-  --surface-subtle: var(--color-ivory-deep);
-  --surface-elevated: var(--color-ivory-elevated);
+  --surface-ground: var(--color-alabaster);
+  --surface-subtle: var(--color-travertine);
+  --surface-elevated: var(--color-porcelain);
   --surface-pure: var(--color-white);
   --surface-sage: var(--color-sage-soft);
   --surface-studio: var(--color-forest);
@@ -29,75 +35,79 @@
   --ink-brand: var(--color-teal);
   --ink-secondary: var(--color-muted);
   --ink-accent: var(--color-bronze-ink);
-  --ink-on-dark: var(--color-ivory);
+  --ink-on-dark: #F8F8F6;
   --ink-on-dark-muted: var(--color-sage);
   --ink-on-dark-accent: var(--color-bronze-light);
 
   /* Status Semantics */
-  --status-success-bg: #E1EAE6;
-  --status-success-ink: #102523;
-  --status-warning-bg: #FAF5EB;
-  --status-warning-ink: #6B5836;
-  --status-error-bg: #FDF2F0;
-  --status-error-ink: #8F2D24;
+  --status-success-bg: #E8F2EC;
+  --status-success-ink: #11432F;
+  --status-warning-bg: #F9F5E8;
+  --status-warning-ink: #7A5B28;
+  --status-error-bg: #FDF1F0;
+  --status-error-ink: #991B1B;
 
-  /* Structural Hairlines & Dividers */
-  --hairline-light: rgba(18, 61, 58, 0.14);
-  --hairline-light-strong: rgba(18, 61, 58, 0.28);
-  --hairline-dark: rgba(201, 216, 211, 0.18);
-  --hairline-dark-strong: rgba(201, 216, 211, 0.34);
-  --hairline-bronze: rgba(180, 154, 112, 0.45);
+  /* Architectural Hairline Rules & Damped Elevation */
+  --hairline-light: rgba(13, 30, 51, 0.11);
+  --hairline-light-strong: rgba(13, 30, 51, 0.22);
+  --hairline-dark: rgba(248, 248, 246, 0.14);
+  --hairline-dark-strong: rgba(248, 248, 246, 0.28);
+  --hairline-bronze: rgba(184, 147, 82, 0.48);
+  --shadow-pearl-sm: 0 2px 12px -6px rgba(8, 20, 35, 0.08);
+  --shadow-pearl-md: 0 20px 44px -26px rgba(8, 20, 35, 0.14);
+  --shadow-pearl-lg: 0 32px 64px -28px rgba(8, 20, 35, 0.18);
 
   /* Typography Families (self-hosted via next/font) */
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-manrope), var(--font-noto-tamil), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fluid Type Scale */
-  --text-hero: clamp(2.125rem, 6.1vw, 5.75rem);
-  --text-h1: clamp(2.05rem, 4.4vw, 4.25rem);
-  --text-h2: clamp(1.72rem, 3.2vw, 3.25rem);
-  --text-h3: clamp(1.325rem, 1.9vw, 1.95rem);
-  --text-body: clamp(1.0625rem, 0.96rem + 0.28vw, 1.1875rem);
+  /* Studio Fluid Type Scale (clamp with optical balance) */
+  --text-hero: clamp(2.35rem, 6vw, 6.15rem);
+  --text-h1: clamp(2.35rem, 4.7vw, 4.45rem);
+  --text-h2: clamp(1.85rem, 3.35vw, 3.35rem);
+  --text-h3: clamp(1.32rem, 1.85vw, 1.95rem);
+  --text-body: clamp(1.02rem, 0.97rem + 0.25vw, 1.15rem);
   --text-small: 0.9375rem;
   --text-label: 0.8125rem;
   --text-mono: 0.75rem;
 
   /* Systematic Spacing Scale (4px to 192px) */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-10: 2.5rem;  /* 40px */
-  --space-12: 3rem;    /* 48px */
-  --space-16: 4rem;    /* 64px */
-  --space-20: 5rem;    /* 80px */
-  --space-24: 6rem;    /* 96px */
-  --space-32: 8rem;    /* 128px */
-  --space-40: 10rem;   /* 160px */
-  --space-48: 12rem;   /* 192px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+  --space-48: 12rem;
 
   /* Layout & Grid */
-  --container-max: 1480px;
-  --gutter-x: clamp(1.25rem, 4vw, 4rem);
-  --section-y: clamp(3.25rem, 5.5vw, 5.75rem);
-  --section-y-compact: clamp(2.5rem, 4vw, 4rem);
+  --container-max: 1440px;
+  --gutter-x: clamp(1.25rem, 4.2vw, 4rem);
+  --section-y: clamp(3.75rem, 6.8vw, 6.75rem);
+  --section-y-compact: clamp(3rem, 5.2vw, 5.25rem);
 
-  /* Surface Radii Rules */
+  /* Deliberate Architectural Radii (Zero blanket rounded-card monotony) */
   --radius-none: 0px;
-  --radius-sharp: 2px;
+  --radius-sharp: 3px;
   --radius-panel: 4px;
+  --radius-frame: 2px;
 
-  /* Motion Timing Tokens */
+  /* Unified Motion Timing & Custom Easings */
   --ease-ascension: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-symmetric: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-instant: 100ms;
   --duration-micro: 180ms;
   --duration-ui: 300ms;
-  --duration-reveal: 620ms;
-  --duration-hero: 820ms;
+  --duration-reveal: 680ms;
+  --duration-hero: 860ms;
 }

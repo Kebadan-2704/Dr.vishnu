@@ -1,42 +1,29 @@
-# Motion & Choreography System — Project Ascension
+# Motion & Choreography System — Project Ascension v3.0
 
 ## 1. Unified Timing & Easing Tokens (`src/lib/motion/tokens.ts`)
 
-| Category | Duration | GSAP Ease | CSS Cubic-Bezier | Usage |
+| Interaction Class | Duration | GSAP Ease | CSS Cubic-Bezier | Target Surface |
 |---|---|---|---|---|
-| **Immediate Feedback** | `100 ms` | `power2.out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Active press, focus border snap |
-| **Micro-Interactions** | `180 ms` | `power2.out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Underline sweep, magnetic hover pull, icon shift |
-| **UI State & Tabs** | `300 ms` | `power3.out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Tab indicator slide (`layoutId`), Radix modal/accordion |
-| **Editorial Entrances** | `620 ms` | `ascension` (`CustomEase`) | `cubic-bezier(0.16, 1, 0.3, 1)` | Masked `SplitText` line reveals, folio plates |
-| **Hero / Clinical Reveal** | `820 ms` | `ascension` (`CustomEase`) | `cubic-bezier(0.16, 1, 0.3, 1)` | Non-blocking Hero reticle reveal, SVG `DrawSVG` lines |
-| **Stagger Interval** | `45–70 ms` | — | — | Ledger items & split lines (max total stagger `<= 320 ms`) |
-
-*No elastic or bouncy easing is used anywhere; every motion feels damped, weighted, and clinical.*
+| **Immediate Feedback** | `100 ms` | `power2.out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Button presses, radio toggles, focus ring snap |
+| **Micro-Interactions** | `180 ms` | `power2.out` | `cubic-bezier(0.16, 1, 0.3, 1)` | `.editorial-link` directional underlines, magnetic pull |
+| **Stateful Tabs & Header** | `300 ms` | `power3.out` | `cubic-bezier(0.16, 1, 0.3, 1)` | `Motion layoutId` header rule & Expertise ledger cursor |
+| **Editorial Line / Plate Reveal** | `680 ms` | `ascension` (`CustomEase`) | `cubic-bezier(0.16, 1, 0.3, 1)` | GSAP `SplitText` lines & `MaskedFrameReveal` clip wipes |
+| **Clinical Diagram Draw** | `860–1050 ms` | `ascension` | `cubic-bezier(0.16, 1, 0.3, 1)` | Pure CSS `precisionStrokeDraw` calibration arcs |
 
 ---
 
-## 2. Strict Animation Engine Ownership (`AGENTS.md` Compliant)
+## 2. Engine Ownership Matrix (Zero Dual-Engine Element Collisions)
 
-To satisfy `AGENTS.md` ("Never attach both `motion/react` and `gsap` to the same DOM element") and eliminate redundant `requestAnimationFrame` loops:
-
-1. **GSAP `3.15.1` + `@gsap/react` (`useGSAP`):**
-   - Owns all `ScrollTrigger` scroll-choreographed timelines, `SplitText` masked line choreography, `DrawSVGPlugin` clinical schematic line drawing, `quickTo` fine-pointer magnetic buttons/precision cursor reticle, and desktop Lenis tick scheduling.
-   - Uses `gsap.matchMedia()` so desktop, tablet/mobile, and `(prefers-reduced-motion: reduce)` run isolated responsive rules.
-   - Every GSAP hook cleans up deterministically via `useGSAP` / `gsap.context().revert()`.
-2. **Lenis `1.3.32` (`SmoothScrollProvider`):**
-   - Activates **strictly** on fine-pointer non-reduced-motion viewports (`(pointer: fine)` + `(prefers-reduced-motion: no-preference)`).
-   - `autoRaf: false` — driven solely by GSAP's ticker (`gsap.ticker.add`), synchronized to `ScrollTrigger.update`, and cleanly removed on unmount.
-   - Disabled on touch screens (`pointer: coarse`), modals (`data-lenis-prevent`), and `prefers-reduced-motion: reduce`.
-3. **Motion for React `15.0.3` (`LazyMotion` + `domAnimation` + `MotionConfig reducedMotion="user"`):**
-   - Owns isolated React component state transitions (`layoutId` tab indicators in Technology/Journey/Clinic selectors, subtle state crossfades) on nodes NOT controlled by GSAP.
-4. **Native CSS + View Transition API:**
-   - Owns directional link underlines, button fills, focus rings, `@view-transition { navigation: auto; }`, and instant `@media (prefers-reduced-motion: reduce)` override.
-5. **Three.js / R3F:**
-   - Owns interactive 3D studio canvases (`ToothAnatomyCanvas`, `ImplantExplorerCanvas`, and optional lightweight `HeroPrecisionSculpture`), strictly behind `next/dynamic(..., { ssr: false })` + `IntersectionObserver`, paused when offscreen or tab hidden.
-
----
-
-## 3. LCP & Reduced-Motion Safety Guarantees
-
-- **Zero JS-Blocked Above-the-Fold Text:** Hero `<h1>` and supporting copy render immediately at `opacity: 1` in SSR HTML so First/Largest Contentful Paint never waits on JavaScript hydration or `SplitText`.
-- **Reduced Motion Parity:** When `prefers-reduced-motion: reduce` is active, Lenis disables completely, `SplitText` skips splitting, `ScrollTrigger` parallax/pinning disables, 3D explorers default cleanly to their interactive 2D SVG schematics, and all information/CTAs remain 100% accessible.
+1. **GSAP `3.15.1` + `@gsap/react` (`src/lib/motion/gsap.ts`):**
+   - Owns asynchronous `SplitText` line-mask choreography (`KineticHeading.tsx`), desktop `ScrollTrigger` plate parallax (`ScrollParallaxPlate` in `ScrollChoreography.tsx` wrapped in `gsap.matchMedia()`), vertical Heritage Timeline spine scrub (`GsapTimelineSpine.tsx`), and the single RAF `gsap.ticker` loop driving Lenis.
+   - Code-split via async dynamic `import('@/lib/motion/gsap')` so initial homepage script load stays under `305 KB` (`initialJsTransferKb: 304.9 KB`).
+2. **Lenis `1.3.32` (`src/providers/SmoothScrollProvider.tsx`):**
+   - Dynamically imported strictly on `(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)` after idle / first wheel intent.
+   - Instantiated with `{ autoRaf: false, lerp: 0.088, smoothWheel: true, anchors: true, allowNestedScroll: true, respectReducedMotion: true }`, synchronized to `ScrollTrigger.update`, driven by `gsap.ticker`, paused automatically whenever `[role="dialog"][data-state="open"]` is mounted, and torn down cleanly on unmount.
+3. **Motion for React `15.0.3` (`src/components/motion/MotionPrimitives.tsx`):**
+   - Wrapped in `<MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}>`.
+   - Owns UI layout springs (`header-active-rule`, `expertise-ledger-focus`), `EditorialReveal`, and `MaskedFrameReveal` clip-path curtain wipes on separate wrapper nodes cleanly isolated from GSAP transforms.
+4. **Three.js `0.188.0` (`OpticalShaderCanvas.tsx`, `ToothAnatomyCanvas.tsx`, `ImplantExplorerCanvas.tsx`):**
+   - Modular `WebGLRenderer` + `OrbitControls` + custom GLSL `ShaderMaterial` + `onBeforeCompile` Fresnel enamel rim lighting, using `performance.now()` timing (zero deprecated `THREE.Clock`), strictly gated behind `next/dynamic(..., { ssr: false })` and `IntersectionObserver`, automatically paused offscreen or when `document.hidden === true`.
+5. **Native CSS & Browser APIs:**
+   - `@view-transition { navigation: auto; }`, CSS underline wipes, `@media (prefers-reduced-motion: reduce)` hard override, and lightweight fine-pointer RAF `MagneticControl` & `PrecisionCursor` reticle.

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { LazyMotion, MotionConfig, domAnimation, m } from 'motion/react';
 import { MOTION_DURATIONS, MOTION_EASINGS } from '@/lib/motion/tokens';
 
@@ -20,7 +21,7 @@ interface EditorialRevealProps {
 
 /**
  * Progressive-enhancement editorial reveal: keeps essential prose readable
- * immediately while smoothly settling vertical poise on scroll entry.
+ * immediately while settling cleanly on viewport entry.
  */
 export function EditorialReveal({
   children,
@@ -49,12 +50,15 @@ interface MaskedFrameRevealProps {
   readonly className?: string;
 }
 
+/**
+ * Curtain clip-path wipe reveal for editorial photography plates.
+ */
 export function MaskedFrameReveal({ children, className }: MaskedFrameRevealProps) {
   return (
     <m.div
-      initial={{ clipPath: 'inset(0% 0% 6% 0%)', opacity: 0.95 }}
+      initial={{ clipPath: 'inset(6% 0% 0% 0%)', opacity: 0.96 }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{
         duration: MOTION_DURATIONS.hero,
         ease: MOTION_EASINGS.ascensionCurve,
@@ -68,7 +72,6 @@ export function MaskedFrameReveal({ children, className }: MaskedFrameRevealProp
 
 /**
  * Top hairline scroll progress bar integrated with the sticky header edge.
- * Uses direct DOM transform updates without React state re-renders.
  */
 export function ScrollProgressRail() {
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -112,11 +115,11 @@ export function ScrollProgressRail() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-transparent"
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-[#B49A70] transition-none"
+        className="h-full w-full origin-left bg-[#B89352] transition-none"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>
@@ -130,13 +133,12 @@ interface MagneticControlProps {
 }
 
 /**
- * Fine-pointer subtle magnetic offset using lightweight RAF damping
- * (zero heavy GSAP dependency on initial above-the-fold hydration).
+ * Fine-pointer magnetic response strictly for desktop action buttons.
  */
 export function MagneticControl({
   children,
   className = 'inline-block',
-  strength = 6,
+  strength = 5,
 }: MagneticControlProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
@@ -202,12 +204,18 @@ export function MagneticControl({
 }
 
 /**
- * Context-aware optical reticle indicator for fine pointers on desktop.
- * Uses lightweight RAF interpolation without hiding the native OS cursor.
+ * Architectural context reticle indicator strictly for fine-pointer desktop views.
+ * Never obscures OS cursors or text inputs.
  */
 export function PrecisionCursor() {
+  const pathname = usePathname() ?? '/';
   const reticleRef = useRef<HTMLDivElement | null>(null);
-  const [cursorLabel, setCursorLabel] = useState<string | null>(null);
+  const [cursorState, setCursorState] = useState<{
+    readonly path: string;
+    readonly label: string | null;
+  }>({ path: pathname, label: null });
+
+  const cursorLabel = cursorState.path === pathname ? cursorState.label : null;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -229,9 +237,9 @@ export function PrecisionCursor() {
     let rafId = 0;
 
     const tick = () => {
-      curX += (targetX - curX) * 0.25;
-      curY += (targetY - curY) * 0.25;
-      reticle.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      curX += (targetX - curX) * 0.24;
+      curY += (targetY - curY) * 0.24;
+      reticle.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(16px, 16px)`;
       if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
         rafId = window.requestAnimationFrame(tick);
       } else {
@@ -239,30 +247,53 @@ export function PrecisionCursor() {
       }
     };
 
+    const updateLabelFromElement = (el: HTMLElement | null) => {
+      if (!el || el.closest('input, textarea, select, [contenteditable]')) {
+        setCursorState((prev) =>
+          prev.path === pathname && prev.label === null
+            ? prev
+            : { path: pathname, label: null }
+        );
+        return;
+      }
+      const tagged = el.closest('[data-cursor]') as HTMLElement | null;
+      const tag = tagged?.getAttribute('data-cursor') ?? null;
+      setCursorState((prev) =>
+        prev.path === pathname && prev.label === tag
+          ? prev
+          : { path: pathname, label: tag }
+      );
+    };
+
     const onMove = (e: PointerEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
       if (!rafId) rafId = window.requestAnimationFrame(tick);
+      updateLabelFromElement(e.target as HTMLElement | null);
+    };
 
-      const target = e.target as HTMLElement | null;
-      const tagged = target?.closest('[data-cursor]') as HTMLElement | null;
-      const tag = tagged?.getAttribute('data-cursor') ?? null;
-      setCursorLabel((prev) => (prev === tag ? prev : tag));
+    const onScroll = () => {
+      if (targetX < 0 || targetY < 0) return;
+      updateLabelFromElement(
+        document.elementFromPoint(targetX, targetY) as HTMLElement | null
+      );
     };
 
     const onLeaveWindow = () => {
-      setCursorLabel(null);
+      setCursorState({ path: pathname, label: null });
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('mouseleave', onLeaveWindow);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('mouseleave', onLeaveWindow);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <div
@@ -272,8 +303,8 @@ export function PrecisionCursor() {
         cursorLabel ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      <div className="flex items-center gap-1.5 rounded-full border border-[#B49A70] bg-[#102523]/92 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.14em] text-[#F5F3ED] shadow-sm">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#B49A70]" />
+      <div className="flex items-center gap-1.5 rounded-[2px] border border-[#B89352]/80 bg-[#081423]/94 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.14em] text-[#F8F8F6] shadow-sm">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#B89352]" />
         <span>{cursorLabel}</span>
       </div>
     </div>

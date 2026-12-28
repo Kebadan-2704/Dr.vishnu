@@ -14,13 +14,13 @@ export default function OpenGraphImage() {
         style={{
           width: '100%',
           height: '100%',
-          backgroundColor: '#102523',
-          color: '#F5F3ED',
+          backgroundColor: '#081423',
+          color: '#F8F8F6',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 84px',
-          border: '1px solid rgba(180, 154, 112, 0.35)',
+          border: '1px solid rgba(184, 147, 82, 0.35)',
         }}
       >
         <div
@@ -30,12 +30,12 @@ export default function OpenGraphImage() {
             alignItems: 'center',
             fontSize: 18,
             letterSpacing: '0.18em',
-            color: '#B49A70',
+            color: '#E8CC96',
             textTransform: 'uppercase',
           }}
         >
-          <span>THE ART OF PRECISION</span>
-          <span>COIMBATORE, TAMIL NADU</span>
+          <span>BELLIE DENTAL CLINIC · EST. LATE 1960S</span>
+          <span>R.S. PURAM, COIMBATORE</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
               fontSize: 34,
               lineHeight: 1.25,
               fontFamily: 'Georgia, serif',
-              color: '#C9D8D3',
+              color: '#CBD5E1',
             }}
           >
             A legacy of care. A vision for tomorrow.
@@ -65,14 +65,14 @@ export default function OpenGraphImage() {
           style={{
             display: 'flex',
             justifyContent: 'space-between',
-            borderTop: '1px solid rgba(201, 216, 211, 0.25)',
+            borderTop: '1px solid rgba(203, 213, 225, 0.25)',
             paddingTop: '24px',
             fontSize: 22,
-            color: '#C9D8D3',
+            color: '#CBD5E1',
           }}
         >
-          <span>Bellie Dental Clinic · R.S. Puram</span>
-          <span>Endodontics · Restorative · Digital Dentistry</span>
+          <span>28 Cowley Brown Rd · Near Kumaran Hospital</span>
+          <span>Endodontics · Tooth Preservation · Digital Care</span>
         </div>
       </div>
     ),
